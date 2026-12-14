@@ -1,0 +1,66 @@
+@use '../abstracts' as t;
+
+// Header halaman dalam (dipakai halaman profil, pelayanan, dsb.)
+.page-header {
+    padding-block: clamp(2.5rem, 2rem + 2vw, 4rem);
+    background: var(--rs-bg);
+    border-bottom: 1px solid var(--rs-border);
+
+    h1 {
+        margin: 0;
+        font-size: t.$font-size-h2;
+    }
+
+    .breadcrumb-rs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: t.space(2);
+        margin: 0 0 t.space(3);
+        padding: 0;
+        list-style: none;
+        color: var(--rs-text-muted);
+        font-size: t.$font-size-sm;
+
+        li + li::before {
+            content: '/';
+            margin-right: t.space(2);
+            color: t.$slate-400;
+        }
+
+        a {
+            color: var(--rs-text-muted);
+
+            &:hover {
+                color: var(--rs-primary);
+            }
+        }
+    }
+}
+
+// Halaman "sedang disiapkan"
+.coming-soon {
+    &__card {
+        display: grid;
+        gap: t.space(6);
+        max-width: 48rem;
+        padding: clamp(1.5rem, 1rem + 2vw, 3rem);
+        border: 1px solid var(--rs-border);
+        border-radius: t.$radius-xl;
+
+        h2 {
+            margin: 0 0 t.space(3);
+            font-size: t.$font-size-h3;
+        }
+
+        p {
+            margin: 0;
+            color: var(--rs-text-muted);
+        }
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: t.space(3);
+    }
+}

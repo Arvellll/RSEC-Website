@@ -1,0 +1,32 @@
+// =============================================================================
+// RSUD Eka Candrarini — stylesheet website publik
+// -----------------------------------------------------------------------------
+// Urutan: vendor → base → components → layouts → pages.
+// Token & mixin dipakai tiap modul lewat `@use '../abstracts' as t;`.
+// Stylesheet admin dibuat terpisah (resources/sass/admin.scss, Phase 6).
+// =============================================================================
+
+// Vendor
+@use 'vendor/bootstrap';
+
+// Base
+@use 'base/root';
+@use 'base/typography';
+@use 'base/accessibility';
+
+// Components
+@use 'components/buttons';
+@use 'components/section';
+@use 'components/badges';
+@use 'components/photo';
+@use 'components/cards';
+
+// Layouts
+@use 'layouts/topbar';
+@use 'layouts/navbar';
+@use 'layouts/mobile-menu';
+@use 'layouts/footer';
+@use 'layouts/page-header';
+
+// Pages
+@use 'pages/home';

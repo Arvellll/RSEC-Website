@@ -1,0 +1,97 @@
+@use '../abstracts' as t;
+
+.section {
+    padding-block: t.$section-padding-y;
+
+    &--tinted {
+        background: var(--rs-bg);
+    }
+
+    &--tight {
+        padding-block: clamp(3rem, 2.5rem + 2vw, 4.5rem);
+    }
+}
+
+// Label kecil di atas judul section
+.eyebrow {
+    @include t.eyebrow;
+
+    display: inline-flex;
+    align-items: center;
+    gap: t.space(2);
+    margin-bottom: t.space(3);
+    color: var(--rs-primary);
+
+    &::before {
+        content: '';
+        width: 1.25rem;
+        height: 2px;
+        border-radius: 2px;
+        background: currentColor;
+    }
+}
+
+.section-heading {
+    max-width: 40rem;
+    margin-bottom: clamp(2rem, 1.5rem + 2vw, 3rem);
+
+    h2 {
+        margin-bottom: t.space(4);
+    }
+
+    p {
+        margin-bottom: 0;
+        color: var(--rs-text-muted);
+        font-size: t.$font-size-lg;
+    }
+
+    &--center {
+        margin-inline: auto;
+        text-align: center;
+
+        .eyebrow::before {
+            display: none;
+        }
+    }
+
+    // Judul di kiri, tautan "lihat semua" di kanan (desktop)
+    &--split {
+        display: flex;
+        flex-direction: column;
+        gap: t.space(4);
+        max-width: none;
+
+        @include t.respond-up(md) {
+            flex-direction: row;
+            align-items: flex-end;
+            justify-content: space-between;
+        }
+
+        > div {
+            max-width: 40rem;
+        }
+    }
+}
+
+// Kotak informasi bahwa konten adalah contoh (data DEMO)
+.demo-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: t.space(3);
+    margin-bottom: t.space(6);
+    padding: t.space(3) t.space(4);
+    border: 1px dashed t.$yellow-400;
+    border-radius: t.$radius-md;
+    background: t.$yellow-50;
+    color: t.$yellow-800;
+    font-size: t.$font-size-sm;
+
+    .bi {
+        margin-top: 0.15rem;
+        flex-shrink: 0;
+    }
+
+    p {
+        margin: 0;
+    }
+}

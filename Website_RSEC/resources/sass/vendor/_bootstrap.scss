@@ -1,0 +1,68 @@
+// =============================================================================
+// Bootstrap 5 — impor selektif
+// -----------------------------------------------------------------------------
+// Hanya grid, reboot, utilitas, dan komponen JS yang memang dipakai
+// (dropdown, offcanvas, collapse). Tombol, kartu, dan form memakai
+// komponen milik design system sendiri (lihat components/).
+//
+// Bootstrap 5.3 masih memakai @import; peringatan deprecation dari
+// dependensi dibungkam di vite.config.js (quietDeps).
+// =============================================================================
+
+@use '../abstracts/tokens' as t;
+
+// Variabel Bootstrap disamakan dengan token
+$primary: t.$primary;
+$secondary: t.$text-muted;
+$danger: t.$danger;
+$success: t.$success;
+$body-color: t.$text;
+$body-bg: t.$surface;
+$border-color: t.$border;
+$link-color: t.$primary;
+$link-hover-color: t.$primary-hover;
+$font-family-sans-serif: t.$font-family;
+$font-size-base: t.$font-size-base;
+$line-height-base: t.$line-height-base;
+$headings-font-weight: t.$font-weight-bold;
+$headings-line-height: t.$line-height-heading;
+$headings-color: t.$text;
+$border-radius: t.$radius-md;
+$border-radius-lg: t.$radius-lg;
+$grid-breakpoints: t.$breakpoints;
+$container-max-widths: t.$container-max-widths;
+$grid-gutter-width: 2rem;
+$spacers: t.$spacers;
+$enable-negative-margins: true;
+$enable-dark-mode: false;
+
+$dropdown-border-color: t.$border;
+$dropdown-border-radius: t.$radius-lg;
+$dropdown-box-shadow: t.$shadow-md;
+$dropdown-link-color: t.$text;
+$dropdown-link-hover-bg: t.$primary-soft;
+$dropdown-link-hover-color: t.$primary-hover;
+$dropdown-link-active-bg: t.$primary-soft;
+$dropdown-link-active-color: t.$primary-hover;
+$dropdown-padding-y: 0.5rem;
+$dropdown-item-padding-y: 0.625rem;
+$dropdown-item-padding-x: 1rem;
+
+$offcanvas-horizontal-width: min(24rem, 100vw);
+
+@import 'bootstrap/scss/functions';
+@import 'bootstrap/scss/variables';
+@import 'bootstrap/scss/maps';
+@import 'bootstrap/scss/mixins';
+@import 'bootstrap/scss/utilities';
+
+@import 'bootstrap/scss/root';
+@import 'bootstrap/scss/reboot';
+@import 'bootstrap/scss/containers';
+@import 'bootstrap/scss/grid';
+@import 'bootstrap/scss/transitions';
+@import 'bootstrap/scss/dropdown';
+@import 'bootstrap/scss/offcanvas';
+@import 'bootstrap/scss/close';
+@import 'bootstrap/scss/helpers';
+@import 'bootstrap/scss/utilities/api';

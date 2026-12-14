@@ -1,0 +1,66 @@
+// PRIMARY
+$primary: #E9A4A5;
+$primary-dark: #8B1E4A;
+$primary-light: #F5C9CC;
+
+// SECONDARY
+$dusty-rose: #B77B7D;
+$blue: #BBD5D9;
+$blue-light: #EAF4F5;
+$yellow: #E9CE59;
+
+// PASTEL
+$pink-light: #FCEDEF;
+$pink-soft: #FFF7F7;
+$blue-soft: #F3F9FA;
+$yellow-soft: #FFF9E6;
+
+// NEUTRAL
+$white: #FFFFFF;
+$black: #222222;
+$dark: #303849;
+$text-primary: #353B49;
+$text-secondary: #747987;
+$text-muted: #A0A3AA;
+
+// BACKGROUND & BORDER
+$bg-light: #FFFCFC;
+$bg-white: #FFFFFF;
+$border-light: #F0E7E8;
+
+
+// SHADOW
+$shadow-soft: 0 8px 30px rgba(70, 40, 50, 0.08);
+$shadow-medium: 0 12px 35px rgba(70, 40, 50, 0.12);
+
+// breakpoints - min width
+$mobile-bkp: 576px;
+$tablet-bkp: 768px;
+$big-tablet-bkp: 992px;
+$laptop-bkp: 1200px;
+$laptop-container: 1140px;
+$mac-bkp: 1380px;
+$zoom125-bkp: 1500px;
+$desktop-bkp: 1800px;
+
+$tablet-container: 720px;
+$big-tablet-container: 960px;
+$laptop-container: 1140px;
+$zoom125-container: 1294px;
+$desktop-container: 1600px;
+
+html{
+    scroll-behavior: smooth;
+}
+
+@media (min-width: $zoom125-bkp) {
+    .container {
+        max-width: $zoom125-container;
+    }
+}
+
+@media (min-width: $desktop-bkp) {
+    .container {
+        max-width: $desktop-container;
+    }
+}

@@ -1,0 +1,85 @@
+@use '../abstracts' as t;
+
+.badge-rs {
+    display: inline-flex;
+    align-items: center;
+    gap: t.space(1);
+    padding: 0.3rem 0.65rem;
+    border-radius: t.$radius-pill;
+    background: var(--rs-primary-soft);
+    color: var(--rs-primary-hover);
+    font-size: t.$font-size-xs;
+    font-weight: t.$font-weight-semibold;
+    line-height: 1.2;
+    white-space: nowrap;
+
+    &--demo {
+        background: t.$yellow-50;
+        color: t.$yellow-800;
+        border: 1px solid rgba(t.$yellow-800, 0.2);
+        letter-spacing: 0.06em;
+        font-weight: t.$font-weight-bold;
+    }
+
+    &--rose {
+        background: t.$rose-50;
+        color: t.$rose-700;
+    }
+
+    &--danger {
+        background: var(--rs-danger-soft);
+        color: var(--rs-danger);
+    }
+
+    &--neutral {
+        background: t.$slate-100;
+        color: t.$navy-700;
+    }
+}
+
+// Ikon dalam kotak berwarna, dipakai oleh banyak kartu
+.icon-tile {
+    display: inline-grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: t.$radius-md;
+    background: var(--rs-primary-soft);
+    color: var(--rs-primary);
+    font-size: 1.375rem;
+
+    &--sm {
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: t.$radius-sm;
+        font-size: 1.125rem;
+    }
+
+    &--lg {
+        width: 3.75rem;
+        height: 3.75rem;
+        border-radius: t.$radius-lg;
+        font-size: 1.75rem;
+    }
+
+    &--rose {
+        background: t.$rose-50;
+        color: t.$rose-700;
+    }
+
+    &--yellow {
+        background: t.$yellow-50;
+        color: t.$yellow-800;
+    }
+
+    &--danger {
+        background: var(--rs-danger-soft);
+        color: var(--rs-danger);
+    }
+
+    &--inverse {
+        background: rgba(#fff, 0.12);
+        color: #fff;
+    }
+}

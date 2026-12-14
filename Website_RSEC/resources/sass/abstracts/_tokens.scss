@@ -1,0 +1,174 @@
+// =============================================================================
+// DESIGN TOKENS — RSUD Eka Candrarini
+// -----------------------------------------------------------------------------
+// Satu-satunya tempat nilai warna, tipografi, spacing, radius & shadow
+// dideklarasikan. Komponen TIDAK boleh menulis hex langsung.
+//
+// Arah warna: deep teal (diturunkan dari biru muda logo) sebagai warna
+// utama; pink, rose & kuning dari logo dipakai hemat sebagai aksen
+// identitas (mis. layanan Ibu & Anak).
+// =============================================================================
+
+@use 'sass:map';
+
+// -----------------------------------------------------------------------------
+// Palet mentah
+// -----------------------------------------------------------------------------
+$teal-900: #073f43;
+$teal-800: #0a5257;
+$teal-700: #0f6e74; // primary — kontras 6.0:1 di atas putih
+$teal-600: #1a858b;
+$teal-200: #b9dcdf;
+$teal-100: #ddeff0;
+$teal-50: #eef7f7;
+
+$blue-200: #c4dde6;
+$blue-100: #d6e8ee; // biru muda logo
+$blue-50: #f2f8fa;
+
+$cyan-400: #5fb8c2; // dekoratif saja, bukan untuk teks
+
+$navy-900: #0f2a3d; // teks utama — 14.8:1
+$navy-800: #173a52;
+$navy-700: #24415a;
+
+$slate-600: #536474; // teks sekunder — 6.1:1 di atas putih
+$slate-400: #8796a3;
+$slate-200: #d5dde3;
+$slate-100: #e2e8ec;
+
+$white: #ffffff;
+
+// Aksen dari logo
+$rose-700: #8f4c50; // teks di atas rose-50 — 5.7:1
+$rose-400: #c27f82;
+$rose-200: #f4b9bc;
+$rose-50: #fbf0f0;
+
+$yellow-800: #6b560c; // teks di atas yellow-50 — 6.7:1
+$yellow-400: #efd566;
+$yellow-50: #fdf8e4;
+
+$red-800: #912018;
+$red-700: #b42318; // darurat / IGD — 6.5:1
+$red-50: #fdeeec;
+
+$green-700: #1e7a4c;
+$green-50: #eaf6ef;
+
+// -----------------------------------------------------------------------------
+// Peran warna (semantik)
+// -----------------------------------------------------------------------------
+$primary: $teal-700;
+$primary-hover: $teal-800;
+$primary-soft: $teal-50;
+$secondary: $blue-100;
+$accent: $cyan-400;
+$danger: $red-700;
+$danger-soft: $red-50;
+$success: $green-700;
+
+$text: $navy-900;
+$text-muted: $slate-600;
+$text-subtle: $slate-400;
+$bg: $blue-50;
+$surface: $white;
+$border: $slate-100;
+$border-strong: $slate-200;
+
+// -----------------------------------------------------------------------------
+// Tipografi
+// -----------------------------------------------------------------------------
+$font-family: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system,
+    'Segoe UI', Roboto, sans-serif;
+
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+$font-weight-extrabold: 800;
+
+// Teks body 17px — lebih nyaman untuk pengguna lansia.
+$font-size-base: 1.0625rem;
+$font-size-sm: 0.9375rem;
+$font-size-xs: 0.8125rem;
+$font-size-lg: 1.1875rem;
+
+$font-size-display: clamp(2.25rem, 1.55rem + 2.6vw, 3.5rem);
+$font-size-h2: clamp(1.75rem, 1.4rem + 1.3vw, 2.5rem);
+$font-size-h3: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+$font-size-h4: 1.125rem;
+
+$line-height-base: 1.65;
+$line-height-heading: 1.2;
+$letter-spacing-heading: -0.02em;
+$letter-spacing-eyebrow: 0.08em;
+
+// -----------------------------------------------------------------------------
+// Spacing — skala 4px
+// -----------------------------------------------------------------------------
+$spacers: (
+    0: 0,
+    1: 0.25rem,
+    2: 0.5rem,
+    3: 0.75rem,
+    4: 1rem,
+    5: 1.5rem,
+    6: 2rem,
+    7: 3rem,
+    8: 4rem,
+    9: 6rem,
+);
+
+@function space($key) {
+    @if not map.has-key($spacers, $key) {
+        @error 'Spacing `#{$key}` tidak ada di $spacers.';
+    }
+
+    @return map.get($spacers, $key);
+}
+
+$section-padding-y: clamp(4rem, 3rem + 4vw, 6.5rem);
+
+// -----------------------------------------------------------------------------
+// Radius & shadow
+// -----------------------------------------------------------------------------
+$radius-sm: 0.5rem;
+$radius-md: 0.75rem;
+$radius-lg: 1rem;
+$radius-xl: 1.5rem;
+$radius-pill: 999px;
+
+$shadow-sm: 0 1px 2px rgba($navy-900, 0.06), 0 2px 8px rgba($navy-900, 0.04);
+$shadow-md: 0 18px 40px -16px rgba($navy-900, 0.18), 0 2px 6px rgba($navy-900, 0.04);
+
+// -----------------------------------------------------------------------------
+// Breakpoint (min-width, sama dengan Bootstrap) & container
+// -----------------------------------------------------------------------------
+$breakpoints: (
+    xs: 0,
+    sm: 576px,
+    md: 768px,
+    lg: 992px,
+    xl: 1200px,
+    xxl: 1400px,
+);
+
+$container-max-widths: (
+    sm: 540px,
+    md: 720px,
+    lg: 960px,
+    xl: 1140px,
+    xxl: 1280px,
+);
+
+$navbar-height: 4rem;
+$navbar-height-desktop: 4.75rem;
+
+// -----------------------------------------------------------------------------
+// Motion
+// -----------------------------------------------------------------------------
+$transition-fast: 150ms ease;
+$transition-base: 220ms cubic-bezier(0.2, 0.7, 0.3, 1);
+
+$z-navbar: 1030;

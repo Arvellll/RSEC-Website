@@ -1,0 +1,81 @@
+@use '../../abstracts' as t;
+
+.homepage {
+    .doctors {
+        &__intro {
+            @include t.respond-up(lg) {
+                position: sticky;
+                top: calc(var(--rs-navbar-height) + 2rem);
+            }
+
+            > p {
+                color: var(--rs-text-muted);
+            }
+        }
+
+        &__actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: t.space(3);
+            margin-top: t.space(6);
+        }
+    }
+
+    // Jam pelayanan rawat jalan (data resmi)
+    .hours-box {
+        margin-top: t.space(6);
+        padding: t.space(5);
+        border-radius: t.$radius-lg;
+        background: var(--rs-surface);
+        border: 1px solid var(--rs-border);
+
+        h3 {
+            display: flex;
+            align-items: center;
+            gap: t.space(2);
+            margin-bottom: t.space(4);
+            font-size: t.$font-size-base;
+
+            .bi {
+                color: var(--rs-primary);
+            }
+        }
+
+        dl {
+            display: grid;
+            gap: t.space(2);
+            margin: 0;
+        }
+
+        div {
+            display: flex;
+            justify-content: space-between;
+            gap: t.space(4);
+            padding-bottom: t.space(2);
+            border-bottom: 1px dashed var(--rs-border);
+            font-size: t.$font-size-sm;
+
+            &:last-child {
+                border-bottom: 0;
+            }
+        }
+
+        dt {
+            font-weight: t.$font-weight-medium;
+            color: var(--rs-text-muted);
+        }
+
+        dd {
+            margin: 0;
+            font-weight: t.$font-weight-bold;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        p {
+            margin: t.space(3) 0 0;
+            color: var(--rs-text-muted);
+            font-size: t.$font-size-xs;
+        }
+    }
+}

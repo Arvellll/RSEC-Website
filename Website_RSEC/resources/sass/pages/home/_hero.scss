@@ -1,0 +1,204 @@
+@use '../../abstracts' as t;
+
+.homepage {
+    .hero {
+        position: relative;
+        overflow: hidden;
+        padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) clamp(5.5rem, 4rem + 4vw, 7.5rem);
+        background: var(--rs-bg);
+
+        // Bentuk dekoratif lembut — merujuk lengkung logo, tanpa gradien mencolok.
+        &::before {
+            content: '';
+            position: absolute;
+            top: -12rem;
+            right: -10rem;
+            width: 34rem;
+            height: 34rem;
+            border-radius: 50%;
+            background: t.$blue-100;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .container {
+            position: relative;
+        }
+
+        &__eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: t.space(2);
+            margin-bottom: t.space(5);
+            padding: 0.4rem 0.9rem 0.4rem 0.5rem;
+            border: 1px solid var(--rs-border);
+            border-radius: t.$radius-pill;
+            background: var(--rs-surface);
+            color: var(--rs-text-muted);
+            font-size: t.$font-size-xs;
+            font-weight: t.$font-weight-semibold;
+
+            .dot {
+                display: grid;
+                place-items: center;
+                width: 1.5rem;
+                height: 1.5rem;
+                border-radius: 50%;
+                background: var(--rs-primary-soft);
+                color: var(--rs-primary);
+                font-size: 0.8rem;
+            }
+        }
+
+        h1 {
+            max-width: 13em;
+            margin-bottom: t.space(5);
+
+            em {
+                color: var(--rs-primary);
+                font-style: normal;
+            }
+        }
+
+        &__lead {
+            max-width: 34rem;
+            margin-bottom: t.space(6);
+            color: var(--rs-text-muted);
+            font-size: t.$font-size-lg;
+        }
+
+        &__actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: t.space(3);
+            margin-bottom: t.space(6);
+
+            @include t.respond-down(sm) {
+                .btn-rs {
+                    flex: 1 1 100%;
+                }
+            }
+        }
+
+        &__facts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: t.space(3) t.space(5);
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            color: var(--rs-text-muted);
+            font-size: t.$font-size-sm;
+            font-weight: t.$font-weight-medium;
+
+            li {
+                display: flex;
+                align-items: center;
+                gap: t.space(2);
+            }
+
+            .bi {
+                color: var(--rs-primary);
+            }
+
+            a {
+                font-weight: t.$font-weight-semibold;
+            }
+        }
+
+        // ---------------------------------------------------------------------
+        // Visual
+        // ---------------------------------------------------------------------
+        &__visual {
+            position: relative;
+            margin-top: t.space(7);
+
+            @include t.respond-up(lg) {
+                margin-top: 0;
+                padding-left: t.space(5);
+            }
+
+            .photo {
+                --photo-ratio: 4 / 3;
+
+                box-shadow: t.$shadow-md;
+
+                @include t.respond-up(lg) {
+                    --photo-ratio: 1;
+                }
+            }
+        }
+
+        // Kartu IGD yang "mengapung" di atas foto
+        &__emergency {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: t.space(4);
+            margin: -2.5rem t.space(4) 0;
+            padding: t.space(4) t.space(5);
+            border: 1px solid var(--rs-border);
+            border-radius: t.$radius-lg;
+            background: var(--rs-surface);
+            box-shadow: t.$shadow-md;
+
+            @include t.respond-up(lg) {
+                position: absolute;
+                bottom: 2rem;
+                left: -1rem;
+                margin: 0;
+                max-width: 20rem;
+            }
+
+            p {
+                margin: 0;
+                font-size: t.$font-size-xs;
+                color: var(--rs-text-muted);
+            }
+
+            strong {
+                display: block;
+                font-size: t.$font-size-sm;
+            }
+
+            a {
+                display: inline-block;
+                margin-top: t.space(1);
+                color: var(--rs-danger);
+                font-size: t.$font-size-base;
+                font-weight: t.$font-weight-extrabold;
+                text-decoration: none;
+
+                &:hover {
+                    text-decoration: underline;
+                }
+            }
+        }
+
+        // Chip pendaftaran online (desktop saja)
+        &__chip {
+            position: absolute;
+            top: 1.5rem;
+            right: -0.75rem;
+            display: none;
+            align-items: center;
+            gap: t.space(3);
+            padding: t.space(3) t.space(4);
+            border-radius: t.$radius-md;
+            background: var(--rs-surface);
+            box-shadow: t.$shadow-md;
+            font-size: t.$font-size-xs;
+            color: var(--rs-text-muted);
+
+            @include t.respond-up(lg) {
+                display: flex;
+            }
+
+            strong {
+                display: block;
+                color: var(--rs-text);
+                font-size: t.$font-size-sm;
+            }
+        }
+    }
+}

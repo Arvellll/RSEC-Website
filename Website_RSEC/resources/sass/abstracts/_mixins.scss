@@ -1,0 +1,52 @@
+@use 'sass:map';
+@use 'tokens' as t;
+
+// Mobile-first: gaya dasar untuk layar kecil, lalu ditambah ke atas.
+@mixin respond-up($bp) {
+    @if not map.has-key(t.$breakpoints, $bp) {
+        @error 'Breakpoint `#{$bp}` tidak dikenal.';
+    }
+
+    @media (min-width: map.get(t.$breakpoints, $bp)) {
+        @content;
+    }
+}
+
+// Untuk kasus yang benar-benar hanya berlaku di bawah breakpoint.
+@mixin respond-down($bp) {
+    @media (max-width: map.get(t.$breakpoints, $bp) - 0.02px) {
+        @content;
+    }
+}
+
+// Animasi hanya untuk pengguna yang tidak memilih "kurangi gerakan".
+@mixin motion-safe {
+    @media (prefers-reduced-motion: no-preference) {
+        @content;
+    }
+}
+
+@mixin focus-ring($color: var(--rs-primary), $offset: 3px) {
+    outline: 3px solid $color;
+    outline-offset: $offset;
+}
+
+// Target sentuh minimal 44×44px (WCAG 2.5.5 / 2.5.8).
+@mixin touch-target($size: 2.75rem) {
+    min-width: $size;
+    min-height: $size;
+}
+
+@mixin eyebrow {
+    font-size: t.$font-size-xs;
+    font-weight: t.$font-weight-bold;
+    letter-spacing: t.$letter-spacing-eyebrow;
+    text-transform: uppercase;
+}
+
+@mixin line-clamp($lines) {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}

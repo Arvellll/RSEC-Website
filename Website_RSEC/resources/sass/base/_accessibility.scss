@@ -1,0 +1,47 @@
+@use '../abstracts' as t;
+
+// Fokus keyboard yang selalu terlihat; tidak muncul saat klik mouse.
+:focus-visible {
+    @include t.focus-ring;
+}
+
+:focus:not(:focus-visible) {
+    outline: none;
+}
+
+// Target skip link menerima fokus via tabindex=-1; tidak perlu cincin fokus.
+main:focus {
+    outline: none;
+}
+
+// Tautan "lewati ke konten utama"
+.skip-link {
+    position: fixed;
+    top: t.space(3);
+    left: t.space(3);
+    z-index: t.$z-navbar + 20;
+    padding: t.space(3) t.space(5);
+    border-radius: t.$radius-md;
+    background: var(--rs-text);
+    color: #fff;
+    font-weight: t.$font-weight-semibold;
+    text-decoration: none;
+    transform: translateY(-200%);
+
+    &:focus {
+        color: #fff;
+        transform: translateY(0);
+    }
+}
+
+// Hormati preferensi "kurangi gerakan" di seluruh situs.
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

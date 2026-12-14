@@ -1,0 +1,55 @@
+@use '../abstracts' as t;
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--rs-text);
+    font-weight: t.$font-weight-bold;
+    line-height: t.$line-height-heading;
+    letter-spacing: t.$letter-spacing-heading;
+    text-wrap: balance;
+}
+
+h1 {
+    font-size: t.$font-size-display;
+    font-weight: t.$font-weight-extrabold;
+}
+
+h2 {
+    font-size: t.$font-size-h2;
+}
+
+h3 {
+    font-size: t.$font-size-h3;
+}
+
+h4 {
+    font-size: t.$font-size-h4;
+    letter-spacing: -0.01em;
+}
+
+p {
+    text-wrap: pretty;
+}
+
+a {
+    color: var(--rs-primary);
+    text-underline-offset: 0.2em;
+    transition: color t.$transition-fast;
+
+    &:hover {
+        color: var(--rs-primary-hover);
+    }
+}
+
+.text-muted-rs {
+    color: var(--rs-text-muted);
+}
+
+.lead-rs {
+    font-size: t.$font-size-lg;
+    color: var(--rs-text-muted);
+}

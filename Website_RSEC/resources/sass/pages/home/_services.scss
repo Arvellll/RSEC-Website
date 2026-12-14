@@ -1,0 +1,139 @@
+@use '../../abstracts' as t;
+
+.homepage {
+    .services {
+        // Kartu layanan unggulan — level hierarki tertinggi di section ini
+        &__feature {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+            border-radius: t.$radius-xl;
+            overflow: hidden;
+
+            &--ibu {
+                background: t.$rose-50;
+            }
+
+            &--anak {
+                background: t.$yellow-50;
+            }
+
+            // Lengkung dekoratif dari bentuk logo
+            &::after {
+                content: '';
+                position: absolute;
+                right: -4rem;
+                bottom: -4rem;
+                width: 12rem;
+                height: 12rem;
+                border-radius: 50%;
+                opacity: 0.35;
+                pointer-events: none;
+            }
+
+            &--ibu::after {
+                background: t.$rose-200;
+            }
+
+            &--anak::after {
+                background: t.$yellow-400;
+            }
+
+            // Ikon di atas latar berwarna: beri permukaan putih agar tetap terlihat
+            > .icon-tile {
+                background: var(--rs-surface);
+            }
+
+            h3 {
+                margin: t.space(5) 0 t.space(2);
+            }
+
+            > p {
+                margin-bottom: t.space(5);
+                color: var(--rs-text-muted);
+            }
+
+            .link-arrow {
+                position: relative;
+                z-index: 1;
+                margin-top: auto;
+                align-self: flex-start;
+            }
+        }
+
+        &__feature--ibu .link-arrow {
+            color: t.$rose-700;
+        }
+
+        &__feature--anak .link-arrow {
+            color: t.$yellow-800;
+        }
+
+        &__list {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            gap: t.space(3);
+            margin: 0 0 t.space(6);
+            padding: 0;
+            list-style: none;
+
+            @include t.respond-up(sm) {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            li {
+                display: flex;
+                align-items: flex-start;
+                gap: t.space(2);
+                font-size: t.$font-size-sm;
+                font-weight: t.$font-weight-medium;
+            }
+
+            .bi {
+                margin-top: 0.15rem;
+                color: var(--rs-primary);
+            }
+        }
+
+        // Layanan lainnya — kartu ringkas, hierarki lebih rendah
+        &__others {
+            margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
+
+            > h3 {
+                margin-bottom: t.space(5);
+                font-size: t.$font-size-h4;
+            }
+        }
+
+        &__compact {
+            flex-direction: row;
+            align-items: center;
+            gap: t.space(4);
+            padding: t.space(4);
+
+            h4 {
+                margin: 0;
+                font-size: t.$font-size-base;
+
+                a {
+                    color: inherit;
+                    text-decoration: none;
+                }
+            }
+
+            p {
+                margin: t.space(1) 0 0;
+                color: var(--rs-text-muted);
+                font-size: t.$font-size-xs;
+            }
+
+            .bi-chevron-right {
+                margin-left: auto;
+                color: var(--rs-text-muted);
+            }
+        }
+    }
+}

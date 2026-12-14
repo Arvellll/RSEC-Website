@@ -1,0 +1,124 @@
+@use '../abstracts' as t;
+
+// Menu offcanvas untuk mobile & tablet (< xl)
+.mobile-menu {
+    &.offcanvas {
+        border-left: 0;
+    }
+
+    .offcanvas-header {
+        min-height: var(--rs-navbar-height);
+        border-bottom: 1px solid var(--rs-border);
+        padding-inline: t.space(5);
+    }
+
+    .btn-close {
+        @include t.touch-target;
+    }
+
+    .offcanvas-body {
+        display: flex;
+        flex-direction: column;
+        gap: t.space(6);
+        padding: t.space(4) t.space(5) t.space(6);
+    }
+
+    &__nav {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        > li + li {
+            border-top: 1px solid var(--rs-border);
+        }
+    }
+
+    &__link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        min-height: 3.25rem;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--rs-text);
+        font-size: t.$font-size-base;
+        font-weight: t.$font-weight-semibold;
+        text-align: left;
+        text-decoration: none;
+
+        &.is-active {
+            color: var(--rs-primary);
+        }
+
+        .bi-chevron-down {
+            font-size: 0.85rem;
+            color: var(--rs-text-muted);
+
+            @include t.motion-safe {
+                transition: transform t.$transition-fast;
+            }
+        }
+
+        &[aria-expanded='true'] .bi-chevron-down {
+            transform: rotate(180deg);
+        }
+    }
+
+    &__sub {
+        margin: 0 0 t.space(3);
+        padding: 0 0 0 t.space(4);
+        border-left: 2px solid t.$teal-100;
+        list-style: none;
+
+        a {
+            display: flex;
+            align-items: center;
+            min-height: 2.75rem;
+            color: var(--rs-text-muted);
+            font-size: t.$font-size-sm;
+            font-weight: t.$font-weight-medium;
+            text-decoration: none;
+
+            &:hover,
+            &.is-active {
+                color: var(--rs-primary);
+            }
+        }
+    }
+
+    &__actions {
+        display: grid;
+        gap: t.space(3);
+    }
+
+    &__group-title {
+        @include t.eyebrow;
+
+        margin-bottom: t.space(3);
+        color: var(--rs-text-muted);
+    }
+
+    &__contact {
+        display: grid;
+        gap: t.space(3);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-size: t.$font-size-sm;
+
+        li {
+            display: flex;
+            gap: t.space(3);
+        }
+
+        .bi {
+            color: var(--rs-primary);
+        }
+
+        a {
+            color: var(--rs-text);
+        }
+    }
+}

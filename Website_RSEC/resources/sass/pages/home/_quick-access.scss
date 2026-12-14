@@ -1,0 +1,108 @@
+@use '../../abstracts' as t;
+
+.homepage {
+    .quick-access {
+        position: relative;
+        z-index: 2;
+        margin-top: clamp(-4.5rem, -3rem - 2vw, -3.5rem);
+
+        &__panel {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            list-style: none;
+            border: 1px solid var(--rs-border);
+            border-radius: t.$radius-xl;
+            background: var(--rs-surface);
+            box-shadow: t.$shadow-md;
+
+            @include t.respond-up(md) {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            @include t.respond-up(xl) {
+                grid-template-columns: repeat(6, minmax(0, 1fr));
+            }
+
+            // Garis pemisah antar item mengikuti grid (tanpa border ganda)
+            > li {
+                box-shadow:
+                    1px 0 0 var(--rs-border),
+                    0 1px 0 var(--rs-border);
+            }
+        }
+
+        &__item {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: t.space(3);
+            height: 100%;
+            padding: t.space(5) t.space(4);
+            color: var(--rs-text);
+            text-decoration: none;
+            transition: background-color t.$transition-fast;
+
+            @include t.respond-up(md) {
+                padding: t.space(6) t.space(5);
+            }
+
+            &:hover,
+            &:focus-visible {
+                background: var(--rs-primary-soft);
+                color: var(--rs-text);
+
+                .quick-access__arrow {
+                    opacity: 1;
+                    transform: translate(0, 0);
+                }
+            }
+
+            &:focus-visible {
+                outline-offset: -3px;
+            }
+
+            &--emergency:hover,
+            &--emergency:focus-visible {
+                background: var(--rs-danger-soft);
+            }
+        }
+
+        &__title {
+            display: block;
+            font-size: t.$font-size-sm;
+            font-weight: t.$font-weight-bold;
+            line-height: 1.3;
+
+            @include t.respond-up(md) {
+                font-size: t.$font-size-base;
+            }
+        }
+
+        &__desc {
+            display: block;
+            margin-top: t.space(1);
+            color: var(--rs-text-muted);
+            font-size: t.$font-size-xs;
+            line-height: 1.45;
+        }
+
+        &__arrow {
+            position: absolute;
+            top: t.space(5);
+            right: t.space(4);
+            color: var(--rs-primary);
+            opacity: 0;
+            transform: translate(-4px, 4px);
+            transition:
+                opacity t.$transition-fast,
+                transform t.$transition-base;
+
+            @media (hover: none) {
+                display: none;
+            }
+        }
+    }
+}

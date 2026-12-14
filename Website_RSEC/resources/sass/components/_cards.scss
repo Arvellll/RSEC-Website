@@ -1,0 +1,185 @@
+@use '../abstracts' as t;
+
+// Dasar kartu: permukaan putih, border tipis. Variasi hierarki diatur
+// oleh kartu spesifik (featured / standard / compact), bukan satu
+// bentuk untuk semua.
+.card-rs {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid var(--rs-border);
+    border-radius: t.$radius-lg;
+    background: var(--rs-surface);
+
+    &--interactive {
+        transition:
+            border-color t.$transition-base,
+            box-shadow t.$transition-base,
+            transform t.$transition-base;
+
+        &:hover,
+        &:focus-within {
+            border-color: t.$teal-200;
+            box-shadow: t.$shadow-md;
+        }
+
+        @include t.motion-safe {
+            &:hover {
+                transform: translateY(-2px);
+            }
+        }
+    }
+
+    // Seluruh kartu dapat diklik lewat tautan judul (stretched link) — tetap
+    // satu tautan saja untuk pembaca layar.
+    .stretched-link::after {
+        border-radius: inherit;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Kartu dokter
+// -----------------------------------------------------------------------------
+.doctor-card {
+    padding: t.space(5);
+    gap: t.space(4);
+
+    &__head {
+        display: flex;
+        align-items: center;
+        gap: t.space(4);
+    }
+
+    &__avatar {
+        display: grid;
+        flex-shrink: 0;
+        place-items: center;
+        width: 3.5rem;
+        height: 3.5rem;
+        border-radius: 50%;
+        background: t.$blue-100;
+        color: t.$teal-800;
+        font-size: 1.5rem;
+    }
+
+    &__name {
+        margin: 0 0 t.space(1);
+        font-size: t.$font-size-base;
+        letter-spacing: -0.01em;
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+    }
+
+    &__specialty {
+        margin: 0;
+        color: var(--rs-text-muted);
+        font-size: t.$font-size-sm;
+    }
+
+    &__meta {
+        display: grid;
+        gap: t.space(2);
+        margin: 0;
+        padding-top: t.space(4);
+        border-top: 1px solid var(--rs-border);
+        font-size: t.$font-size-sm;
+
+        div {
+            display: flex;
+            align-items: center;
+            gap: t.space(2);
+            color: var(--rs-text-muted);
+        }
+
+        .bi {
+            color: var(--rs-primary);
+        }
+    }
+
+    &__days {
+        display: flex;
+        flex-wrap: wrap;
+        gap: t.space(1);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    // Tetap dalam alur dokumen agar tidak menimpa nama dokter yang panjang
+    > .badge-rs--demo {
+        align-self: flex-start;
+        margin-bottom: -(t.space(2));
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Kartu berita
+// -----------------------------------------------------------------------------
+.news-card {
+    overflow: hidden;
+
+    &__media {
+        --photo-radius: 0;
+    }
+
+    &__body {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: t.space(3);
+        padding: t.space(5);
+    }
+
+    &__meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: t.space(2) t.space(3);
+        color: var(--rs-text-muted);
+        font-size: t.$font-size-xs;
+    }
+
+    &__title {
+        margin: 0;
+        font-size: t.$font-size-h4;
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+    }
+
+    &__excerpt {
+        @include t.line-clamp(3);
+
+        margin: 0;
+        color: var(--rs-text-muted);
+        font-size: t.$font-size-sm;
+    }
+
+    // Kartu utama: judul lebih besar
+    &--featured &__title {
+        font-size: t.$font-size-h3;
+    }
+
+    // Kartu ringkas: thumbnail di samping (tablet ke atas)
+    &--compact {
+        @include t.respond-up(sm) {
+            flex-direction: row;
+
+            .news-card__media {
+                flex: 0 0 38%;
+                aspect-ratio: auto;
+                min-height: 100%;
+            }
+        }
+
+        .news-card__body {
+            padding: t.space(4) t.space(5);
+        }
+    }
+}

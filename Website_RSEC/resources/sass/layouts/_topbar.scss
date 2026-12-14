@@ -1,0 +1,144 @@
+@use '../abstracts' as t;
+
+// Bar informasi atas — hanya tampil di desktop. Di mobile, informasi
+// penting (IGD & kontak) dipindah ke navbar dan menu offcanvas.
+.topbar {
+    display: none;
+    background: t.$navy-900;
+    color: rgba(#fff, 0.82);
+    font-size: t.$font-size-xs;
+
+    @include t.respond-up(lg) {
+        display: block;
+    }
+
+    &__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: t.space(5);
+        min-height: 2.75rem;
+    }
+
+    &__info,
+    &__actions {
+        display: flex;
+        align-items: center;
+        gap: t.space(5);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__info li {
+        display: flex;
+        align-items: center;
+        gap: t.space(2);
+
+        .bi {
+            color: t.$cyan-400;
+        }
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+
+        &:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+    }
+
+    &__social {
+        display: flex;
+        gap: t.space(1);
+
+        a {
+            display: grid;
+            place-items: center;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            font-size: 0.95rem;
+
+            &:hover {
+                background: rgba(#fff, 0.1);
+                text-decoration: none;
+            }
+        }
+    }
+
+    &__divider {
+        width: 1px;
+        height: 1.25rem;
+        background: rgba(#fff, 0.2);
+    }
+}
+
+// Widget aksesibilitas (ukuran teks + kontras)
+.a11y-controls {
+    display: flex;
+    align-items: center;
+    gap: t.space(1);
+
+    &__label {
+        margin-right: t.space(1);
+    }
+
+    button {
+        display: grid;
+        place-items: center;
+        min-width: 2rem;
+        height: 2rem;
+        padding: 0 t.space(2);
+        border: 1px solid rgba(#fff, 0.2);
+        border-radius: t.$radius-sm;
+        background: transparent;
+        color: inherit;
+        font-weight: t.$font-weight-bold;
+        line-height: 1;
+
+        &:hover {
+            background: rgba(#fff, 0.1);
+            color: #fff;
+        }
+
+        &[aria-pressed='true'] {
+            border-color: #fff;
+            background: #fff;
+            color: t.$navy-900;
+        }
+
+        &:focus-visible {
+            @include t.focus-ring(#fff, 2px);
+        }
+    }
+
+    // Varian terang untuk menu mobile
+    &--light {
+        flex-wrap: wrap;
+        color: var(--rs-text);
+
+        button {
+            min-width: 2.75rem;
+            height: 2.75rem;
+            border-color: var(--rs-border);
+
+            &:hover {
+                background: var(--rs-primary-soft);
+                color: var(--rs-primary-hover);
+            }
+
+            &[aria-pressed='true'] {
+                border-color: var(--rs-primary);
+                background: var(--rs-primary);
+                color: #fff;
+            }
+
+            &:focus-visible {
+                @include t.focus-ring;
+            }
+        }
+    }
+}

@@ -1,0 +1,219 @@
+@use '../abstracts' as t;
+
+.site-navbar {
+    position: sticky;
+    top: 0;
+    z-index: t.$z-navbar;
+    background: rgba(#fff, 0.96);
+    border-bottom: 1px solid transparent;
+    transition:
+        box-shadow t.$transition-base,
+        border-color t.$transition-base;
+
+    @supports (backdrop-filter: blur(8px)) {
+        background: rgba(#fff, 0.88);
+        backdrop-filter: saturate(1.4) blur(12px);
+    }
+
+    // Ditambahkan oleh JS saat halaman di-scroll
+    &.is-scrolled {
+        border-color: var(--rs-border);
+        box-shadow: t.$shadow-sm;
+    }
+
+    &__inner {
+        display: flex;
+        align-items: center;
+        gap: t.space(4);
+        height: var(--rs-navbar-height);
+    }
+
+    // -------------------------------------------------------------------------
+    // Brand
+    // -------------------------------------------------------------------------
+    &__brand {
+        display: flex;
+        align-items: center;
+        gap: t.space(3);
+        margin-right: auto;
+        color: var(--rs-text);
+        text-decoration: none;
+
+        img {
+            width: auto;
+            height: 2.5rem;
+
+            @include t.respond-up(xl) {
+                height: 2.875rem;
+            }
+        }
+
+        &:hover {
+            color: var(--rs-text);
+        }
+    }
+
+    &__brand-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.15;
+
+        strong {
+            font-size: 1rem;
+            font-weight: t.$font-weight-extrabold;
+            letter-spacing: -0.01em;
+
+            @include t.respond-up(xl) {
+                font-size: 1.0625rem;
+            }
+        }
+
+        span {
+            color: var(--rs-text-muted);
+            font-size: 0.75rem;
+            font-weight: t.$font-weight-medium;
+        }
+    }
+
+    // -------------------------------------------------------------------------
+    // Menu desktop (≥ xl). Di bawah xl memakai menu offcanvas.
+    // -------------------------------------------------------------------------
+    &__menu {
+        display: none;
+        align-items: center;
+        gap: t.space(1);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        @include t.respond-up(xl) {
+            display: flex;
+        }
+    }
+
+    &__link {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: t.space(1);
+        height: 2.75rem;
+        padding: 0 0.85rem;
+        border: 0;
+        border-radius: t.$radius-sm;
+        background: transparent;
+        color: var(--rs-text);
+        font-size: t.$font-size-sm;
+        font-weight: t.$font-weight-semibold;
+        text-decoration: none;
+
+        &:hover,
+        &[aria-expanded='true'] {
+            background: var(--rs-primary-soft);
+            color: var(--rs-primary-hover);
+        }
+
+        &.is-active {
+            color: var(--rs-primary);
+
+            &::after {
+                content: '';
+                position: absolute;
+                right: 0.85rem;
+                bottom: 0.3rem;
+                left: 0.85rem;
+                height: 2px;
+                border-radius: 2px;
+                background: currentColor;
+            }
+        }
+
+        // Ikon panah dropdown
+        &.dropdown-toggle::after {
+            display: none;
+        }
+
+        .bi-chevron-down {
+            font-size: 0.7rem;
+
+            @include t.motion-safe {
+                transition: transform t.$transition-fast;
+            }
+        }
+
+        &[aria-expanded='true'] .bi-chevron-down {
+            transform: rotate(180deg);
+        }
+    }
+
+    .dropdown-menu {
+        min-width: 15rem;
+        margin-top: t.space(2) !important;
+        font-size: t.$font-size-sm;
+
+        .dropdown-item {
+            border-radius: t.$radius-sm;
+            font-weight: t.$font-weight-medium;
+
+            &.active {
+                font-weight: t.$font-weight-bold;
+            }
+        }
+
+        &.show {
+            padding-inline: t.space(2);
+        }
+    }
+
+    // -------------------------------------------------------------------------
+    // Tombol aksi
+    // -------------------------------------------------------------------------
+    &__actions {
+        display: flex;
+        align-items: center;
+        gap: t.space(2);
+    }
+
+    &__cta {
+        display: none;
+
+        @include t.respond-up(md) {
+            display: inline-flex;
+        }
+    }
+
+    // Tombol telepon IGD versi ikon untuk layar kecil
+    &__emergency {
+        .btn-rs__text {
+            display: none;
+
+            @include t.respond-up(sm) {
+                display: inline;
+            }
+        }
+
+        @include t.respond-down(sm) {
+            width: 3rem;
+            padding: 0;
+        }
+    }
+
+    &__toggler {
+        @include t.touch-target(3rem);
+
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--rs-border);
+        border-radius: t.$radius-md;
+        background: var(--rs-surface);
+        color: var(--rs-text);
+        font-size: 1.5rem;
+
+        &:hover {
+            background: var(--rs-primary-soft);
+        }
+
+        @include t.respond-up(xl) {
+            display: none;
+        }
+    }
+}
