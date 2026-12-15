@@ -4,7 +4,7 @@
 // penting (IGD & kontak) dipindah ke navbar dan menu offcanvas.
 .topbar {
     display: none;
-    background: t.$navy-900;
+    background: rgb(122, 68, 71);
     color: rgba(#fff, 0.82);
     font-size: t.$font-size-xs;
 
@@ -36,7 +36,7 @@
         gap: t.space(2);
 
         .bi {
-            color: t.$cyan-400;
+            color: t.$rose-300;
         }
     }
 
@@ -107,7 +107,7 @@
         &[aria-pressed='true'] {
             border-color: #fff;
             background: #fff;
-            color: t.$navy-900;
+            color: t.$rose-900;
         }
 
         &:focus-visible {

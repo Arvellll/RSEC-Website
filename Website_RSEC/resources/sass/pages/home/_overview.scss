@@ -47,7 +47,7 @@
             gap: t.space(3);
             padding: t.space(3) t.space(5) t.space(3) t.space(3);
             border-radius: t.$radius-lg;
-            background: t.$teal-800;
+            background: t.$rose-800;
             color: #fff;
             box-shadow: t.$shadow-md;
 
@@ -126,7 +126,7 @@
     // -------------------------------------------------------------------------
     .stats {
         padding-block: clamp(3rem, 2.5rem + 2vw, 4.5rem);
-        background: t.$teal-800;
+        background: t.$rose-800;
         color: #fff;
 
         &__grid {

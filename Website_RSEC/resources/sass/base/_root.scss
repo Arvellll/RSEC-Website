@@ -34,15 +34,15 @@ html[data-text-size='xl'] {
 
 // Mode kontras tinggi
 html[data-contrast='high'] {
-    --rs-primary: #{t.$teal-900};
+    --rs-primary: #{t.$rose-900};
     --rs-primary-hover: #000;
     --rs-text: #000;
     --rs-text-muted: #1d2b36;
-    --rs-border: #{t.$slate-600};
+    --rs-border: #{t.$ink-600};
     --rs-bg: #fff;
     --rs-danger: #8a1c12;
 
-    a:not(.btn-rs) {
+    a:not(.btn-rs):not(.site-navbar__brand):not(.site-navbar__link):not(.dropdown-item):not(.quick-access__item) {
         text-decoration: underline !important;
         text-underline-offset: 0.2em;
     }

@@ -48,8 +48,10 @@
             }
         }
 
-        &:hover {
+        &:hover,
+        &:focus {
             color: var(--rs-text);
+            text-decoration: none;
         }
     }
 
@@ -60,12 +62,7 @@
 
         strong {
             font-size: 1rem;
-            font-weight: t.$font-weight-extrabold;
             letter-spacing: -0.01em;
-
-            @include t.respond-up(xl) {
-                font-size: 1.0625rem;
-            }
         }
 
         span {
@@ -110,6 +107,11 @@
         &[aria-expanded='true'] {
             background: var(--rs-primary-soft);
             color: var(--rs-primary-hover);
+        }
+
+        &:hover,
+        &:focus {
+            text-decoration: none;
         }
 
         &.is-active {
@@ -175,6 +177,8 @@
 
     &__cta {
         display: none;
+        background: #4a96ac;
+        
 
         @include t.respond-up(md) {
             display: inline-flex;

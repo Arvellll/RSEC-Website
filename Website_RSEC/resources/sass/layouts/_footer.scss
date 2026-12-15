@@ -1,7 +1,7 @@
 @use '../abstracts' as t;
 
 .site-footer {
-    background: t.$navy-900;
+    background: t.$rose-900;
     color: rgba(#fff, 0.78);
     font-size: t.$font-size-sm;
 
@@ -19,7 +19,7 @@
     // Pita informasi darurat
     // -------------------------------------------------------------------------
     &__emergency {
-        background: t.$teal-800;
+        background: t.$rose-800;
         color: #fff;
     }
 
@@ -124,7 +124,7 @@
 
         .bi {
             margin-top: 0.1rem;
-            color: t.$cyan-400;
+            color: t.$rose-300;
         }
     }
 

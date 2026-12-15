@@ -20,7 +20,7 @@
 
         &:hover,
         &:focus-within {
-            border-color: t.$teal-200;
+            border-color: t.$rose-200;
             box-shadow: t.$shadow-md;
         }
 
@@ -59,7 +59,7 @@
         height: 3.5rem;
         border-radius: 50%;
         background: t.$blue-100;
-        color: t.$teal-800;
+        color: t.$rose-800;
         font-size: 1.5rem;
     }
 

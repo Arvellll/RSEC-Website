@@ -16,8 +16,8 @@
             @foreach ($quickLinks as $link)
                 @php($emergency = $link['emergency'] ?? false)
                 <li>
-                    <a href="{{ $link['url'] }}" @class(['quick-access__item', 'quick-access__item--emergency' => $emergency])>
-                        <span @class(['icon-tile', 'icon-tile--danger' => $emergency]) aria-hidden="true">
+                    <a  href="{{ $link['url'] }}" @class(['quick-access__item', 'quick-access__item--emergency', 'igd' => $emergency])>
+                        <span class="igd" @class(['icon-tile', 'icon-tile--danger' => $emergency]) aria-hidden="true">
                             <i class="bi bi-{{ $link['icon'] }}"></i>
                         </span>
                         <span>

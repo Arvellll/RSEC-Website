@@ -9,7 +9,9 @@
     h1 {
         margin: 0;
         font-size: t.$font-size-h2;
+        
     }
+    
 
     .breadcrumb-rs {
         display: flex;
@@ -24,7 +26,7 @@
         li + li::before {
             content: '/';
             margin-right: t.space(2);
-            color: t.$slate-400;
+            color: t.$ink-400;
         }
 
         a {

@@ -22,13 +22,13 @@
         display: grid;
         place-items: center;
         padding: t.space(5);
-        color: t.$teal-800;
+        color: t.$rose-800;
         text-align: center;
         background:
             radial-gradient(circle at 18% 22%, rgba(t.$rose-200, 0.55) 0 18%, transparent 19%),
             radial-gradient(circle at 84% 78%, rgba(t.$yellow-400, 0.45) 0 16%, transparent 17%),
             radial-gradient(circle at 70% 18%, rgba(#fff, 0.65) 0 10%, transparent 11%),
-            linear-gradient(140deg, t.$blue-100 0%, t.$teal-100 100%);
+            linear-gradient(140deg, t.$blue-100 0%, t.$rose-100 100%);
     }
 
     &__placeholder-inner {
@@ -50,7 +50,7 @@
 
     &__hint {
         font-size: t.$font-size-xs;
-        color: t.$navy-700;
+        color: t.$ink-700;
         opacity: 0.85;
         word-break: break-all;
     }

@@ -40,18 +40,18 @@
     }
 
     &--primary {
-        background: var(--rs-primary);
+        background: #397e91;
         color: #fff;
 
         &:hover,
         &:focus-visible {
-            background: var(--rs-primary-hover);
+            background: #2f6d7e;
             color: #fff;
         }
     }
 
     &--outline {
-        border-color: t.$teal-200;
+        border-color: t.$rose-200;
         background: var(--rs-surface);
         color: var(--rs-primary);
 
@@ -59,7 +59,7 @@
         &:focus-visible {
             border-color: var(--rs-primary);
             background: var(--rs-primary-soft);
-            color: var(--rs-primary-hover);
+            color: var(--rs-primary);
         }
     }
 
@@ -75,12 +75,12 @@
 
     &--light {
         background: #fff;
-        color: t.$teal-800;
+        color: t.$rose-800;
 
         &:hover,
         &:focus-visible {
-            background: t.$teal-50;
-            color: t.$teal-900;
+            background: t.$rose-50;
+            color: t.$rose-900;
         }
     }
 

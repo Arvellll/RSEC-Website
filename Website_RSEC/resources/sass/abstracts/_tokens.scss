@@ -4,9 +4,11 @@
 // Satu-satunya tempat nilai warna, tipografi, spacing, radius & shadow
 // dideklarasikan. Komponen TIDAK boleh menulis hex langsung.
 //
-// Arah warna: deep teal (diturunkan dari biru muda logo) sebagai warna
-// utama; pink, rose & kuning dari logo dipakai hemat sebagai aksen
-// identitas (mis. layanan Ibu & Anak).
+// Arah warna: diambil dari logo rumah sakit. Soft Pink (#E9A4A5) &
+// Dusty Rose (#B77B7D) adalah identitas utama; Pastel Blue (#BBD5D9) untuk
+// latar yang tenang; Soft Yellow (#E9CE59) sebagai aksen perhatian.
+// Warna pastel terlalu pucat untuk teks, jadi teks & tombol memakai turunan
+// rose yang lebih gelap agar tetap lolos WCAG AA.
 // =============================================================================
 
 @use 'sass:map';
@@ -14,40 +16,37 @@
 // -----------------------------------------------------------------------------
 // Palet mentah
 // -----------------------------------------------------------------------------
-$teal-900: #073f43;
-$teal-800: #0a5257;
-$teal-700: #0f6e74; // primary — kontras 6.0:1 di atas putih
-$teal-600: #1a858b;
-$teal-200: #b9dcdf;
-$teal-100: #ddeff0;
-$teal-50: #eef7f7;
+// Rose — identitas utama (Soft Pink & Dusty Rose dari logo)
+$rose-900: #c4888b; // latar gelap (topbar, footer) — putih 10.5:1
+$rose-800: #7a4447; // hover — 7.7:1
+$rose-700: #8f5457; // primary — kontras 5.9:1 di atas putih
+$rose-500: #b77b7d; // Dusty Rose — dekoratif saja, bukan untuk teks
+$rose-300: #e9a4a5; // Soft Pink — dekoratif / teks di atas rose-900
+$rose-200: #f4cfcf;
+$rose-100: #f8e3e3;
+$rose-50: #fbf1f1;
 
-$blue-200: #c4dde6;
-$blue-100: #d6e8ee; // biru muda logo
-$blue-50: #f2f8fa;
+// Blue — Pastel Blue dari logo, untuk latar yang tenang
+$blue-700: #3f6a70; // teks di atas latar biru — 6.0:1 di atas putih
+$blue-400: #bbd5d9; // Pastel Blue
+$blue-200: #d4e5e8;
+$blue-100: #e5eff1;
+$blue-50: #f4f9fa;
 
-$cyan-400: #5fb8c2; // dekoratif saja, bukan untuk teks
-
-$navy-900: #0f2a3d; // teks utama — 14.8:1
-$navy-800: #173a52;
-$navy-700: #24415a;
-
-$slate-600: #536474; // teks sekunder — 6.1:1 di atas putih
-$slate-400: #8796a3;
-$slate-200: #d5dde3;
-$slate-100: #e2e8ec;
+// Netral hangat (abu keunguan agar serasi dengan rose)
+$ink-900: #2f2a2e; // teks utama — 14.1:1
+$ink-700: #4a3f43;
+$ink-600: #64585c; // teks sekunder — 6.8:1 di atas putih
+$ink-400: #9a8f93;
+$ink-200: #e6dcde;
+$ink-100: #efe8e9;
 
 $white: #ffffff;
 
-// Aksen dari logo
-$rose-700: #8f4c50; // teks di atas rose-50 — 5.7:1
-$rose-400: #c27f82;
-$rose-200: #f4b9bc;
-$rose-50: #fbf0f0;
-
-$yellow-800: #6b560c; // teks di atas yellow-50 — 6.7:1
-$yellow-400: #efd566;
-$yellow-50: #fdf8e4;
+// Yellow — Soft Yellow dari logo, aksen perhatian
+$yellow-800: #6e5a12; // teks di atas yellow-50 — 6.2:1
+$yellow-400: #e9ce59; // Soft Yellow
+$yellow-50: #fcf6df;
 
 $red-800: #912018;
 $red-700: #b42318; // darurat / IGD — 6.5:1
@@ -59,22 +58,22 @@ $green-50: #eaf6ef;
 // -----------------------------------------------------------------------------
 // Peran warna (semantik)
 // -----------------------------------------------------------------------------
-$primary: $teal-700;
-$primary-hover: $teal-800;
-$primary-soft: $teal-50;
-$secondary: $blue-100;
-$accent: $cyan-400;
+$primary: $rose-700;
+$primary-hover: $rose-800;
+$primary-soft: $rose-50;
+$secondary: $blue-400;
+$accent: $yellow-400;
 $danger: $red-700;
 $danger-soft: $red-50;
 $success: $green-700;
 
-$text: $navy-900;
-$text-muted: $slate-600;
-$text-subtle: $slate-400;
+$text: $ink-900;
+$text-muted: $ink-600;
+$text-subtle: $ink-400;
 $bg: $blue-50;
 $surface: $white;
-$border: $slate-100;
-$border-strong: $slate-200;
+$border: $ink-100;
+$border-strong: $ink-200;
 
 // -----------------------------------------------------------------------------
 // Tipografi
@@ -139,8 +138,8 @@ $radius-lg: 1rem;
 $radius-xl: 1.5rem;
 $radius-pill: 999px;
 
-$shadow-sm: 0 1px 2px rgba($navy-900, 0.06), 0 2px 8px rgba($navy-900, 0.04);
-$shadow-md: 0 18px 40px -16px rgba($navy-900, 0.18), 0 2px 6px rgba($navy-900, 0.04);
+$shadow-sm: 0 1px 2px rgba($ink-900, 0.06), 0 2px 8px rgba($ink-900, 0.04);
+$shadow-md: 0 18px 40px -16px rgba($ink-900, 0.18), 0 2px 6px rgba($ink-900, 0.04);
 
 // -----------------------------------------------------------------------------
 // Breakpoint (min-width, sama dengan Bootstrap) & container

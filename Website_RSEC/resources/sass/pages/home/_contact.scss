@@ -47,7 +47,7 @@
 
                 a {
                     color: var(--rs-text);
-                    text-decoration-color: t.$teal-200;
+                    text-decoration-color: t.$rose-200;
 
                     &:hover {
                         color: var(--rs-primary);
@@ -89,7 +89,7 @@
                 justify-items: center;
                 gap: t.space(2);
                 padding: t.space(5);
-                color: t.$teal-800;
+                color: t.$rose-800;
                 text-align: center;
 
                 .bi {

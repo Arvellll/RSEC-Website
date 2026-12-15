@@ -6,6 +6,17 @@
         z-index: 2;
         margin-top: clamp(-4.5rem, -3rem - 2vw, -3.5rem);
 
+        .igd{
+            &:hover{
+                background: var(--rs-danger);
+                color: #fff;
+                span{
+                    color: #fff;
+                }
+            }
+            
+            
+        }
         &__panel {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -31,7 +42,10 @@
                 box-shadow:
                     1px 0 0 var(--rs-border),
                     0 1px 0 var(--rs-border);
+                   
+                    
             }
+            
         }
 
         &__item {
@@ -48,7 +62,7 @@
             @include t.respond-up(md) {
                 padding: t.space(6) t.space(5);
             }
-
+            
             &:hover,
             &:focus-visible {
                 background: var(--rs-primary-soft);
