@@ -5,7 +5,10 @@
         position: relative;
         overflow: hidden;
         padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) clamp(5.5rem, 4rem + 4vw, 7.5rem);
-        background: var(--rs-bg);
+        background:
+        radial-gradient(circle at 0% 10%, rgba(t.$rose-300, 0.28), transparent 42%),
+        radial-gradient(circle at 100% 100%, rgba(t.$blue-400, 0.45), transparent 45%),
+        var(--rs-bg);
 
         // Bentuk dekoratif lembut — merujuk lengkung logo, tanpa gradien mencolok.
         &::before {

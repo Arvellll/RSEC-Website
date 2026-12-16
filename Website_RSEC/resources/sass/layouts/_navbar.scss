@@ -17,7 +17,7 @@
 
     // Ditambahkan oleh JS saat halaman di-scroll
     &.is-scrolled {
-        border-color: var(--rs-border);
+        border-color: #dcdde0;
         box-shadow: t.$shadow-sm;
     }
 
@@ -185,12 +185,60 @@
         }
     }
 
-    // Tombol telepon IGD versi ikon untuk layar kecil
-    &__emergency {
-        .btn-rs__text {
+    // Tombol daftar eHealth: logo Pemkot Surabaya + label dua baris.
+    // Layar kecil: hanya logo.
+    &__ehealth {
+        gap: t.space(2);
+        padding-inline: t.space(3);
+        border-color: rgba(t.$green-700, 0.35);
+        background: t.$green-50;
+        line-height: 1.1;
+        text-align: left;
+
+        &:hover,
+        &:focus-visible {
+            border-color: t.$green-700;
+            background: t.$green-700;
+
+            .site-navbar__ehealth-text small,
+            .site-navbar__ehealth-text strong,
+            .site-navbar__ehealth-ext {
+                color: #fff;
+            }
+        }
+
+        &-logo {
+            width: auto;
+            height: 1.75rem;
+            flex-shrink: 0;
+        }
+
+        &-text {
             display: none;
+            flex-direction: column;
+
+            small {
+                color: rgba(t.$green-700, 0.8);
+                font-size: 0.6875rem;
+                font-weight: t.$font-weight-medium;
+            }
+
+            strong {
+                color: t.$green-700;
+                font-size: t.$font-size-sm;
+            }
 
             @include t.respond-up(sm) {
+                display: flex;
+            }
+        }
+
+        &-ext {
+            display: none;
+            color: t.$green-700;
+            font-size: 0.75rem;
+
+            @include t.respond-up(lg) {
                 display: inline;
             }
         }

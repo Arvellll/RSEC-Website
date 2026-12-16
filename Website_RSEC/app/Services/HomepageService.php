@@ -7,7 +7,8 @@ use Illuminate\Support\Carbon;
 /**
  * Menyediakan konten dinamis beranda.
  *
- * Saat ini dokter dan berita masih DATA DEMO karena tabel dan CMS
+ * Dokter unggulan diambil dari jadwal resmi (DoctorScheduleService).
+ * Berita masih DATA DEMO karena tabel dan CMS
  * belum dibangun (Phase 5/6). Setiap item demo memiliki 'is_demo' => true
  * dan ditampilkan dengan label DEMO. Saat model Eloquent tersedia, ganti
  * isi kedua method ini dengan query; bentuk array yang dikembalikan
@@ -16,17 +17,51 @@ use Illuminate\Support\Carbon;
 class HomepageService
 {
     /**
-     * @return list<array{name: string, specialty: string, clinic: string, days: list<string>, time: string, is_demo: bool}>
+     * Dokter yang ditampilkan di beranda: [slug klinik, urutan dokter, label spesialisasi].
+     * Nama & jadwal diambil dari config/doctor_schedule.php (data resmi).
+     */
+    protected const FEATURED = [
+        ['anak', 0, 'Spesialis Anak'],
+        ['obgyn', 0, 'Spesialis Obstetri & Ginekologi'],
+        ['penyakit-dalam', 0, 'Spesialis Penyakit Dalam'],
+        ['jantung', 0, 'Spesialis Jantung & Pembuluh Darah'],
+    ];
+
+    public function __construct(protected DoctorScheduleService $schedule) {}
+
+    /**
+     * @return list<array{name: string, specialty: string, clinic: string, days: list<string>, times: list<string>, is_demo: bool}>
      */
     public function featuredDoctors(): array
     {
-        // Spesialisasi diambil dari daftar klinik resmi; nama & jadwal adalah DEMO.
-        return [
-            ['name' => 'dr. Nama Dokter, Sp.A', 'specialty' => 'Spesialis Anak', 'clinic' => 'Klinik Anak', 'days' => ['Sen', 'Rab', 'Jum'], 'time' => '08.00 – 12.00', 'is_demo' => true],
-            ['name' => 'dr. Nama Dokter, Sp.OG', 'specialty' => 'Spesialis Obstetri & Ginekologi', 'clinic' => 'Klinik Obgyn', 'days' => ['Sel', 'Kam'], 'time' => '08.00 – 12.00', 'is_demo' => true],
-            ['name' => 'dr. Nama Dokter, Sp.PD', 'specialty' => 'Spesialis Penyakit Dalam', 'clinic' => 'Klinik Penyakit Dalam', 'days' => ['Sen', 'Sel', 'Kam'], 'time' => '07.30 – 12.00', 'is_demo' => true],
-            ['name' => 'drg. Nama Dokter, Sp.KGA', 'specialty' => 'Spesialis Kedokteran Gigi Anak', 'clinic' => 'Klinik Gigi Anak', 'days' => ['Rab', 'Jum'], 'time' => '08.00 – 11.00', 'is_demo' => true],
-        ];
+        $clinics = collect($this->schedule->clinics())->keyBy('slug');
+
+        return collect(self::FEATURED)
+            ->map(function (array $item) use ($clinics) {
+                [$slug, $index, $specialty] = $item;
+                $clinic = $clinics->get($slug);
+                $doctor = $clinic['doctors'][$index] ?? null;
+
+                if (! $clinic || ! $doctor) {
+                    return null;
+                }
+
+                return [
+                    'slug' => $slug,
+                    'name' => $doctor['name'],
+                    'specialty' => $specialty,
+                    'clinic' => $clinic['name'].' · '.$clinic['floor_label'],
+                    'days' => array_map(fn (int $d) => DoctorScheduleService::DAY_SHORT[$d], $clinic['open_days']),
+                    'times' => array_map(
+                        fn (array $row) => $row['days'].' · '.$row['time'].($row['type'] === 'sore' ? ' (sore)' : ''),
+                        $clinic['summary'],
+                    ),
+                    'is_demo' => false,
+                ];
+            })
+            ->filter()
+            ->values()
+            ->all();
     }
 
     /**

@@ -9,11 +9,13 @@ import { Collapse, Dropdown, Offcanvas } from 'bootstrap';
 
 import Alpine from 'alpinejs';
 import { registerA11yStore } from './modules/accessibility';
+import { registerDoctorSchedule } from './modules/doctor-schedule';
 import { initNavbar } from './modules/navbar';
 
 window.bootstrap = { Collapse, Dropdown, Offcanvas };
 
 registerA11yStore(Alpine);
+registerDoctorSchedule(Alpine);
 window.Alpine = Alpine;
 Alpine.start();
 

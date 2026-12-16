@@ -1,10 +1,19 @@
 <?php
 
+use App\Http\Controllers\Frontend\AboutController;
 use App\Http\Controllers\Frontend\ComingSoonController;
+use App\Http\Controllers\Frontend\DoctorScheduleController;
 use App\Http\Controllers\Frontend\HomeController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
+Route::get('informasi/jadwal-dokter', DoctorScheduleController::class)->name('informasi.jadwal-dokter');
+
+Route::prefix('profil')->name('profil.')->group(function () {
+    Route::get('/', AboutController::class)->name('tentang');
+    // Visi, misi & nilai tampil di halaman Tentang; URL lama tetap berfungsi.
+    Route::redirect('visi-misi', '/profil#visi-misi', 301)->name('visi-misi');
+});
 
 /*
 |--------------------------------------------------------------------------
@@ -19,9 +28,7 @@ Route::get('/', HomeController::class)->name('home');
 
 Route::controller(ComingSoonController::class)->group(function () {
     Route::prefix('profil')->name('profil.')->group(function () {
-        Route::get('/', 'show')->name('tentang')->defaults('title', 'Tentang Rumah Sakit');
         Route::get('sejarah', 'show')->name('sejarah')->defaults('title', 'Sejarah');
-        Route::get('visi-misi', 'show')->name('visi-misi')->defaults('title', 'Visi, Misi & Nilai');
         Route::get('struktur-organisasi', 'show')->name('struktur')->defaults('title', 'Struktur Organisasi');
         Route::get('direktur', 'show')->name('direktur')->defaults('title', 'Direktur');
         Route::get('maklumat-pelayanan', 'show')->name('maklumat')->defaults('title', 'Maklumat Pelayanan');
@@ -40,7 +47,6 @@ Route::controller(ComingSoonController::class)->group(function () {
     Route::get('dokter', 'show')->name('dokter.index')->defaults('title', 'Dokter Kami');
 
     Route::prefix('informasi')->name('informasi.')->group(function () {
-        Route::get('jadwal-dokter', 'show')->name('jadwal-dokter')->defaults('title', 'Jadwal Dokter');
         Route::get('ketersediaan-kamar', 'show')->name('ketersediaan-kamar')->defaults('title', 'Ketersediaan Kamar');
         Route::get('indikator-mutu', 'show')->name('indikator-mutu')->defaults('title', 'Capaian Indikator Mutu');
         Route::get('alur-pendaftaran', 'show')->name('alur-pendaftaran')->defaults('title', 'Alur Pendaftaran');

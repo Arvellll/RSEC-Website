@@ -1,0 +1,384 @@
+@use '../abstracts' as t;
+
+// =============================================================================
+// Halaman Tentang Rumah Sakit (profil, visi-misi, nilai dasar, filosofi)
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// Header
+// -----------------------------------------------------------------------------
+.about-hero {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 92% 10%, rgba(t.$rose-300, 0.28), transparent 42%),
+        radial-gradient(circle at 0% 100%, rgba(t.$blue-400, 0.45), transparent 45%),
+        var(--rs-bg);
+
+    &__grid {
+        display: grid;
+        gap: t.space(6);
+        align-items: center;
+
+        @include t.respond-up(lg) {
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+            gap: t.space(8);
+        }
+    }
+
+    h1 {
+        font-size: t.$font-size-display;
+    }
+
+    &__lead {
+        max-width: 36rem;
+        margin: t.space(4) 0 t.space(5);
+        color: var(--rs-text-muted);
+        font-size: t.$font-size-lg;
+    }
+
+    &__motto {
+        display: inline-flex;
+        align-items: center;
+        gap: t.space(3);
+        margin: 0 0 t.space(5);
+        padding: t.space(3) t.space(4);
+        border-left: 4px solid t.$yellow-400;
+        border-radius: t.$radius-md;
+        background: rgba(#fff, 0.75);
+        font-weight: t.$font-weight-semibold;
+
+        .bi {
+            color: var(--rs-primary);
+            font-size: 1.5rem;
+        }
+
+        small {
+            @include t.eyebrow;
+
+            display: block;
+            color: var(--rs-text-muted);
+        }
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: t.space(3);
+    }
+
+    &__media .photo {
+        aspect-ratio: 4 / 3;
+        border-radius: t.$radius-xl;
+        box-shadow: t.$shadow-md;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Profil singkat + angka
+// -----------------------------------------------------------------------------
+.about-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: t.space(4);
+    margin: 0;
+
+    &__item {
+        display: grid;
+        grid-template-areas:
+            'icon'
+            'value'
+            'label';
+        gap: t.space(2);
+        padding: t.space(5);
+        border: 1px solid var(--rs-border);
+        border-radius: t.$radius-lg;
+        background: var(--rs-surface);
+        box-shadow: t.$shadow-sm;
+
+        .icon-tile {
+            grid-area: icon;
+        }
+
+        dt {
+            grid-area: label;
+            color: var(--rs-text-muted);
+            font-size: t.$font-size-sm;
+            font-weight: t.$font-weight-medium;
+        }
+
+        dd {
+            grid-area: value;
+            margin: 0;
+            color: var(--rs-text);
+            font-size: t.$font-size-h2;
+            font-weight: t.$font-weight-extrabold;
+            line-height: 1;
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Visi & Misi
+// -----------------------------------------------------------------------------
+.about-vision,
+.about-mission {
+    height: 100%;
+    padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    border-radius: t.$radius-xl;
+
+    h3 {
+        margin: 0 0 t.space(4);
+        font-size: t.$font-size-h3;
+    }
+}
+
+.about-vision {
+    display: flex;
+    flex-direction: column;
+    gap: t.space(4);
+    background: t.$rose-700;
+    color: t.$white;
+
+    .icon-tile {
+        background: rgba(#fff, 0.16);
+        color: t.$white;
+    }
+
+    h3 {
+        margin: 0;
+        color: t.$rose-100;
+        @include t.eyebrow;
+    }
+
+    blockquote {
+        margin: 0;
+
+        p {
+            margin: 0;
+            font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
+            font-weight: t.$font-weight-bold;
+            line-height: 1.35;
+            letter-spacing: t.$letter-spacing-heading;
+        }
+    }
+}
+
+.about-mission {
+    border: 1px solid var(--rs-border);
+    background: var(--rs-surface);
+
+    h3 .bi {
+        color: var(--rs-primary);
+    }
+
+    ol {
+        display: grid;
+        gap: t.space(4);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    li {
+        display: flex;
+        gap: t.space(4);
+        align-items: flex-start;
+    }
+
+    &__num {
+        display: inline-grid;
+        flex-shrink: 0;
+        place-items: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: t.$radius-sm;
+        background: var(--rs-primary-soft);
+        color: var(--rs-primary);
+        font-size: t.$font-size-sm;
+        font-weight: t.$font-weight-extrabold;
+    }
+
+    li > span:last-child {
+        padding-top: 0.35rem;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Nilai dasar
+// -----------------------------------------------------------------------------
+.about-values__grid {
+    display: grid;
+    gap: t.space(4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include t.respond-up(sm) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include t.respond-up(lg) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.about-value {
+    position: relative;
+    overflow: hidden;
+    padding: t.space(6) t.space(5) t.space(5);
+    border: 1px solid var(--rs-border);
+    border-radius: t.$radius-xl;
+    background: var(--rs-surface);
+    box-shadow: t.$shadow-sm;
+
+    @include t.motion-safe {
+        transition: transform t.$transition-base, box-shadow t.$transition-base;
+
+        &:hover {
+            transform: translateY(-4px);
+            box-shadow: t.$shadow-md;
+        }
+    }
+
+    // Huruf akronim besar sebagai elemen dekoratif
+    &__letter {
+        position: absolute;
+        top: -0.75rem;
+        right: t.space(3);
+        color: t.$rose-100;
+        font-size: 6rem;
+        font-weight: t.$font-weight-extrabold;
+        line-height: 1;
+        pointer-events: none;
+    }
+
+    &__icon {
+        position: relative;
+        display: inline-grid;
+        place-items: center;
+        width: 3rem;
+        height: 3rem;
+        margin-bottom: t.space(4);
+        border-radius: t.$radius-md;
+        background: var(--rs-primary-soft);
+        color: var(--rs-primary);
+        font-size: 1.375rem;
+    }
+
+    h3 {
+        position: relative;
+        margin: 0 0 t.space(2);
+        font-size: t.$font-size-h4;
+    }
+
+    p {
+        position: relative;
+        margin: 0;
+        color: var(--rs-text-muted);
+        font-size: t.$font-size-sm;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Filosofi nama
+// -----------------------------------------------------------------------------
+.about-philosophy {
+    &__terms {
+        display: grid;
+        gap: t.space(4);
+        margin: 0;
+    }
+
+    &__term {
+        display: grid;
+        gap: t.space(2);
+        padding: t.space(5);
+        border-left: 4px solid t.$rose-500;
+        border-radius: t.$radius-md;
+        background: var(--rs-surface);
+
+        &:nth-child(2) {
+            border-left-color: t.$blue-400;
+        }
+
+        dt {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: t.space(3);
+        }
+
+        dd {
+            margin: 0;
+            color: var(--rs-text-muted);
+        }
+    }
+
+    &__word {
+        font-size: t.$font-size-h3;
+        font-weight: t.$font-weight-extrabold;
+        color: var(--rs-primary);
+    }
+
+    &__meaning {
+        color: var(--rs-text-muted);
+        font-size: t.$font-size-sm;
+        font-style: italic;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Tautan profil lainnya
+// -----------------------------------------------------------------------------
+.about-more {
+    &__grid {
+        display: grid;
+        gap: t.space(3);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        @include t.respond-up(md) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        @include t.respond-up(lg) {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    &__link {
+        @include t.touch-target;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: t.space(3);
+        padding: t.space(4) t.space(5);
+        border: 1px solid var(--rs-border);
+        border-radius: t.$radius-lg;
+        background: var(--rs-surface);
+        color: var(--rs-text);
+        font-weight: t.$font-weight-semibold;
+        text-decoration: none;
+
+        .bi {
+            color: var(--rs-primary);
+            transition: transform t.$transition-fast;
+        }
+
+        &:hover {
+            border-color: var(--rs-primary);
+            color: var(--rs-primary);
+
+            .bi {
+                transform: translateX(4px);
+            }
+        }
+
+        &:focus-visible {
+            @include t.focus-ring;
+        }
+    }
+}

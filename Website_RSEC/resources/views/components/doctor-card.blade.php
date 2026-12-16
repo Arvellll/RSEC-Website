@@ -11,7 +11,7 @@
         </span>
         <div>
             <h3 class="doctor-card__name">
-                <a href="{{ route('informasi.jadwal-dokter') }}" class="stretched-link">{{ $doctor['name'] }}</a>
+                <a href="{{ route('informasi.jadwal-dokter') }}{{ isset($doctor['slug']) ? '#klinik-'.$doctor['slug'] : '' }}" class="stretched-link">{{ $doctor['name'] }}</a>
             </h3>
             <p class="doctor-card__specialty">{{ $doctor['specialty'] }}</p>
         </div>
@@ -36,8 +36,14 @@
         </div>
         <div>
             <dt class="visually-hidden">Jam praktik</dt>
-            <dd class="m-0 d-flex align-items-center gap-2">
-                <i class="bi bi-clock" aria-hidden="true"></i>{{ $doctor['time'] }} WIB</dd>
+            <dd class="m-0 d-flex align-items-start gap-2">
+                <i class="bi bi-clock" aria-hidden="true"></i>
+                <span>
+                    @foreach ($doctor['times'] ?? [$doctor['time']] as $time)
+                        <span class="d-block">{{ $time }} WIB</span>
+                    @endforeach
+                </span>
+            </dd>
         </div>
     </dl>
 </article>

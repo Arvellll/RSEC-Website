@@ -1,5 +1,5 @@
 @props(['navigation'])
-@php($contact = config('hospital.contact'))
+@php($registration = config('hospital.external.registration'))
 
 <header class="site-navbar" data-site-navbar>
     <div class="container site-navbar__inner">
@@ -53,11 +53,16 @@
         </nav>
 
         <div class="site-navbar__actions">
-            <a href="{{ $contact['phone_href'] }}"
-               class="btn-rs btn-rs--emergency-outline site-navbar__emergency"
-               aria-label="IGD 24 Jam, telepon {{ $contact['phone'] }}">
-                <i class="bi bi-telephone-fill" aria-hidden="true"></i>
-                <span class="btn-rs__text">IGD 24 Jam</span>
+            <a href="{{ $registration['url'] }}" target="_blank" rel="noopener"
+               class="btn-rs btn-rs--outline site-navbar__ehealth"
+               aria-label="Daftar online melalui eHealth (tab baru)">
+                <img src="{{ asset('images/partners/logo-pemkot-surabaya.png') }}"
+                     class="site-navbar__ehealth-logo" width="125" height="158" alt="">
+                <span class="site-navbar__ehealth-text">
+                    <small>Daftar Online</small>
+                    <strong>eHealth Surabaya</strong>
+                </span>
+                {{-- <i class="bi bi-box-arrow-up-right site-navbar__ehealth-ext" aria-hidden="true"></i> --}}
             </a>
 
             <a href="{{ route('informasi.jadwal-dokter') }}" class="btn-rs btn-rs--primary site-navbar__cta">

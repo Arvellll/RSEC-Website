@@ -80,13 +80,60 @@ return [
         ['value' => 11, 'label' => 'Dokter gigi & spesialis gigi'],
     ],
 
-    // Nilai dasar resmi (akronim RSEC).
-    'values' => [
-        ['letter' => 'R', 'name' => 'Responsibility', 'text' => 'Bertanggung jawab atas setiap layanan.'],
-        ['letter' => 'S', 'name' => 'Synergy', 'text' => 'Bekerja sama lintas profesi.'],
-        ['letter' => 'E', 'name' => 'Earnest', 'text' => 'Bersungguh-sungguh melayani.'],
-        ['letter' => 'C', 'name' => 'Caring', 'text' => 'Peduli pada pasien dan keluarga.'],
+    /*
+    | Profil resmi — sumber: https://rsudekacandrarini.surabaya.go.id/visi-misi
+    | (dibaca 16-12-2026). Visi, misi & motto disalin apa adanya.
+    | VERIFY: `description` nilai dasar dan `philosophy` diparafrasekan dari
+    | halaman tersebut; samakan redaksinya dengan dokumen resmi rumah sakit.
+    */
+    'vision' => 'Menjadi rumah sakit unggulan dalam pelayanan kesehatan yang bermutu di Kota Surabaya',
+
+    'missions' => [
+        'Menyediakan pelayanan kesehatan paripurna, terjangkau, dan inovatif',
+        'Meningkatkan kualitas SDM rumah sakit yang profesional, berintegritas, dan humanis melalui pendidikan dan pelatihan',
+        'Membangun tata kelola organisasi yang terintegrasi, efektif, efisien, dan akuntabel',
+        'Menyediakan sarana dan prasarana rumah sakit yang berkualitas sesuai dengan standar teknologi',
     ],
+
+    'motto' => 'Keselamatan Pasien Prioritas Kami',
+
+    // Nilai dasar resmi (akronim RSEC). `text` = versi singkat untuk beranda.
+    'values' => [
+        [
+            'letter' => 'R', 'name' => 'Responsibility', 'icon' => 'shield-check',
+            'text' => 'Bertanggung jawab atas setiap layanan.',
+            'description' => 'Memberikan pelayanan kesehatan dengan penuh tanggung jawab, dedikasi, kepedulian yang tinggi, dan integritas.',
+        ],
+        [
+            'letter' => 'S', 'name' => 'Synergy', 'icon' => 'people',
+            'text' => 'Bekerja sama lintas profesi.',
+            'description' => 'Bekerja sama dengan berbagai pihak untuk mencapai keseimbangan yang harmonis sehingga pelayanan kesehatan dapat diberikan secara optimal.',
+        ],
+        [
+            'letter' => 'E', 'name' => 'Earnest', 'icon' => 'heart',
+            'text' => 'Bersungguh-sungguh melayani.',
+            'description' => 'Memberikan pelayanan dengan sepenuh hati, tanpa diskriminasi, tulus, dan berpusat pada pasien.',
+        ],
+        [
+            'letter' => 'C', 'name' => 'Caring', 'icon' => 'hand-thumbs-up',
+            'text' => 'Peduli pada pasien dan keluarga.',
+            'description' => 'Melayani dengan sepenuh hati sehingga masyarakat merasa diperhatikan dan menaruh kepercayaan kepada rumah sakit.',
+        ],
+    ],
+
+    'philosophy' => [
+        [
+            'term' => 'Eka',
+            'meaning' => 'Yang pertama',
+            'text' => 'Bermakna menjadi yang pertama dalam memberikan pelayanan prima kepada masyarakat.',
+        ],
+        [
+            'term' => 'Candrarini',
+            'meaning' => 'Dari Serat Candrarini',
+            'text' => 'Diambil dari karya sastra Jawa Serat Candrarini yang memuat sembilan ajaran luhur bagi perempuan.',
+        ],
+    ],
+    'philosophy_summary' => 'Dengan nama ini, rumah sakit bertekad menjadi yang terdepan dalam pelayanan prima sekaligus menjadi teladan yang baik bagi masyarakat.',
 
     // Layanan unggulan resmi.
     'featured_services' => [
