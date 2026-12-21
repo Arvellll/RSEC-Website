@@ -22,7 +22,6 @@ return [
 
     'updated_at' => '2026-12-16 08:30',
 
-    'source_url' => 'https://rsudekacandrarini.surabaya.go.id/schedule',
 
     'notes' => [
         'Klinik tutup pada hari Sabtu, Minggu, dan tanggal merah (libur nasional).',

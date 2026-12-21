@@ -23,7 +23,7 @@ class AboutController extends Controller
         return view('pages.tentang.index', [
             'hospital' => $hospital,
             'profileLinks' => collect($profileLinks)
-                ->reject(fn ($link) => in_array($link['route'], ['profil.tentang', 'profil.visi-misi'], true))
+                ->reject(fn ($link) => $link['route'] === 'profil.tentang')
                 ->values(),
         ]);
     }

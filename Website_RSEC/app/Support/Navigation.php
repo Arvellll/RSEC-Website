@@ -37,7 +37,7 @@ class Navigation
     {
         $children = array_map(fn (array $child) => [
             'label' => $child['label'],
-            'url' => route($child['route'], $child['params'] ?? []),
+            'url' => route($child['route'], $child['params'] ?? []).(isset($child['fragment']) ? '#'.$child['fragment'] : ''),
             'active' => self::matches($child),
         ], $item['children'] ?? []);
 
@@ -55,7 +55,8 @@ class Navigation
 
     private static function matches(array $item): bool
     {
-        if (! isset($item['route']) || ! Request::routeIs($item['route'])) {
+        // Tautan ke bagian halaman (#fragment) tidak ditandai aktif; halaman induknya yang aktif.
+        if (! isset($item['route']) || isset($item['fragment']) || ! Request::routeIs($item['route'])) {
             return false;
         }
 

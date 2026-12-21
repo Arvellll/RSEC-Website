@@ -308,7 +308,6 @@
     &__cta {
         display: none;
         background: #4a96ac;
-        
 
         @include t.respond-up(md) {
             display: inline-flex;
@@ -331,8 +330,7 @@
             background: t.$green-700;
 
             .site-navbar__ehealth-text small,
-            .site-navbar__ehealth-text strong,
-            .site-navbar__ehealth-ext {
+            .site-navbar__ehealth-text strong {
                 color: #fff;
             }
         }

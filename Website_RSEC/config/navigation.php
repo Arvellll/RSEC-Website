@@ -20,7 +20,7 @@ return [
             'active' => 'profil.*',
             'children' => [
                 ['label' => 'Tentang Rumah Sakit', 'route' => 'profil.tentang'],
-                ['label' => 'Visi, Misi & Nilai', 'route' => 'profil.visi-misi'],
+                ['label' => 'Visi, Misi & Nilai', 'route' => 'profil.tentang', 'fragment' => 'visi-misi'],
                 ['label' => 'Maklumat Pelayanan', 'route' => 'profil.maklumat'],
                 ['label' => 'Akreditasi & Mutu', 'route' => 'profil.akreditasi'],
             ],

@@ -2,7 +2,6 @@
 
 @php
     $isEmergency = $service['emergency'] ?? false;
-    $tone = $service['tone'] ?? 'rose';
     $contact = $hospital['contact'];
     $registration = $hospital['external']['registration'];
 @endphp

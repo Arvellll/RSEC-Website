@@ -22,7 +22,6 @@ return [
     'legal_name' => 'Rumah Sakit Umum Daerah Eka Candrarini Kota Surabaya',
     'owner' => 'Pemerintah Kota Surabaya',
     'class' => 'C',
-    'tagline' => 'Rumah Sakit Unggulan dalam Pelayanan Kesehatan yang Bermutu',
 
     'contact' => [
         'address' => 'Jl. Medokan Asri Tengah, Kali Rungkut, Kec. Rungkut',

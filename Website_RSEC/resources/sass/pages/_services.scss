@@ -523,7 +523,7 @@
 }
 
 // -----------------------------------------------------------------------------
-// Panel (fasilitas, persiapan, jam layanan)
+// Panel (fasilitas, persiapan, unggulan)
 // -----------------------------------------------------------------------------
 .svc-panel {
     height: 100%;
@@ -543,41 +543,6 @@
 
     h3 {
         font-size: t.$font-size-h4;
-    }
-
-    &--accent {
-        border-color: rgba(t.$yellow-400, 0.6);
-        background: linear-gradient(160deg, t.$yellow-50, var(--rs-surface) 60%);
-    }
-
-    &--danger {
-        border-color: rgba(t.$red-700, 0.2);
-        background: linear-gradient(160deg, t.$red-50, var(--rs-surface) 65%);
-    }
-}
-
-.svc-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: t.space(2);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-
-    li {
-        display: inline-flex;
-        align-items: center;
-        gap: t.space(2);
-        padding: 0.5rem 0.9rem;
-        border-radius: t.$radius-pill;
-        background: t.$blue-50;
-        border: 1px solid t.$blue-200;
-        font-size: t.$font-size-sm;
-        font-weight: t.$font-weight-medium;
-    }
-
-    .bi {
-        color: t.$blue-700;
     }
 }
 
@@ -1014,18 +979,5 @@
         display: flex;
         flex-wrap: wrap;
         gap: t.space(3);
-    }
-}
-
-.btn-rs--cta-outline {
-    border-color: rgba(#fff, 0.5);
-    background: transparent;
-    color: #fff;
-
-    &:hover,
-    &:focus-visible {
-        border-color: #fff;
-        background: rgba(#fff, 0.1);
-        color: #fff;
     }
 }

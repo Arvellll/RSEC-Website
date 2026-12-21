@@ -18,7 +18,7 @@
 | Kunci array = slug URL (lihat routes/web.php). Urutan = urutan tampil.
 |
 | Field:
-|   title, icon (Bootstrap Icons), tone (rose|blue|yellow|danger)
+|   title, icon (Bootstrap Icons)
 |   summary      ringkasan satu kalimat untuk kartu
 |   lead         paragraf pembuka di header
 |   image        path di public/ (boleh null → placeholder jujur)
@@ -40,11 +40,9 @@ return [
     'spesialis' => [
         'title' => 'Pelayanan Spesialis',
         'icon' => 'person-badge',
-        'tone' => 'rose',
         'summary' => 'Klinik spesialis dan subspesialis dengan layanan unggulan kesehatan ibu dan anak.',
         'lead' => 'Dokter spesialis kami melayani konsultasi, pemeriksaan, dan tindakan di satu gedung, dengan layanan unggulan kesehatan ibu dan anak.',
         'image' => null,
-        'image_label' => 'Foto dokter spesialis sedang memeriksa pasien',
         'about' => [
             'Pelayanan spesialis RSUD Eka Candrarini mencakup bidang penyakit dalam, bedah, jantung, paru, saraf, mata, THT, kulit dan kelamin, jiwa, gigi, hingga rehabilitasi medik.',
             'Sebagai rumah sakit dengan layanan unggulan kesehatan ibu dan anak, kami memiliki klinik obgyn, laktasi, anak, bedah anak, tumbuh kembang, gizi, psikologi, dan rehabilitasi medik anak yang berada di satu lantai agar keluarga mudah berpindah antarklinik.',
@@ -87,11 +85,9 @@ return [
     'rawat-jalan' => [
         'title' => 'Rawat Jalan',
         'icon' => 'clipboard2-pulse',
-        'tone' => 'blue',
         'summary' => 'Konsultasi dan pemeriksaan tanpa menginap di klinik umum maupun spesialis.',
         'lead' => 'Layanan konsultasi dan pemeriksaan kesehatan tanpa rawat inap. Daftar lebih awal secara online dan datang sesuai jadwal dokter pilihan Anda.',
         'image' => null,
-        'image_label' => 'Foto ruang tunggu atau loket rawat jalan',
         'about' => [
             'Instalasi Rawat Jalan RSUD Eka Candrarini menyediakan konsultasi dengan dokter spesialis, pemeriksaan kesehatan, medical check-up, serta layanan rehabilitasi medik.',
             'Pendaftaran dapat dilakukan secara online melalui eHealth Surabaya sehingga Anda tidak perlu mengantre lama di loket. Hasil pemeriksaan penunjang dan resep obat diproses langsung di gedung yang sama.',
@@ -134,11 +130,9 @@ return [
     'rawat-inap' => [
         'title' => 'Rawat Inap',
         'icon' => 'hospital',
-        'tone' => 'blue',
         'summary' => 'Perawatan menginap dengan pemantauan perawat dan visite dokter setiap hari.',
         'lead' => 'Perawatan menginap yang aman dan nyaman, dipantau perawat 24 jam dan dikunjungi dokter penanggung jawab setiap hari.',
         'image' => 'images/pelayanan-rsec2.jpeg',
-        'image_label' => 'Foto ruang rawat inap',
         'image_alt' => 'Ruang perawatan RSUD Eka Candrarini dengan tempat tidur pasien dan monitor',
         'about' => [
             'Instalasi Rawat Inap menyediakan ruang perawatan untuk pasien dewasa, anak, ibu bersalin, dan bayi, serta ruang perawatan intensif bagi pasien yang membutuhkan pemantauan ketat.',
@@ -187,12 +181,10 @@ return [
     'igd' => [
         'title' => 'IGD 24 Jam',
         'icon' => 'truck-front',
-        'tone' => 'danger',
         'emergency' => true,
         'summary' => 'Penanganan kegawatdaruratan dan layanan ambulans setiap hari, 24 jam.',
         'lead' => 'Instalasi Gawat Darurat siaga setiap hari, 24 jam, termasuk akhir pekan dan hari libur. Pasien ditangani berdasarkan tingkat kegawatan, bukan urutan kedatangan.',
         'image' => 'images/pelayanan-rsec.jpeg',
-        'image_label' => 'Foto ruang IGD',
         'image_alt' => 'Petugas menyiapkan ruang tindakan IGD RSUD Eka Candrarini',
         'about' => [
             'IGD RSUD Eka Candrarini dilayani dokter jaga dan perawat terlatih kegawatdaruratan, didukung laboratorium, radiologi, farmasi, kamar operasi, dan ruang perawatan intensif yang siaga 24 jam.',
@@ -243,11 +235,9 @@ return [
     'penunjang-medik' => [
         'title' => 'Penunjang Medik',
         'icon' => 'activity',
-        'tone' => 'yellow',
         'summary' => 'Laboratorium, radiologi, farmasi, kamar operasi, perawatan intensif, gizi, dan rehabilitasi medik.',
         'lead' => 'Layanan penunjang yang membantu dokter menegakkan diagnosis dan menjalankan terapi, tersedia dalam satu gedung untuk pasien rawat jalan, rawat inap, dan IGD.',
         'image' => null,
-        'image_label' => 'Foto kamar operasi atau ruang ICU',
         'about' => [
             'Instalasi penunjang medik RSUD Eka Candrarini meliputi laboratorium klinik, radiologi, farmasi, kamar operasi, ruang perawatan intensif (ICU, NICU, PICU), gizi klinik, serta rehabilitasi medik.',
             'Seluruh unit saling terhubung sehingga hasil pemeriksaan dapat segera dibaca oleh dokter yang merawat, baik untuk pasien rawat jalan, rawat inap, maupun IGD.',
@@ -297,11 +287,9 @@ return [
     'farmasi' => [
         'title' => 'Farmasi',
         'icon' => 'capsule',
-        'tone' => 'rose',
         'summary' => 'Pelayanan resep, informasi obat, dan konseling oleh apoteker.',
         'lead' => 'Instalasi Farmasi menyiapkan obat sesuai resep dokter dan memastikan Anda memahami cara pakainya, dilayani langsung oleh apoteker.',
         'image' => null,
-        'image_label' => 'Foto apotek / instalasi farmasi',
         'about' => [
             'Instalasi Farmasi RSUD Eka Candrarini melayani resep pasien rawat jalan, rawat inap, dan IGD. Setiap resep ditelaah apoteker untuk memastikan obat, dosis, dan interaksinya aman sebelum diserahkan.',
             'Pada saat penyerahan, petugas menjelaskan cara minum, waktu penggunaan, cara penyimpanan, dan efek samping yang perlu diwaspadai. Pasien dengan obat jangka panjang dapat berkonsultasi lebih lanjut dengan apoteker.',
@@ -341,11 +329,9 @@ return [
     'laboratorium' => [
         'title' => 'Laboratorium',
         'icon' => 'droplet-half',
-        'tone' => 'rose',
         'summary' => 'Pemeriksaan darah, urine, dan cairan tubuh lain untuk membantu diagnosis.',
         'lead' => 'Laboratorium klinik melayani pemeriksaan untuk pasien rawat jalan, rawat inap, dan IGD dengan hasil yang divalidasi sebelum diserahkan.',
         'image' => null,
-        'image_label' => 'Foto ruang laboratorium',
         'about' => [
             'Instalasi Laboratorium RSUD Eka Candrarini membantu dokter menegakkan diagnosis, memantau pengobatan, dan melakukan skrining kesehatan melalui pemeriksaan sampel darah, urine, feses, dan cairan tubuh lainnya.',
             'Laboratorium melayani 24 jam untuk kebutuhan IGD dan rawat inap. Hasil pemeriksaan diverifikasi petugas dan divalidasi sebelum dikirim ke dokter yang meminta.',
@@ -391,11 +377,9 @@ return [
     'radiologi' => [
         'title' => 'Radiologi',
         'icon' => 'radioactive',
-        'tone' => 'blue',
         'summary' => 'Pemeriksaan pencitraan: X-Ray, USG, CBCT, dan Dental Panoramic.',
         'lead' => 'Pemeriksaan pencitraan untuk membantu dokter melihat kondisi organ dan tulang, dilakukan oleh radiografer dan dibaca oleh dokter spesialis radiologi.',
         'image' => null,
-        'image_label' => 'Foto ruang radiologi',
         'about' => [
             'Instalasi Radiologi RSUD Eka Candrarini menyediakan pemeriksaan X-Ray (rontgen), USG, CBCT, dan Dental Panoramic untuk pasien rawat jalan, rawat inap, dan IGD.',
             'Pemeriksaan dilakukan dengan prinsip proteksi radiasi: dosis serendah mungkin, ruangan berpelindung, dan perhatian khusus bagi ibu hamil serta anak-anak.',

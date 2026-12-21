@@ -43,11 +43,6 @@ class PatientToolsTest extends TestCase
             ->assertSee('https://ehealth.surabaya.go.id/pendaftaranv2/', false);
     }
 
-    public function test_old_registration_flow_url_redirects(): void
-    {
-        $this->get('/informasi/alur-pendaftaran')->assertRedirect('/pendaftaran/alur')->assertStatus(301);
-    }
-
     public function test_tariff_search_terms_are_rendered(): void
     {
         $this->get(route('informasi.tarif'))->assertOk()->assertSee('persalinan normal', false);
@@ -59,13 +54,6 @@ class PatientToolsTest extends TestCase
             ->assertOk()
             ->assertSee('Nama dan data pasien tidak ditampilkan')
             ->assertDontSee('No. RM');
-    }
-
-    public function test_room_json_has_totals(): void
-    {
-        $this->getJson(route('informasi.ketersediaan-kamar.json'))
-            ->assertOk()
-            ->assertJsonStructure(['updated_at', 'totals' => ['total', 'available', 'occupied', 'occupancy'], 'rooms' => [['code', 'available', 'total', 'level']]]);
     }
 
     public function test_driver_switch_binds_database_implementation(): void

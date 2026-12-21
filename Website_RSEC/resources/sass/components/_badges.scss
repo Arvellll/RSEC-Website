@@ -20,21 +20,6 @@
         letter-spacing: 0.06em;
         font-weight: t.$font-weight-bold;
     }
-
-    &--rose {
-        background: t.$rose-50;
-        color: t.$rose-700;
-    }
-
-    &--danger {
-        background: var(--rs-danger-soft);
-        color: var(--rs-danger);
-    }
-
-    &--neutral {
-        background: t.$ink-100;
-        color: t.$ink-700;
-    }
 }
 
 // Ikon dalam kotak berwarna, dipakai oleh banyak kartu
@@ -76,15 +61,5 @@
     &--danger {
         background: var(--rs-danger-soft);
         color: var(--rs-danger);
-    }
-
-    &--green {
-        background: t.$green-50;
-        color: t.$green-700;
-    }
-
-    &--inverse {
-        background: rgba(#fff, 0.12);
-        color: #fff;
     }
 }

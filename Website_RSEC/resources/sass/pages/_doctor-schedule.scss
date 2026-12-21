@@ -424,10 +424,6 @@
     // Saat lompat ke #lantai, jangan tertutup navbar + filter
     scroll-margin-top: calc(var(--rs-navbar-height) + 10rem);
 
-    & + & {
-        // margin-top: clamp(3rem, 2.5rem + 2vw, 4.5rem);
-    }
-
     &__head {
         display: flex;
         align-items: baseline;

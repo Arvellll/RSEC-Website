@@ -53,8 +53,6 @@
         </nav>
 
         <div class="site-navbar__actions">
-            
-
             <a href="{{ $registration['url'] }}" target="_blank" rel="noopener"
                class="btn-rs btn-rs--outline site-navbar__ehealth"
                aria-label="Daftar online melalui eHealth (tab baru)">
@@ -64,7 +62,6 @@
                     <small>Daftar Online</small>
                     <strong>eHealth Surabaya</strong>
                 </span>
-                {{-- <i class="bi bi-box-arrow-up-right site-navbar__ehealth-ext" aria-hidden="true"></i> --}}
             </a>
 
             <a href="{{ route('informasi.jadwal-dokter') }}" class="btn-rs btn-rs--primary site-navbar__cta">

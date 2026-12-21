@@ -25,7 +25,8 @@
     <meta property="og:image" content="{{ asset('images/brand/icon-512.png') }}">
     <meta name="twitter:card" content="summary">
 
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/brand/favicon-32.png') }}">
+    {{-- ?v= memaksa browser memuat ulang favicon setelah gambarnya diganti --}}
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/brand/favicon-32.png') }}?v=2">
     <link rel="apple-touch-icon" href="{{ asset('images/brand/apple-touch-icon.png') }}">
 
     {{-- Terapkan pengaturan aksesibilitas tersimpan sebelum render (anti kedip) --}}
@@ -44,7 +45,6 @@
 <body @class([trim($__env->yieldContent('body_class'))])>
     <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
 
-    <x-site.topbar />
     <x-site.navbar :navigation="$navigation" />
     <x-site.mobile-menu :navigation="$navigation" />
 

@@ -1,5 +1,3 @@
-import './bootstrap';
-
 // Font & ikon di-bundle lewat Vite (tanpa CDN)
 import '@fontsource-variable/plus-jakarta-sans';
 import 'bootstrap-icons/font/bootstrap-icons.css';

@@ -31,12 +31,9 @@ Route::get('pelayanan/{slug}', [ServiceController::class, 'show'])->name('pelaya
 |--------------------------------------------------------------------------
 */
 Route::prefix('informasi')->name('informasi.')->group(function () {
-    // URL lama; halaman pindah ke menu Pendaftaran.
-    Route::redirect('alur-pendaftaran', '/pendaftaran/alur', 301)->name('alur-pendaftaran');
     Route::get('jadwal-dokter', DoctorScheduleController::class)->name('jadwal-dokter');
     Route::get('jadwal-operasi', SurgeryScheduleController::class)->name('jadwal-operasi');
     Route::get('ketersediaan-kamar', RoomAvailabilityController::class)->name('ketersediaan-kamar');
-    Route::get('ketersediaan-kamar.json', [RoomAvailabilityController::class, 'json'])->name('ketersediaan-kamar.json');
     Route::get('tarif', TariffController::class)->name('tarif');
     Route::get('kalkulator-kesehatan', HealthCalculatorController::class)->name('kalkulator');
 });
@@ -64,8 +61,6 @@ Route::prefix('pendaftaran')->name('pendaftaran.')->group(function () {
 
 Route::prefix('profil')->name('profil.')->group(function () {
     Route::get('/', AboutController::class)->name('tentang');
-    // Visi, misi & nilai tampil di halaman Tentang; URL lama tetap berfungsi.
-    Route::redirect('visi-misi', '/profil#visi-misi', 301)->name('visi-misi');
 });
 
 /*
