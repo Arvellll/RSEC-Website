@@ -53,6 +53,7 @@
     </main>
 
     <x-site.footer :navigation="$navigation" />
+    <x-site.search-modal />
 
     @stack('scripts')
 </body>

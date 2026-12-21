@@ -62,7 +62,7 @@
                             Petunjuk arah
                             <span class="visually-hidden">(Google Maps, tab baru)</span>
                         </a>
-                        <a href="{{ route('informasi.pengaduan') }}" class="btn-rs btn-rs--outline">
+                        <a href="{{ route('informasi.pengaduan') }}" class="btn-rs btn-rs--line">
                             Kirim pengaduan
                         </a>
                     </div>

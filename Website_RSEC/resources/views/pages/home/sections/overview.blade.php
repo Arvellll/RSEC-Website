@@ -5,17 +5,17 @@
                 <div class="overview__media">
                     <x-photo class="photo--main"
                              src="images/pelayanan-rsec2.jpeg"
-                             alt="Tampak depan gedung RSUD Eka Candrarini"
-                             label="Foto tampak depan gedung"
+                             alt="Ruang perawatan RSUD Eka Candrarini"
+                             label="Foto ruang perawatan"
                              icon="building"
                              sizes="(min-width: 992px) 40vw, 100vw" />
 
                     <div class="overview__media-secondary">
                         <x-photo src="images/pelayanan-rsec.jpeg"
-                                 alt="Petugas RSUD melayani pasien"
-                                 label="Foto petugas melayani pasien"
+                                 alt="Petugas menyiapkan ruang tindakan"
+                                 label="Foto ruang tindakan"
                                  icon="people"
-                                 sizes="20vw" />
+                                 sizes="20vw"/>
                     </div>
 
                     <div class="overview__badge">

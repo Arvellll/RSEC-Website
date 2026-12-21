@@ -30,10 +30,10 @@
         }
 
         a {
-            color: var(--rs-text-muted);
+            color: #58b57f ;
 
             &:hover {
-                color: var(--rs-primary);
+                color: #58b57f ;
             }
         }
     }
@@ -64,5 +64,306 @@
         display: flex;
         flex-wrap: wrap;
         gap: t.space(3);
+    }
+}
+
+// =============================================================================
+// Header halaman berfoto (Pelayanan, Tentang, dst.) — gaya sama dengan hero
+// beranda: foto penuh lebar, gradasi rose gelap, judul putih tipis, dan
+// panel kaca di sisi kanan untuk info ringkas.
+//
+// Markup:
+//   <header class="page-header page-hero [page-hero--danger]">
+//     <div class="page-hero__bg"><x-photo …/></div>
+//     <div class="container"> breadcrumb, .page-hero__grid > konten + .page-hero__panel
+// =============================================================================
+.page-hero {
+    --page-hero-tint: 28, 15, 16; // rgb rose-hitam (sama dengan hero beranda)
+
+    position: relative;
+    isolation: isolate;
+    // Tinggi mengikuti isi (tanpa min-height berbasis layar) agar tidak ada
+    // ruang kosong di layar pendek maupun tinggi.
+    padding-block: clamp(1.25rem, 1rem + 1vw, 1.75rem) clamp(2.5rem, 2rem + 2.5vw, 4rem);
+    overflow: hidden;
+    border-bottom: 0;
+    background: t.$rose-800;
+    color: #fff;
+
+    > .container {
+        width: 100%;
+    }
+
+    &--danger {
+        --page-hero-tint: 60, 10, 10; // merah gelap untuk IGD
+    }
+
+    // Setinggi layar dengan foto utuh (halaman Tentang). Teks & panel di
+    // bagian bawah, lapisan gelap hanya di kiri-bawah agar gedung terlihat.
+    &--full {
+        display: flex;
+        min-height: calc(100svh - var(--rs-navbar-height));
+        padding-bottom: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+
+        > .container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page-hero__grid {
+            align-items: end;
+            margin-top: 150px;
+            padding-top: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+        }
+
+        .page-hero__bg img {
+            object-position: center 45%;
+        }
+
+        &::after {
+            background:
+                linear-gradient(90deg, rgba(var(--page-hero-tint), 0.72) 0%, rgba(var(--page-hero-tint), 0.4) 38%, transparent 65%),
+                linear-gradient(0deg, rgba(var(--page-hero-tint), 0.6) 0%, transparent 45%),
+                linear-gradient(180deg, rgba(var(--page-hero-tint), 0.3) 0%, transparent 18%);
+
+            @include t.respond-down(lg) {
+                background:
+                    linear-gradient(0deg, rgba(var(--page-hero-tint), 0.75) 0%, rgba(var(--page-hero-tint), 0.35) 60%, rgba(var(--page-hero-tint), 0.3) 100%);
+            }
+        }
+    }
+
+    &__bg {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+
+        .photo {
+            --photo-radius: 0;
+
+            width: 100%;
+            height: 100%;
+            aspect-ratio: auto;
+        }
+
+        img {
+            object-position: 65% 40%;
+
+            @include t.motion-safe {
+                animation: page-hero-zoom 16s ease-out both;
+            }
+        }
+
+        // Placeholder (foto belum ada): sembunyikan label agar tidak tembus
+        .photo__placeholder-inner {
+            display: none;
+        }
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        // Gelap di kiri (teks), foto jernih di kanan; tepi atas & bawah
+        // sedikit digelapkan agar breadcrumb dan panel tetap terbaca.
+        background:
+            linear-gradient(90deg, rgba(var(--page-hero-tint), 0.82) 0%, rgba(var(--page-hero-tint), 0.58) 42%, rgba(var(--page-hero-tint), 0.12) 78%),
+            linear-gradient(0deg, rgba(var(--page-hero-tint), 0.55) 0%, transparent 40%),
+            linear-gradient(180deg, rgba(var(--page-hero-tint), 0.35) 0%, transparent 25%);
+
+        // Layar sempit: teks selebar layar, gelapkan merata
+        @include t.respond-down(lg) {
+            background:
+                linear-gradient(0deg, rgba(var(--page-hero-tint), 0.6) 0%, transparent 45%),
+                rgba(var(--page-hero-tint), 0.6);
+        }
+    }
+
+    // Breadcrumb di atas foto
+    .breadcrumb-rs {
+        margin-bottom: 0;
+        color: rgba(#fff, 0.75);
+
+        a {
+            color: rgba(#fff, 0.85);
+
+            &:hover {
+                color: #fff;
+            }
+        }
+
+        li + li::before {
+            color: rgba(#fff, 0.45);
+        }
+    }
+
+    &__grid {
+        display: grid;
+        gap: t.space(6);
+        align-items: center;
+        margin-top: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+
+        @include t.respond-up(lg) {
+            grid-template-columns: minmax(0, 1fr) minmax(20rem, 25rem);
+            gap: clamp(2rem, 1rem + 3vw, 4.5rem);
+        }
+    }
+
+    &__eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: t.space(2);
+        margin-bottom: t.space(3);
+        color: rgba(#fff, 0.88);
+        font-size: t.$font-size-base;
+
+        &::before {
+            content: '✦';
+            color: t.$rose-300;
+            font-size: 0.85em;
+        }
+    }
+
+    &--danger &__eyebrow::before {
+        color: #ff8a80;
+    }
+
+    h1 {
+        margin: 0 0 t.space(4);
+        color: #fff;
+        font-size: clamp(2rem, 1.4rem + 2vw, 3.25rem);
+        font-weight: t.$font-weight-regular;
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+    }
+
+    &__lead {
+        max-width: 36rem;
+        margin: 0 0 t.space(5);
+        color: rgba(#fff, 0.85);
+        font-size: t.$font-size-base;
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: t.space(3);
+
+        // Tombol di header sedikit lebih kecil dari tombol besar biasa
+        .btn-rs--lg {
+            padding: 0.75rem 1.25rem;
+            font-size: t.$font-size-sm;
+        }
+    }
+
+    // Panel kaca berisi info ringkas
+    &__panel {
+        width: 100%;
+        padding: t.space(5);
+        border: 1px solid rgba(#fff, 0.2);
+        border-radius: t.$radius-xl;
+        // Kaca gelap: tetap terbaca di atas bagian foto yang terang
+        background: rgba(var(--page-hero-tint), 0.38);
+        backdrop-filter: blur(14px) saturate(1.2);
+        -webkit-backdrop-filter: blur(14px) saturate(1.2);
+
+        h2 {
+            margin: 0 0 t.space(3);
+            color: #fff;
+            font-size: t.$font-size-base;
+            font-weight: t.$font-weight-semibold;
+            letter-spacing: 0;
+        }
+
+        dl {
+            display: grid;
+            gap: t.space(3);
+            margin: 0;
+        }
+
+        dt {
+            color: rgba(#fff, 0.7);
+            font-size: t.$font-size-xs;
+            font-weight: t.$font-weight-medium;
+        }
+
+        dd {
+            margin: 0;
+            color: #fff;
+            font-weight: t.$font-weight-medium;
+            line-height: 1.4;
+        }
+    }
+
+    // Baris info dengan ikon bulat
+    &__row {
+        display: flex;
+        gap: t.space(3);
+
+        > .bi {
+            display: grid;
+            flex-shrink: 0;
+            place-items: center;
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: 50%;
+            background: rgba(#fff, 0.14);
+            color: #fff;
+        }
+    }
+
+    // Angka besar (statistik)
+    &__stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        dd {
+            font-size: 1.75rem;
+            font-weight: t.$font-weight-regular;
+            line-height: 1.1;
+
+            small {
+                margin-left: 0.2rem;
+                font-size: t.$font-size-sm;
+            }
+        }
+
+        div {
+            display: flex;
+            flex-direction: column-reverse;
+            gap: t.space(1);
+        }
+    }
+
+    &__quote {
+        margin: 0;
+        color: #fff;
+        font-size: t.$font-size-h4;
+        font-weight: t.$font-weight-regular;
+        line-height: 1.4;
+    }
+}
+
+// Tombol garis putih untuk di atas foto
+.btn-rs--glass {
+    border-color: rgba(#fff, 0.55);
+    background: rgba(#fff, 0.06);
+    color: #fff;
+
+    &:hover,
+    &:focus-visible {
+        border-color: #fff;
+        background: #fff;
+        color: t.$rose-800;
+    }
+}
+
+@keyframes page-hero-zoom {
+    from {
+        transform: scale(1.06);
+    }
+
+    to {
+        transform: scale(1);
     }
 }

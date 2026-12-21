@@ -20,6 +20,8 @@
 @use 'components/badges';
 @use 'components/photo';
 @use 'components/cards';
+@use 'components/search-modal';
+@use 'components/forms';
 
 // Layouts
 @use 'layouts/topbar';
@@ -32,3 +34,6 @@
 @use 'pages/home';
 @use 'pages/doctor-schedule';
 @use 'pages/about';
+@use 'pages/services';
+@use 'pages/news';
+@use 'pages/patient-tools';

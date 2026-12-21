@@ -2,32 +2,31 @@
 
 .section {
     padding-block: t.$section-padding-y;
-
+    
     &--tinted {
         background: var(--rs-bg);
     }
 
     &--tight {
-        padding-block: clamp(3rem, 2.5rem + 2vw, 4.5rem);
+        padding: 3rem 0;
     }
 }
 
-// Label kecil di atas judul section
+// Label kecil di atas judul section: huruf biasa dengan bintang ✦
 .eyebrow {
-    @include t.eyebrow;
-
     display: inline-flex;
     align-items: center;
     gap: t.space(2);
     margin-bottom: t.space(3);
     color: var(--rs-primary);
+    font-size: t.$font-size-base;
+    font-weight: t.$font-weight-medium;
+    letter-spacing: 0.01em;
 
     &::before {
-        content: '';
-        width: 1.25rem;
-        height: 2px;
-        border-radius: 2px;
-        background: currentColor;
+        content: '✦';
+        font-size: 0.85em;
+        line-height: 1;
     }
 }
 
@@ -49,8 +48,8 @@
         margin-inline: auto;
         text-align: center;
 
-        .eyebrow::before {
-            display: none;
+        .eyebrow {
+            justify-content: center;
         }
     }
 

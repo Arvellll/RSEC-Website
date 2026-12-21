@@ -1,75 +1,107 @@
-<section class="hero" aria-labelledby="hero-title">
+{{--
+    Hero beranda: setinggi layar, beberapa foto berganti perlahan (crossfade)
+    di balik gradasi gelap, judul tipis besar, dan pencarian dokter. Panel
+    akses cepat menyembul separuh di bagian bawah layar.
+
+    Foto: versi web di public/images/hero/ (asli tetap di public/images/).
+    Slideshow berhenti otomatis bila pengguna memilih "kurangi animasi".
+--}}
+@php
+    $slides = [
+        ['src' => 'images/hero/slide-gedung.jpg', 'label' => 'Foto gedung rumah sakit', 'position' => 'center 35%'],
+        ['src' => 'images/hero/slide-pelayanan.jpg', 'label' => 'Foto pelayanan pasien', 'position' => '70% 40%'],
+        ['src' => 'images/hero/slide-tindakan.jpg', 'label' => 'Foto ruang tindakan', 'position' => 'center 45%'],
+    ];
+@endphp
+
+<section class="hero" aria-labelledby="hero-title"
+         x-data="{
+            i: 0,
+            n: {{ count($slides) }},
+            paused: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+            timer: null,
+            start() {
+                clearInterval(this.timer);
+                this.timer = setInterval(() => { if (!this.paused && !document.hidden) this.i = (this.i + 1) % this.n }, 6500);
+            },
+            go(k) { this.i = k; this.start() },
+         }"
+         x-init="start()"
+         :class="{ 'is-paused': paused }">
+    <div class="hero__bg" aria-hidden="true">
+        @foreach ($slides as $k => $slide)
+            <div @class(['hero__slide', 'is-active' => $k === 0])
+                 :class="{ 'is-active': i === {{ $k }} }"
+                 style="--slide-position: {{ $slide['position'] }}">
+                <x-photo :src="$slide['src']"
+                         alt=""
+                         :label="$slide['label']"
+                         icon="building"
+                         sizes="100vw"
+                         :eager="$k === 0" />
+            </div>
+        @endforeach
+    </div>
+
     <div class="container">
-        <div class="row align-items-center">
-            <div class="col-lg-6">
-                <p class="hero__eyebrow">
-                    <span class="dot" aria-hidden="true"><i class="bi bi-hospital"></i></span>
-                    RSUD Kelas {{ $hospital['class'] }} · {{ $hospital['owner'] }}
-                </p>
+        <div class="hero__content">
+            <p class="hero__welcome">Selamat datang di {{ $hospital['name'] }}</p>
 
-                <h1 id="hero-title">
-                    Pelayanan kesehatan <em>ibu, anak, dan keluarga</em> yang bermutu.
-                </h1>
+            <h1 id="hero-title">
+                Pelayanan kesehatan <em>ibu, anak, dan keluarga</em> yang bermutu
+            </h1>
 
-                <p class="hero__lead">
-                    {{ $hospital['name'] }} melayani warga Surabaya dengan
-                    {{ $hospital['stats'][1]['value'] }} klinik rawat jalan, layanan unggulan
-                    ibu dan anak, serta IGD yang siaga 24 jam.
-                </p>
+            <p class="hero__lead">
+                Rumah sakit umum daerah {{ $hospital['owner'] }} dengan
+                {{ $hospital['stats'][1]['value'] }} klinik rawat jalan, layanan unggulan
+                ibu dan anak, serta IGD yang siaga 24 jam.
+            </p>
 
-                <div class="hero__actions">
-                    <a href="{{ route('informasi.jadwal-dokter') }}" class="btn-rs btn-rs--primary btn-rs--lg">
-                        Lihat Jadwal Dokter
-                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            {{-- Membuka jendela pencarian (dokter, klinik, layanan, berita) --}}
+            <button type="button" class="hero__search" @click="$store.search.show($el)" aria-haspopup="dialog">
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <span class="hero__search-placeholder">Cari dokter, klinik, atau layanan</span>
+                <kbd class="hero__search-kbd" aria-hidden="true">Cari</kbd>
+            </button>
+
+            <ul class="hero__facts">
+                <li>
+                    <i class="bi bi-telephone" aria-hidden="true"></i>
+                    <span>Darurat 24 jam</span>
+                    <a href="{{ $hospital['contact']['phone_href'] }}" class="hero__emergency-link">{{ $hospital['contact']['phone'] }}</a>
+                </li>
+                <li>
+                    <i class="bi bi-phone" aria-hidden="true"></i>
+                    <span>Daftar online via</span>
+                    <a href="{{ $hospital['external']['registration']['url'] }}" target="_blank" rel="noopener" class="hero__ehealth-link">
+                        eHealth Surabaya<span class="visually-hidden"> (tab baru)</span>
                     </a>
-                    <a href="#layanan" class="btn-rs btn-rs--outline btn-rs--lg">
-                        Jelajahi Layanan
-                    </a>
-                </div>
-
-                <ul class="hero__facts">
-                    <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i> IGD &amp; ambulans 24 jam</li>
-                    <li>
-                        <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
-                        <span>
-                            Daftar online via
-                            <a href="{{ $hospital['external']['registration']['url'] }}" target="_blank" rel="noopener">
-                                eHealth Surabaya<span class="visually-hidden"> (tab baru)</span>
-                            </a>
-                        </span>
-                    </li>
-                </ul>
-            </div>
-
-            <div class="col-lg-6">
-                <div class="hero__visual">
-                    <x-photo src="images/gedung-rsec.jpg"
-                             alt="Gedung RSUD Eka Candrarini"
-                             label="Foto gedung atau area pelayanan RSUD"
-                             icon="building"
-                             sizes="(min-width: 992px) 50vw, 100vw"
-                             eager />
-
-                    <div class="hero__chip">
-                        <span class="icon-tile icon-tile--sm" aria-hidden="true"><i class="bi bi-phone"></i></span>
-                        <div>
-                            <strong>Pendaftaran online</strong>
-                            Melalui eHealth Surabaya
-                        </div>
-                    </div>
-
-                    <div class="hero__emergency">
-                        <span class="icon-tile icon-tile--danger" aria-hidden="true">
-                            <i class="bi bi-truck-front-fill"></i>
-                        </span>
-                        <div>
-                            <strong>IGD &amp; Ambulans 24 Jam</strong>
-                            <p>Setiap hari, termasuk hari libur</p>
-                            <a href="{{ $hospital['contact']['phone_href'] }}">{{ $hospital['contact']['phone'] }}</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+                </li>
+            </ul>
         </div>
     </div>
+
+    {{-- Indikator foto + tombol jeda (WCAG 2.2.2: gerakan otomatis bisa dihentikan) --}}
+    @if (count($slides) > 1)
+        <div class="hero__controls">
+            <div class="container hero__controls-inner">
+                <div class="hero__dots">
+                    @foreach ($slides as $k => $slide)
+                        <button type="button"
+                                @class(['hero__dot', 'is-active' => $k === 0])
+                                :class="{ 'is-active': i === {{ $k }} }"
+                                :aria-current="i === {{ $k }} ? 'true' : 'false'"
+                                @click="go({{ $k }})">
+                            <span class="visually-hidden">Tampilkan foto {{ $k + 1 }}: {{ $slide['label'] }}</span>
+                        </button>
+                    @endforeach
+                </div>
+                <button type="button" class="hero__pause" @click="paused = !paused"
+                        :aria-label="paused ? 'Putar slideshow foto' : 'Jeda slideshow foto'"
+                        aria-label="Jeda slideshow foto">
+                    <i class="bi bi-pause-fill" :class="{ 'bi-play-fill': paused, 'bi-pause-fill': !paused }" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    @endif
 </section>

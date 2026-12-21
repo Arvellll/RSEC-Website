@@ -1,209 +1,345 @@
 @use '../../abstracts' as t;
 
+// =============================================================================
+// Hero beranda — foto penuh lebar, gradasi rose gelap, tipografi tipis besar.
+// Panel akses cepat (_quick-access.scss) menumpuk di bagian bawah foto.
+// =============================================================================
+
 .homepage {
+    // Seberapa jauh panel akses cepat naik ke atas foto. Panel sengaja
+    // hanya tampak separuh saat halaman pertama dibuka.
+    --hero-overlap: 4.5rem;
+
+    @include t.respond-up(xl) {
+        --hero-overlap: 7rem;
+    }
+
     .hero {
         position: relative;
+        isolation: isolate;
+        display: flex;
+        align-items: center;
+        // Setinggi layar: hero mengisi layar, panel akses cepat menyembul di bawah
+        min-height: calc(100svh - var(--rs-navbar-height));
+        padding-block: clamp(2.5rem, 7vh, 5rem) calc(var(--hero-overlap) + clamp(2.5rem, 7vh, 4.5rem));
         overflow: hidden;
-        padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) clamp(5.5rem, 4rem + 4vw, 7.5rem);
-        background:
-        radial-gradient(circle at 0% 10%, rgba(t.$rose-300, 0.28), transparent 42%),
-        radial-gradient(circle at 100% 100%, rgba(t.$blue-400, 0.45), transparent 45%),
-        var(--rs-bg);
+        background: t.$rose-800;
+        color: #fff;
 
-        // Bentuk dekoratif lembut — merujuk lengkung logo, tanpa gradien mencolok.
-        &::before {
+        > .container {
+            width: 100%;
+        }
+
+        // Foto latar: beberapa slide bertumpuk, berganti dengan crossfade
+        &__bg {
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+        }
+
+        &__slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1.8s ease-in-out;
+
+            &.is-active {
+                opacity: 1;
+            }
+
+            .photo {
+                --photo-radius: 0;
+
+                width: 100%;
+                height: 100%;
+                aspect-ratio: auto;
+            }
+
+            img {
+                object-position: var(--slide-position, center);
+                transform: scale(1.08);
+            }
+
+            // Zoom perlahan pada foto yang sedang tampil (efek Ken Burns)
+            @include t.motion-safe {
+                img {
+                    transition: transform 9s ease-out;
+                }
+
+                &.is-active img {
+                    transform: scale(1);
+                }
+            }
+        }
+
+        // Lapisan gradasi agar teks putih selalu terbaca, juga di foto terang
+        &::after {
             content: '';
             position: absolute;
-            top: -12rem;
-            right: -10rem;
-            width: 34rem;
-            height: 34rem;
-            border-radius: 50%;
-            background: t.$blue-100;
-            opacity: 0.6;
-            pointer-events: none;
+            inset: 0;
+            z-index: -1;
+            background:
+                linear-gradient(90deg, rgba(#1c0f10, 0.8) 0%, rgba(#2a1618, 0.58) 42%, rgba(#2a1618, 0.12) 78%),
+                linear-gradient(0deg, rgba(#1c0f10, 0.55) 0%, transparent 38%),
+                linear-gradient(180deg, rgba(#1c0f10, 0.3) 0%, transparent 22%);
+
+            // Layar sempit: teks menutupi seluruh lebar, gelapkan merata
+            @include t.respond-down(md) {
+                background:
+                    linear-gradient(0deg, rgba(#1c0f10, 0.6) 0%, transparent 45%),
+                    rgba(#1c0f10, 0.58);
+            }
         }
 
-        .container {
+        // Indikator foto + tombol jeda, di atas panel akses cepat
+        &__controls {
+            position: absolute;
+            inset-inline: 0;
+            bottom: calc(var(--hero-overlap) + #{t.space(5)});
+        }
+
+        &__controls-inner {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: t.space(3);
+        }
+
+        &__dots {
+            display: flex;
+            gap: t.space(1);
+        }
+
+        &__dot {
             position: relative;
+            width: 2.5rem;
+            height: 1.5rem; // area sentuh lebih besar dari garisnya
+            padding: 0;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
 
+            &::before,
+            &::after {
+                content: '';
+                position: absolute;
+                inset-inline: 0;
+                top: 50%;
+                height: 2px;
+                border-radius: 2px;
+                transform: translateY(-50%);
+            }
+
+            &::before {
+                background: rgba(#fff, 0.35);
+            }
+
+            // Garis progres pada foto aktif
+            &::after {
+                background: #fff;
+                transform: translateY(-50%) scaleX(0);
+                transform-origin: left;
+            }
+
+            &.is-active::after {
+                transform: translateY(-50%) scaleX(1);
+
+                @include t.motion-safe {
+                    animation: hero-progress 6.5s linear;
+                }
+            }
+
+            &:hover::before {
+                background: rgba(#fff, 0.65);
+            }
         }
 
-        &__eyebrow {
+        &.is-paused .hero__dot.is-active::after {
+            animation: none;
+        }
+
+        &__pause {
+            display: grid;
+            place-items: center;
+            width: 2.25rem;
+            height: 2.25rem;
+            padding: 0;
+            border: 1px solid rgba(#fff, 0.45);
+            border-radius: 50%;
+            background: rgba(#fff, 0.08);
+            color: #fff;
+            font-size: 1rem;
+            cursor: pointer;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+
+            &:hover {
+                background: rgba(#fff, 0.2);
+            }
+        }
+
+        &__content {
+            max-width: 50rem;
+        }
+
+        &__welcome {
             display: inline-flex;
             align-items: center;
             gap: t.space(2);
-            margin-bottom: t.space(5);
-            padding: 0.4rem 0.9rem 0.4rem 0.5rem;
-            border: 1px solid var(--rs-border);
-            border-radius: t.$radius-pill;
-            background: var(--rs-surface);
-            color: var(--rs-text-muted);
-            font-size: t.$font-size-xs;
-            font-weight: t.$font-weight-semibold;
+            margin-bottom: clamp(0.5rem, 2vh, 1rem);
+            color: rgba(#fff, 0.88);
+            font-size: t.$font-size-base;
+            font-weight: t.$font-weight-regular;
+            letter-spacing: 0.01em;
 
-            .dot {
-                display: grid;
-                place-items: center;
-                width: 1.5rem;
-                height: 1.5rem;
-                border-radius: 50%;
-                background: var(--rs-primary-soft);
-                color: var(--rs-primary);
-                font-size: 0.8rem;
+            &::before {
+                content: '✦';
+                color: t.$rose-300;
+                font-size: 0.9em;
             }
         }
 
         h1 {
-            max-width: 13em;
-            margin-bottom: t.space(5);
+            margin-bottom: clamp(0.75rem, 2.5vh, 1.5rem);
+            color: #fff;
+            // Ikut lebar DAN tinggi layar: di laptop pendek judul tidak kebesaran
+            font-size: clamp(2.25rem, min(1.2rem + 2.8vw, 7vh), 4rem);
+            font-weight: t.$font-weight-regular;
+            line-height: 1.08;
+            letter-spacing: -0.03em;
 
             em {
-                color: #4a96ac;
+                color: #e3e6c3;
                 font-style: normal;
-                
             }
         }
 
         &__lead {
-            max-width: 34rem;
-            margin-bottom: t.space(6);
-            color: var(--rs-text-muted);
-            font-size: t.$font-size-lg;
+            max-width: 42rem;
+            margin-bottom: clamp(1rem, 3.5vh, 2rem);
+            color: rgba(#fff, 0.82);
+            font-size: clamp(1rem, 2.3vh, #{t.$font-size-lg});
+            font-weight: t.$font-weight-regular;
         }
 
-        &__actions {
+        // Pemicu pencarian: tampil seperti kolom isian, membuka jendela pencarian
+        &__search {
             display: flex;
-            flex-wrap: wrap;
+            align-items: center;
             gap: t.space(3);
-            margin-bottom: t.space(6);
+            width: 100%;
+            max-width: 36rem;
+            height: 3.5rem;
+            margin-bottom: clamp(0.75rem, 2.5vh, 1.5rem);
+            padding: 0 t.space(3) 0 t.space(5);
+            border: 0;
+            border-radius: t.$radius-lg;
+            background: #fff;
+            box-shadow: 0 24px 48px -20px rgba(#000, 0.45);
+            color: t.$ink-600;
+            font-size: 0.9375rem;
+            text-align: left;
+            cursor: pointer;
 
-            @include t.respond-down(sm) {
-                .btn-rs {
-                    flex: 1 1 100%;
-                }
+            > .bi {
+                flex-shrink: 0;
+                color: var(--rs-primary);
+                font-size: 1.125rem;
+            }
+
+            // Tanpa efek hover; cincin fokus tetap ada untuk pengguna papan ketik
+            &:focus-visible {
+                outline: none;
+                box-shadow:
+                    0 0 0 3px rgba(t.$rose-300, 0.8),
+                    0 24px 48px -20px rgba(#000, 0.45);
+            }
+        }
+
+        &__search-placeholder {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        &__search-kbd {
+            display: none;
+            padding: 0.2rem 0.5rem;
+            border: 1px solid t.$ink-200;
+            border-radius: t.$radius-sm;
+            background: t.$rose-50;
+            color: t.$ink-600;
+            font-family: inherit;
+            font-size: 0.75rem;
+            box-shadow: none;
+
+            // Pintasan papan ketik hanya relevan di perangkat dengan mouse
+            @media (hover: hover) and (pointer: fine) {
+                display: inline-block;
             }
         }
 
         &__facts {
             display: flex;
             flex-wrap: wrap;
-            gap: t.space(3) t.space(5);
+            gap: t.space(2) t.space(6);
             margin: 0;
             padding: 0;
             list-style: none;
-            color: var(--rs-text-muted);
+            color: rgba(#fff, 0.8);
             font-size: t.$font-size-sm;
-            font-weight: t.$font-weight-medium;
 
             li {
                 display: flex;
+                flex-wrap: wrap;
                 align-items: center;
                 gap: t.space(2);
             }
 
             .bi {
-                color: var(--rs-primary);
+                color: t.$rose-300;
             }
 
             a {
                 font-weight: t.$font-weight-semibold;
-            }
-        }
-
-        // ---------------------------------------------------------------------
-        // Visual
-        // ---------------------------------------------------------------------
-        &__visual {
-            position: relative;
-            margin-top: t.space(7);
-
-            @include t.respond-up(lg) {
-                margin-top: 0;
-                padding-left: t.space(5);
-            }
-
-            .photo {
-                --photo-ratio: 4 / 3;
-
-                box-shadow: t.$shadow-md;
-
-                @include t.respond-up(lg) {
-                    --photo-ratio: 1;
-                }
-            }
-        }
-
-        // Kartu IGD yang "mengapung" di atas foto
-        &__emergency {
-            position: relative;
-            display: flex;
-            align-items: center;
-            gap: t.space(4);
-            margin: -2.5rem t.space(4) 0;
-            padding: t.space(4) t.space(5);
-            border: 1px solid var(--rs-border);
-            border-radius: t.$radius-lg;
-            background: var(--rs-surface);
-            box-shadow: t.$shadow-md;
-
-            @include t.respond-up(lg) {
-                position: absolute;
-                bottom: 2rem;
-                left: -1rem;
-                margin: 0;
-                max-width: 20rem;
-            }
-
-            p {
-                margin: 0;
-                font-size: t.$font-size-xs;
-                color: var(--rs-text-muted);
-            }
-
-            strong {
-                display: block;
-                font-size: t.$font-size-sm;
-            }
-
-            a {
-                display: inline-block;
-                margin-top: t.space(1);
-                color: var(--rs-danger);
-                font-size: t.$font-size-base;
-                font-weight: t.$font-weight-extrabold;
                 text-decoration: none;
 
                 &:hover {
                     text-decoration: underline;
                 }
             }
-        }
 
-        // Chip pendaftaran online (desktop saja)
-        &__chip {
-            position: absolute;
-            top: 1.5rem;
-            right: -0.75rem;
-            display: none;
-            align-items: center;
-            gap: t.space(3);
-            padding: t.space(3) t.space(4);
-            border-radius: t.$radius-md;
-            background: var(--rs-surface);
-            box-shadow: t.$shadow-md;
-            font-size: t.$font-size-xs;
-            color: var(--rs-text-muted);
+            // Nomor darurat: merah terang yang tetap terbaca di atas latar gelap
+            .hero__emergency-link {
+                color: #fb402b;
+                text-decoration: none;
 
-            @include t.respond-up(lg) {
-                display: flex;
+                &:hover {
+                    color: #f34a4a;
+                }
             }
 
-            strong {
-                display: block;
-                color: var(--rs-text);
-                font-size: t.$font-size-sm;
+            // Tautan eHealth: hijau seperti tombol eHealth lainnya
+            .hero__ehealth-link {
+                color: #9ffcbe;
+                text-decoration: none;
+
+                &:hover {
+                    color: #9ef3c1;
+                }
             }
         }
+    }
+}
+
+@keyframes hero-progress {
+    from {
+        transform: translateY(-50%) scaleX(0);
+    }
+
+    to {
+        transform: translateY(-50%) scaleX(1);
     }
 }

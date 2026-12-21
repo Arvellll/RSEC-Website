@@ -2,7 +2,7 @@
 
 // Tombol design system. Prefix `btn-rs` agar tidak bentrok dengan Bootstrap.
 .btn-rs {
-    @include t.touch-target(3rem);
+    
 
     display: inline-flex;
     align-items: center;
@@ -12,11 +12,12 @@
     border: 2px solid transparent;
     border-radius: t.$radius-md;
     font-size: t.$font-size-sm;
-    font-weight: t.$font-weight-bold;
+    font-weight: t.$font-weight-semibold;
+    letter-spacing: 0.01em;
     line-height: 1.2;
     text-align: center;
     text-decoration: none;
-    white-space: nowrap;
+        white-space: nowrap;
     cursor: pointer;
     transition:
         background-color t.$transition-fast,
@@ -107,6 +108,44 @@
         }
     }
 
+    // Pendaftaran online eHealth Surabaya — selalu hijau di seluruh situs
+    &--ehealth {
+        background: t.$green-700;
+        color: #fff;
+
+        &:hover,
+        &:focus-visible {
+            background: t.$green-800;
+            color: #fff;
+        }
+    }
+
+    // WhatsApp — hijau khas WhatsApp, digelapkan agar teks putih lolos AA (5,3:1)
+    &--whatsapp {
+        background: #0e7c3a;
+        color: #fff;
+
+        &:hover,
+        &:focus-visible {
+            background: #0b6630;
+            color: #fff;
+        }
+    }
+
+    // Tombol bergaris tipis — aksi sekunder yang tenang (kartu, "lihat semua")
+    &--line {
+        border: 1.5px solid var(--rs-primary);
+        background: transparent;
+        color: var(--rs-primary);
+        font-weight: t.$font-weight-medium;
+
+        &:hover,
+        &:focus-visible {
+            background: var(--rs-primary);
+            color: #fff;
+        }
+    }
+
     &--block {
         width: 100%;
     }
@@ -133,5 +172,29 @@
 
     &:hover .bi {
         transform: translateX(3px);
+    }
+}
+
+// Tombol panah bulat untuk carousel
+.carousel-btn {
+    @include t.touch-target(3rem);
+
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: var(--rs-surface);
+    box-shadow: t.$shadow-md;
+    color: var(--rs-primary);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition:
+        background-color t.$transition-fast,
+        color t.$transition-fast;
+
+    &:hover,
+    &:focus-visible {
+        background: var(--rs-primary);
+        color: #fff;
     }
 }

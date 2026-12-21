@@ -7,7 +7,7 @@
             padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
             border-radius: t.$radius-xl;
             background: var(--rs-surface);
-            border: 1px solid var(--rs-border);
+            box-shadow: 0 1px 2px rgba(#000, 0.03);
 
             h2 {
                 margin-bottom: t.space(3);
@@ -20,29 +20,28 @@
 
         &__list {
             display: grid;
-            gap: t.space(5);
-            margin: t.space(6) 0;
+            margin: t.space(5) 0 t.space(6);
             padding: 0;
+            border-top: 1px solid #f6d0d0;
             list-style: none;
 
             li {
                 display: flex;
                 align-items: flex-start;
                 gap: t.space(4);
+                padding: t.space(4) 0;
+                border-bottom: 1px solid #f6d0d0;
             }
 
             .label {
                 display: block;
                 margin-bottom: t.space(1);
                 color: var(--rs-text-muted);
-                font-size: t.$font-size-xs;
-                font-weight: t.$font-weight-semibold;
-                letter-spacing: 0.04em;
-                text-transform: uppercase;
+                font-size: t.$font-size-sm;
             }
 
             .value {
-                font-weight: t.$font-weight-semibold;
+                font-weight: t.$font-weight-medium;
                 overflow-wrap: anywhere;
 
                 a {
@@ -74,8 +73,8 @@
             height: 100%;
             min-height: 20rem;
             border-radius: t.$radius-xl;
-            border: 1px solid var(--rs-border);
             background: t.$blue-100;
+            box-shadow: t.$shadow-md;
 
             @include t.respond-up(lg) {
                 min-height: 32rem;

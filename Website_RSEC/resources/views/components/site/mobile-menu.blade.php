@@ -60,7 +60,7 @@
                 <i class="bi bi-calendar2-week" aria-hidden="true"></i>
                 Jadwal Dokter
             </a>
-            <a href="{{ $registration['url'] }}" target="_blank" rel="noopener" class="btn-rs btn-rs--outline btn-rs--block">
+            <a href="{{ $registration['url'] }}" target="_blank" rel="noopener" class="btn-rs btn-rs--ehealth btn-rs--block">
                 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
                 Daftar Online (eHealth)
                 <span class="visually-hidden">(tab baru)</span>

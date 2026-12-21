@@ -40,10 +40,10 @@ html[data-contrast='high'] {
     --rs-text-muted: #1d2b36;
     --rs-border: #{t.$ink-600};
     --rs-bg: #fff;
-    --rs-danger: #8a1c12;
+    --rs-danger: #c81e1e; // merah terang, tetap 5.9:1 di atas putih
 
-    a:not(.btn-rs):not(.site-navbar__brand):not(.site-navbar__link):not(.dropdown-item):not(.quick-access__item) {
-        text-decoration: underline !important;
+    a:not(.btn-rs):not(.site-navbar__brand):not(.site-navbar__link):not(.dropdown-item):not(.quick-access__item):not(.link-plain) {
+        
         text-underline-offset: 0.2em;
     }
 }

@@ -2,56 +2,50 @@
 
 .homepage {
     .services {
-        // Kartu layanan unggulan — level hierarki tertinggi di section ini
+        // Kartu layanan unggulan — putih, bingkai tipis, aksen warna di atas
         &__feature {
+            --feature-accent: #{t.$rose-700};
+
             position: relative;
             display: flex;
             flex-direction: column;
             height: 100%;
-            padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+            padding: clamp(1.75rem, 1.25rem + 2vw, 2.75rem);
+            border: 1px solid #f6d0d0;
             border-radius: t.$radius-xl;
+            background: var(--rs-surface);
+            box-shadow: 0 1px 2px rgba(#000, 0.03);
             overflow: hidden;
+            transition: box-shadow t.$transition-base, transform t.$transition-base;
 
-            &--ibu {
-                background: t.$rose-50;
+            &::before {
+                content: '';
+                position: absolute;
+                inset: 0 0 auto;
+                height: 3px;
+                background: var(--feature-accent);
             }
 
             &--anak {
-                background: t.$yellow-50;
+                --feature-accent: #{t.$yellow-400};
             }
 
-            // Lengkung dekoratif dari bentuk logo
-            &::after {
-                content: '';
-                position: absolute;
-                right: -4rem;
-                bottom: -4rem;
-                width: 12rem;
-                height: 12rem;
-                border-radius: 50%;
-                opacity: 0.35;
-                pointer-events: none;
-            }
-
-            &--ibu::after {
-                background: t.$rose-200;
-            }
-
-            &--anak::after {
-                background: t.$yellow-400;
-            }
-
-            // Ikon di atas latar berwarna: beri permukaan putih agar tetap terlihat
-            > .icon-tile {
-                background: var(--rs-surface);
+            @include t.motion-safe {
+                &:hover {
+                    transform: translateY(-2px);
+                    box-shadow: t.$shadow-md;
+                }
             }
 
             h3 {
-                margin: t.space(5) 0 t.space(2);
+                margin: t.space(5) 0 t.space(3);
+                font-size: clamp(1.5rem, 1.2rem + 0.9vw, 1.875rem);
+                font-weight: t.$font-weight-regular;
+                letter-spacing: -0.01em;
             }
 
             > p {
-                margin-bottom: t.space(5);
+                margin-bottom: t.space(6);
                 color: var(--rs-text-muted);
             }
 
@@ -75,9 +69,10 @@
             position: relative;
             z-index: 1;
             display: grid;
-            gap: t.space(3);
+            column-gap: t.space(5);
             margin: 0 0 t.space(6);
             padding: 0;
+            border-top: 1px solid var(--rs-border);
             list-style: none;
 
             @include t.respond-up(sm) {
@@ -88,8 +83,9 @@
                 display: flex;
                 align-items: flex-start;
                 gap: t.space(2);
+                padding: t.space(3) 0;
+                border-bottom: 1px solid var(--rs-border);
                 font-size: t.$font-size-sm;
-                font-weight: t.$font-weight-medium;
             }
 
             .bi {
@@ -105,6 +101,7 @@
             > h3 {
                 margin-bottom: t.space(5);
                 font-size: t.$font-size-h4;
+                font-weight: t.$font-weight-regular;
             }
         }
 
@@ -113,6 +110,7 @@
             align-items: center;
             gap: t.space(4);
             padding: t.space(4);
+            border: 1px solid #f6d0d0;
 
             h4 {
                 margin: 0;
@@ -127,7 +125,7 @@
             p {
                 margin: t.space(1) 0 0;
                 color: var(--rs-text-muted);
-                font-size: t.$font-size-xs;
+                font-size: 25px;
             }
 
             .bi-chevron-right {

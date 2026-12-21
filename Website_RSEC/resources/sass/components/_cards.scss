@@ -39,64 +39,94 @@
 }
 
 // -----------------------------------------------------------------------------
-// Kartu dokter
+// Kartu dokter — potret besar (inisial bila foto belum ada), judul tipis,
+// jam praktik sebagai aksen, tombol bergaris. Gaya katalog yang tenang.
 // -----------------------------------------------------------------------------
 .doctor-card {
-    padding: t.space(5);
-    gap: t.space(4);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
 
-    &__head {
-        display: flex;
-        align-items: center;
-        gap: t.space(4);
-    }
-
-    &__avatar {
+    &__portrait {
+        position: relative;
         display: grid;
-        flex-shrink: 0;
         place-items: center;
-        width: 3.5rem;
-        height: 3.5rem;
-        border-radius: 50%;
-        background: t.$blue-100;
-        color: t.$rose-800;
-        font-size: 1.5rem;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+        border-radius: t.$radius-xl;
+        background:
+            radial-gradient(circle at 85% 15%, rgba(t.$rose-300, 0.55), transparent 45%),
+            radial-gradient(circle at 10% 95%, rgba(t.$blue-400, 0.7), transparent 50%),
+            linear-gradient(150deg, t.$rose-50, t.$blue-100);
+        transition: transform t.$transition-base;
+
+        .badge-rs--demo {
+            position: absolute;
+            top: t.space(3);
+            left: t.space(3);
+        }
     }
 
-    &__name {
-        margin: 0 0 t.space(1);
-        font-size: t.$font-size-base;
-        letter-spacing: -0.01em;
+    &__initials {
+        color: t.$rose-700;
+        font-size: clamp(3rem, 2.5rem + 2vw, 4.25rem);
+        font-weight: t.$font-weight-regular;
+        letter-spacing: 0.04em;
+        line-height: 1;
+    }
 
-        a {
-            color: inherit;
-            text-decoration: none;
+    &__icon {
+        position: absolute;
+        right: t.space(4);
+        bottom: t.space(4);
+        display: grid;
+        place-items: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 50%;
+        background: rgba(#fff, 0.85);
+        color: var(--rs-primary);
+        font-size: 1.2rem;
+    }
+
+    &:hover &__portrait {
+        @include t.motion-safe {
+            transform: translateY(-3px);
         }
+    }
+
+    &__body {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        padding-top: t.space(5);
     }
 
     &__specialty {
-        margin: 0;
-        color: var(--rs-text-muted);
+        margin: 0 0 t.space(2);
+        color: var(--rs-primary);
         font-size: t.$font-size-sm;
+        font-weight: t.$font-weight-medium;
     }
 
-    &__meta {
-        display: grid;
+    &__name {
+        margin: 0 0 t.space(3);
+        font-size: t.$font-size-h3;
+        font-weight: t.$font-weight-regular;
+        letter-spacing: -0.015em;
+        line-height: 1.25;
+    }
+
+    &__clinic {
+        display: flex;
         gap: t.space(2);
-        margin: 0;
-        padding-top: t.space(4);
-        border-top: 1px solid var(--rs-border);
+        margin: 0 0 t.space(4);
+        color: var(--rs-text-muted);
         font-size: t.$font-size-sm;
 
-        div {
-            display: flex;
-            align-items: center;
-            gap: t.space(2);
-            color: var(--rs-text-muted);
-        }
-
         .bi {
-            color: var(--rs-primary);
+            margin-top: 0.15rem;
+            color: t.$ink-400;
         }
     }
 
@@ -104,26 +134,54 @@
         display: flex;
         flex-wrap: wrap;
         gap: t.space(1);
-        margin: 0;
+        margin: 0 0 t.space(3);
         padding: 0;
         list-style: none;
+
+        li {
+            padding: 0.2rem 0.6rem;
+            border: 1px solid #f6d0d0;
+            border-radius: t.$radius-pill;
+            color: t.$rose-800;
+            font-size: t.$font-size-xs;
+            font-weight: t.$font-weight-medium;
+        }
     }
 
-    // Tetap dalam alur dokumen agar tidak menimpa nama dokter yang panjang
-    > .badge-rs--demo {
+    &__time {
+        display: grid;
+        gap: t.space(1);
+        margin: 0 0 t.space(5);
+        color: #397e91;
+        font-size: t.$font-size-base;
+    }
+
+    &__cta {
         align-self: flex-start;
-        margin-bottom: -(t.space(2));
+        margin-top: auto;
     }
 }
 
 // -----------------------------------------------------------------------------
-// Kartu berita
+// Kartu berita — foto besar membulat, tanpa bingkai, judul tipis.
 // -----------------------------------------------------------------------------
 .news-card {
-    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
 
     &__media {
-        --photo-radius: 0;
+        --photo-ratio: 3 / 2;
+
+        transition: transform t.$transition-base;
+    }
+
+    &:hover &__media,
+    &:focus-within &__media {
+        @include t.motion-safe {
+            transform: translateY(-3px);
+        }
     }
 
     &__body {
@@ -131,7 +189,7 @@
         flex: 1;
         flex-direction: column;
         gap: t.space(3);
-        padding: t.space(5);
+        padding-top: t.space(5);
     }
 
     &__meta {
@@ -140,46 +198,64 @@
         align-items: center;
         gap: t.space(2) t.space(3);
         color: var(--rs-text-muted);
-        font-size: t.$font-size-xs;
+        font-size: t.$font-size-sm;
+    }
+
+    &__category {
+        color: var(--rs-primary);
+        font-weight: t.$font-weight-medium;
+
+        &::after {
+            content: '·';
+            margin-left: t.space(3);
+            color: t.$ink-400;
+        }
     }
 
     &__title {
         margin: 0;
-        font-size: t.$font-size-h4;
+        font-size: t.$font-size-h3;
+        font-weight: t.$font-weight-regular;
+        letter-spacing: -0.015em;
+        line-height: 1.3;
 
         a {
             color: inherit;
             text-decoration: none;
         }
+
+        .stretched-link::after {
+            border-radius: t.$radius-xl;
+        }
+    }
+
+    &:hover &__title a {
+        color: var(--rs-primary);
     }
 
     &__excerpt {
-        @include t.line-clamp(3);
+        @include t.line-clamp(2);
 
         margin: 0;
         color: var(--rs-text-muted);
+    }
+
+    &__more {
+        display: inline-flex;
+        align-items: center;
+        gap: t.space(2);
+        margin-top: auto;
+        padding-top: t.space(2);
+        color: var(--rs-primary);
         font-size: t.$font-size-sm;
+        font-weight: t.$font-weight-semibold;
+
+        .bi {
+            transition: transform t.$transition-base;
+        }
     }
 
-    // Kartu utama: judul lebih besar
-    &--featured &__title {
-        font-size: t.$font-size-h3;
-    }
-
-    // Kartu ringkas: thumbnail di samping (tablet ke atas)
-    &--compact {
-        @include t.respond-up(sm) {
-            flex-direction: row;
-
-            .news-card__media {
-                flex: 0 0 38%;
-                aspect-ratio: auto;
-                min-height: 100%;
-            }
-        }
-
-        .news-card__body {
-            padding: t.space(4) t.space(5);
-        }
+    &:hover &__more .bi {
+        transform: translateX(3px);
     }
 }

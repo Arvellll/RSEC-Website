@@ -58,7 +58,7 @@
                             </span>
                             <div>
                                 <h4>
-                                    <a href="{{ route('pelayanan.show', $service['slug']) }}" class="stretched-link">
+                                    <a href="{{ route('pelayanan.show', $service['slug']) }}" class="stretched-link link-plain">
                                         {{ $service['name'] }}
                                     </a>
                                 </h4>

@@ -11,7 +11,11 @@
 <div x-data="doctorSchedule(@js($filterIndex))">
 
     {{-- ===================================================== Header --}}
-    <header class="page-header schedule-hero">
+    <header class="page-header page-hero">
+        <div class="page-hero__bg" aria-hidden="true">
+            <x-photo src="images/gedung-rsec.jpg" alt="" icon="building" sizes="100vw" eager />
+        </div>
+
         <div class="container">
             <nav aria-label="Breadcrumb">
                 <ol class="breadcrumb-rs">
@@ -21,37 +25,37 @@
                 </ol>
             </nav>
 
-            <div class="schedule-hero__grid">
+            <div class="page-hero__grid">
                 <div>
-                    <span class="eyebrow">Rawat jalan</span>
+                    <p class="page-hero__eyebrow">Rawat jalan</p>
                     <h1>Jadwal Praktik Dokter</h1>
-                    <p class="schedule-hero__lead">
+                    <p class="page-hero__lead">
                         Cari dokter atau klinik, pilih hari kunjungan, dan lihat jam praktik serta lokasinya
                         sebelum berangkat ke rumah sakit.
                     </p>
 
-                    <p class="schedule-hero__updated">
-                        <i class="bi bi-arrow-repeat" aria-hidden="true"></i>
-                        Diperbarui {{ $updatedAt->translatedFormat('l, j F Y') }} pukul {{ $updatedAt->format('H.i') }} WIB
-                    </p>
-
-                    <div class="schedule-hero__actions">
-                        <a href="{{ $hospital['external']['registration']['url'] }}" target="_blank" rel="noopener" class="btn-rs btn-rs--primary">
+                    <div class="page-hero__actions">
+                        <a href="{{ $hospital['external']['registration']['url'] }}" target="_blank" rel="noopener" class="btn-rs btn-rs--ehealth btn-rs--lg">
                             <i class="bi bi-pc-display" aria-hidden="true"></i>
                             Daftar Online eHealth
                             <span class="visually-hidden">(tab baru)</span>
                         </a>
-                        <a href="{{ $hospital['contact']['whatsapp_href'] }}" target="_blank" rel="noopener" class="btn-rs btn-rs--outline">
+                        <a href="{{ $hospital['contact']['whatsapp_href'] }}" target="_blank" rel="noopener" class="btn-rs btn-rs--whatsapp btn-rs--lg">
                             <i class="bi bi-whatsapp" aria-hidden="true"></i>
-                            Tanya Jadwal via WhatsApp
+                            Tanya via WhatsApp
                             <span class="visually-hidden">(tab baru)</span>
                         </a>
                     </div>
+
+                    <p class="schedule-updated">
+                        <i class="bi bi-arrow-repeat" aria-hidden="true"></i>
+                        Diperbarui {{ $updatedAt->translatedFormat('l, j F Y') }} pukul {{ $updatedAt->format('H.i') }} WIB
+                    </p>
                 </div>
 
-                <aside class="schedule-today" aria-label="Ringkasan hari ini">
+                <aside class="page-hero__panel schedule-today" aria-label="Ringkasan hari ini">
                     <div class="schedule-today__head">
-                        <span class="icon-tile icon-tile--sm" aria-hidden="true"><i class="bi bi-calendar-check"></i></span>
+                        <i class="bi bi-calendar-check" aria-hidden="true"></i>
                         <div>
                             <p class="schedule-today__label">Hari ini</p>
                             <p class="schedule-today__date">{{ $now->translatedFormat('l, j F Y') }}</p>
@@ -144,20 +148,19 @@
             @foreach ($floors as $f)
                 <section class="schedule-floor" id="{{ $f['key'] }}" x-show="floorVisible('{{ $f['key'] }}')" aria-labelledby="floor-{{ $f['key'] }}">
                     <header class="schedule-floor__head">
-                        <span class="schedule-floor__badge" aria-hidden="true"><i class="bi bi-building"></i></span>
                         <h2 id="floor-{{ $f['key'] }}">{{ $f['label'] }}</h2>
                         <span class="schedule-floor__count">
                             <span x-text="count('{{ $f['key'] }}')">{{ count($f['clinics']) }}</span> klinik
                         </span>
                     </header>
 
-                    <div class="row g-4">
+                    <ul class="sched-list">
                         @foreach ($f['clinics'] as $clinic)
-                            <div class="col-md-6 col-xl-4" x-show="matches('{{ $clinic['slug'] }}')" x-transition.opacity.duration.200ms>
+                            <li x-show="matches('{{ $clinic['slug'] }}')" x-transition.opacity.duration.200ms>
                                 @include('pages.jadwal-dokter.partials.clinic-card', ['clinic' => $clinic, 'today' => $today])
-                            </div>
+                            </li>
                         @endforeach
-                    </div>
+                    </ul>
                 </section>
             @endforeach
 
@@ -169,7 +172,7 @@
                 <p x-show="day < 6">Coba kata kunci lain atau atur ulang filter. Anda juga dapat menanyakan jadwal ke info layanan.</p>
                 <div class="schedule-empty__actions">
                     <button type="button" class="btn-rs btn-rs--primary" @click="reset()">Atur ulang filter</button>
-                    <a href="{{ $hospital['contact']['whatsapp_href'] }}" target="_blank" rel="noopener" class="btn-rs btn-rs--ghost">
+                    <a href="{{ $hospital['contact']['whatsapp_href'] }}" target="_blank" rel="noopener" class="btn-rs btn-rs--whatsapp">
                         <i class="bi bi-whatsapp" aria-hidden="true"></i> Tanya via WhatsApp
                         <span class="visually-hidden">(tab baru)</span>
                     </a>

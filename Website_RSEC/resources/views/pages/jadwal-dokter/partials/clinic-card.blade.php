@@ -1,29 +1,32 @@
+{{--
+    Satu baris klinik: nama & status | dokter | jadwal mingguan.
+    Desktop tiga kolom; di layar kecil menumpuk.
+--}}
 @php $slug = $clinic['slug']; @endphp
 
-<article class="sched-card" id="klinik-{{ $slug }}" aria-labelledby="klinik-{{ $slug }}-title">
-    <header class="sched-card__head">
-        <span class="icon-tile" aria-hidden="true"><i class="bi bi-{{ $clinic['icon'] }}"></i></span>
-        <div class="sched-card__title">
+<article class="sched-row" id="klinik-{{ $slug }}" aria-labelledby="klinik-{{ $slug }}-title">
+    {{-- Klinik --}}
+    <div class="sched-row__clinic">
+        <span class="sched-row__icon" aria-hidden="true"><i class="bi bi-{{ $clinic['icon'] }}"></i></span>
+        <div>
             <h3 id="klinik-{{ $slug }}-title">{{ $clinic['name'] }}</h3>
-            <p>{{ $clinic['specialty'] }}</p>
+            <p class="sched-row__specialty">{{ $clinic['specialty'] }}</p>
+            <p class="sched-row__meta">
+                <span class="live-status" x-cloak
+                      :class="'live-status--' + status('{{ $slug }}').state"
+                      x-text="status('{{ $slug }}').text"></span>
+                @if ($clinic['has_afternoon'])
+                    <span class="sched-row__sore"><i class="bi bi-moon-stars" aria-hidden="true"></i>Ada sesi sore</span>
+                @endif
+            </p>
         </div>
-    </header>
-
-    <div class="sched-card__tags">
-        <span class="badge-rs badge-rs--neutral"><i class="bi bi-geo-alt" aria-hidden="true"></i>{{ $clinic['floor_label'] }}</span>
-        @if ($clinic['has_afternoon'])
-            <span class="badge-rs badge-rs--sore"><i class="bi bi-moon-stars" aria-hidden="true"></i>Ada sesi sore</span>
-        @endif
-        <span class="live-status" x-cloak
-              :class="'live-status--' + status('{{ $slug }}').state"
-              x-text="status('{{ $slug }}').text"></span>
     </div>
 
     {{-- Dokter --}}
-    <div class="sched-card__block">
-        <h4 class="sched-card__label">
+    <div class="sched-row__doctors">
+        <h4 class="sched-row__label">
             @if (count($clinic['doctors']))
-                Dokter <span>({{ count($clinic['doctors']) }})</span>
+                Dokter <span>· {{ count($clinic['doctors']) }}</span>
             @else
                 Tenaga kesehatan
             @endif
@@ -32,22 +35,19 @@
         @if (count($clinic['doctors']))
             <ul class="doctor-list">
                 @foreach ($clinic['doctors'] as $doctor)
-                    <li :class="{ 'is-match': hit(@js($doctor['name'])) }">
-                        <span class="doctor-list__avatar" aria-hidden="true">{{ $doctor['initials'] }}</span>
-                        <span class="doctor-list__name">{{ $doctor['name'] }}</span>
-                    </li>
+                    <li :class="{ 'is-match': hit(@js($doctor['name'])) }">{{ $doctor['name'] }}</li>
                 @endforeach
             </ul>
         @else
-            <p class="sched-card__empty">
-                Dilayani oleh tim tenaga kesehatan klinik. Hubungi info layanan untuk nama petugas yang bertugas.
+            <p class="sched-row__empty">
+                Dilayani tim tenaga kesehatan klinik. Hubungi info layanan untuk nama petugas yang bertugas.
             </p>
         @endif
     </div>
 
     {{-- Jadwal --}}
-    <div class="sched-card__block sched-card__block--schedule">
-        <h4 class="sched-card__label">Jadwal praktik</h4>
+    <div class="sched-row__schedule">
+        <h4 class="sched-row__label">Jadwal praktik</h4>
 
         <ol class="week-strip" aria-label="Hari praktik dalam seminggu">
             @foreach ($clinic['week'] as $num => $d)
@@ -65,7 +65,7 @@
             @endforeach
         </ol>
 
-        <p class="sched-card__selected" x-show="day" x-cloak>
+        <p class="sched-row__selected" x-show="day" x-cloak>
             <i class="bi bi-calendar-event" aria-hidden="true"></i>
             <span x-text="dayLabel('{{ $slug }}')"></span>
         </p>

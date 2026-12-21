@@ -57,8 +57,9 @@
         a {
             display: grid;
             place-items: center;
-            width: 2rem;
-            height: 2rem;
+            color: #fff;
+            width: 20px;
+            height: auto;
             border-radius: 50%;
             font-size: 0.95rem;
 
@@ -98,6 +99,7 @@
         color: inherit;
         font-weight: t.$font-weight-bold;
         line-height: 1;
+        kursor: pointer;
 
         &:hover {
             background: rgba(#fff, 0.1);

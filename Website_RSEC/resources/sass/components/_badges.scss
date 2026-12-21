@@ -78,6 +78,11 @@
         color: var(--rs-danger);
     }
 
+    &--green {
+        background: t.$green-50;
+        color: t.$green-700;
+    }
+
     &--inverse {
         background: rgba(#fff, 0.12);
         color: #fff;

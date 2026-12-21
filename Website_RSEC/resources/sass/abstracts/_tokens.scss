@@ -48,11 +48,12 @@ $yellow-800: #6e5a12; // teks di atas yellow-50 — 6.2:1
 $yellow-400: #e9ce59; // Soft Yellow
 $yellow-50: #fcf6df;
 
-$red-800: #912018;
-$red-700: #b42318; // darurat / IGD — 6.5:1
+$red-800: #eb1414; // hover tombol darurat — 6.5:1
+$red-700: #dc2626; // darurat / IGD — merah terang, 4.8:1 (lolos WCAG AA)
 $red-50: #fdeeec;
 
-$green-700: #1e7a4c;
+$green-800: #155c39; // hover tombol eHealth
+$green-700: #1e7a4c; // eHealth / sukses — 5.5:1
 $green-50: #eaf6ef;
 
 // -----------------------------------------------------------------------------
@@ -93,7 +94,7 @@ $font-size-sm: 0.9375rem;
 $font-size-xs: 0.8125rem;
 $font-size-lg: 1.1875rem;
 
-$font-size-display: clamp(2.25rem, 1.55rem + 2.6vw, 3.5rem);
+$font-size-display: clamp(2rem, 1rem + 2vw, 2rem);
 $font-size-h2: clamp(1.75rem, 1.4rem + 1.3vw, 2.5rem);
 $font-size-h3: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
 $font-size-h4: 1.125rem;

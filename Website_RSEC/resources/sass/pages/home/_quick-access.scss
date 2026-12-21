@@ -1,40 +1,57 @@
 @use '../../abstracts' as t;
 
+// =============================================================================
+// Akses cepat — panel kaca transparan berisi kartu putih, menumpuk di
+// bagian bawah foto hero.
+// =============================================================================
+
 .homepage {
     .quick-access {
         position: relative;
         z-index: 2;
-        margin-top: clamp(-4.5rem, -3rem - 2vw, -3.5rem);
+        // Naik setinggi --hero-overlap (lihat _hero.scss): separuh panel
+        // tampak di atas foto saat halaman pertama dibuka.
+        margin-top: calc(-1 * var(--hero-overlap));
 
         &__panel {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: t.space(3);
             margin: 0;
-            padding: 0;
-            overflow: hidden;
+            padding: t.space(3);
             list-style: none;
-            border: 1px solid var(--rs-border);
+            border: 1px solid rgba(#fff, 0.22);
             border-radius: t.$radius-xl;
-            background: var(--rs-surface);
-            box-shadow: t.$shadow-md;
+            background: rgba(#fff, 0.16);
+            box-shadow: 0 30px 60px -30px rgba(t.$rose-800, 0.45);
+            backdrop-filter: blur(14px) saturate(1.2);
+            -webkit-backdrop-filter: blur(14px) saturate(1.2);
 
             @include t.respond-up(md) {
                 grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: t.space(4);
+                padding: t.space(5);
             }
 
             @include t.respond-up(xl) {
                 grid-template-columns: repeat(6, minmax(0, 1fr));
+                gap: t.space(3);
+                padding: t.space(4);
             }
 
-            // Garis pemisah antar item mengikuti grid (tanpa border ganda)
-            > li {
-                box-shadow:
-                    1px 0 0 var(--rs-border),
-                    0 1px 0 var(--rs-border);
-                   
-                    
+            // Di bawah desktop panel melewati batas foto: pakai latar putih
+            // solid agar tidak tampak keruh di atas latar putih halaman.
+            @include t.respond-down(xl) {
+                border-color: var(--rs-border);
+                background: var(--rs-surface);
+                box-shadow: t.$shadow-md;
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
+
+                .quick-access__item {
+                    border: 1px solid #f6d0d0;
+                }
             }
-            
         }
 
         &__item {
@@ -43,19 +60,46 @@
             flex-direction: column;
             gap: t.space(3);
             height: 100%;
-            padding: t.space(5) t.space(4);
+            padding: t.space(4);
+            border-radius: t.$radius-lg;
+            background: var(--rs-surface);
             color: var(--rs-text);
             text-decoration: none;
-            transition: background-color t.$transition-fast;
+            transition:
+                box-shadow t.$transition-base,
+                transform t.$transition-base;
 
-            @include t.respond-up(md) {
-                padding: t.space(6) t.space(5);
+            @include t.respond-up(sm) {
+                flex-direction: row;
+                align-items: center;
+                gap: t.space(4);
+                padding: t.space(5);
             }
-            
+
+            // Satu baris enam kartu: ikon di atas teks, ringkas
+            @include t.respond-up(xl) {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: t.space(3);
+                padding: t.space(4);
+
+                .icon-tile {
+                    width: 2.75rem;
+                    height: 2.75rem;
+                    font-size: 1.2rem;
+                }
+            }
+
+            .icon-tile {
+                width: 3.25rem;
+                height: 3.25rem;
+                border-radius: 50%;
+            }
+
             &:hover,
             &:focus-visible {
-                background: var(--rs-primary-soft);
                 color: var(--rs-text);
+                box-shadow: t.$shadow-md;
 
                 .quick-access__arrow {
                     opacity: 1;
@@ -63,14 +107,18 @@
                 }
             }
 
-            &:focus-visible {
-                outline-offset: -3px;
+            @include t.motion-safe {
+                &:hover {
+                    transform: translateY(-2px);
+                }
             }
 
-            // IGD: latar merah muda permanen, merah penuh saat hover
-            &--emergency {
-                background: var(--rs-danger-soft);
+            &:focus-visible {
+                outline-offset: 3px;
+            }
 
+            // IGD: judul merah, latar merah penuh saat hover
+            &--emergency {
                 .quick-access__title,
                 .quick-access__arrow {
                     color: var(--rs-danger);
@@ -80,6 +128,11 @@
                 &:focus-visible {
                     background: var(--rs-danger);
                     color: #fff;
+
+                    .icon-tile {
+                        background: rgba(#fff, 0.18);
+                        color: #fff;
+                    }
 
                     .quick-access__title,
                     .quick-access__desc,
@@ -92,12 +145,12 @@
 
         &__title {
             display: block;
-            font-size: t.$font-size-sm;
-            font-weight: t.$font-weight-bold;
+            font-size: t.$font-size-base;
+            font-weight: t.$font-weight-medium;
             line-height: 1.3;
 
             @include t.respond-up(md) {
-                font-size: t.$font-size-base;
+                font-size: t.$font-size-lg;
             }
         }
 
@@ -105,13 +158,13 @@
             display: block;
             margin-top: t.space(1);
             color: var(--rs-text-muted);
-            font-size: t.$font-size-xs;
+            font-size: t.$font-size-sm;
             line-height: 1.45;
         }
 
         &__arrow {
             position: absolute;
-            top: t.space(5);
+            top: t.space(4);
             right: t.space(4);
             color: var(--rs-primary);
             opacity: 0;

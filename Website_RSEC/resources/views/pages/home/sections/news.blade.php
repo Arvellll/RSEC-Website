@@ -1,14 +1,9 @@
-@php
-    $featuredPost = $news[0] ?? null;
-    $otherPosts = array_slice($news, 1, 2);
-@endphp
-
 <section class="section news" aria-labelledby="news-title">
     <div class="container">
         <x-section-heading eyebrow="Berita & Informasi" title="Kabar terbaru dari rumah sakit" id="news-title" align="split">
             Kegiatan, pengumuman, dan artikel kesehatan dari {{ $hospital['name'] }}.
             <x-slot:action>
-                <a href="{{ route('berita.index') }}" class="btn-rs btn-rs--outline">
+                <a href="{{ route('berita.index') }}" class="btn-rs btn-rs--line">
                     Lihat semua berita
                     <i class="bi bi-arrow-right" aria-hidden="true"></i>
                 </a>
@@ -22,18 +17,13 @@
             </x-demo-notice>
         @endif
 
-        @if ($featuredPost)
-            <div class="row g-4 g-lg-5">
-                <div class="col-lg-7">
-                    <x-news-card :post="$featuredPost" variant="featured" />
-                </div>
-                <div class="col-lg-5">
-                    <div class="news__side">
-                        @foreach ($otherPosts as $post)
-                            <x-news-card :post="$post" variant="compact" />
-                        @endforeach
+        @if (count($news))
+            <div class="row g-5 gy-6">
+                @foreach (array_slice($news, 0, 3) as $post)
+                    <div class="col-md-6 col-lg-4">
+                        <x-news-card :post="$post" />
                     </div>
-                </div>
+                @endforeach
             </div>
         @else
             <p class="text-muted-rs">Belum ada berita yang dipublikasikan.</p>

@@ -8,9 +8,67 @@
                 top: calc(var(--rs-navbar-height) + 2rem);
             }
 
+            h2 {
+                font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+            }
+
             > p {
                 color: var(--rs-text-muted);
+                font-size: t.$font-size-sm;
             }
+
+            .btn-rs--lg {
+                padding: 0.7rem 1.25rem;
+                font-size: t.$font-size-sm;
+            }
+        }
+
+        // Kartu dokter di beranda: teks sedikit lebih kecil agar seimbang
+        .doctor-card {
+            &__body {
+                padding-top: t.space(4);
+            }
+
+            &__specialty {
+                font-size: t.$font-size-xs;
+            }
+
+            &__name {
+                margin-bottom: t.space(2);
+                font-size: 1.25rem;
+                line-height: 1.3;
+            }
+
+            &__clinic {
+                margin-bottom: t.space(3);
+                font-size: t.$font-size-xs;
+            }
+
+            &__days li {
+                padding: 0.15rem 0.5rem;
+                font-size: 0.6875rem;
+            }
+
+            &__time {
+                margin-bottom: t.space(4);
+                font-size: t.$font-size-sm;
+            }
+
+            &__cta {
+                padding: 0.5rem 1rem;
+                font-size: 0.8125rem;
+            }
+
+            &__initials {
+                font-size: clamp(2.5rem, 2rem + 1.5vw, 3.5rem);
+            }
+        }
+
+        &__rule {
+            margin: t.space(5) 0;
+            border: 0;
+            border-top: 1px solid var(--rs-border-strong, #{t.$ink-200});
+            opacity: 1;
         }
 
         &__actions {
@@ -19,12 +77,59 @@
             gap: t.space(3);
             margin-top: t.space(6);
         }
+
+        // Carousel kartu dokter: geser horizontal dengan scroll-snap
+        &__track {
+            display: grid;
+            grid-auto-columns: minmax(16rem, 82%);
+            grid-auto-flow: column;
+            gap: t.space(5);
+            max-width: 100%;
+            margin: 0;
+            padding: 0 0 t.space(2);
+            overflow-x: auto;
+            // Tanpa ini kartu di luar layar ikut menambah lebar halaman
+            // (halaman jadi bisa digeser ke samping di tablet/mobile).
+            contain: paint;
+            overscroll-behavior-x: contain;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            list-style: none;
+
+            &::-webkit-scrollbar {
+                display: none;
+            }
+
+            @include t.respond-up(sm) {
+                grid-auto-columns: calc((100% - #{t.space(5)}) / 2);
+            }
+
+            @include t.respond-up(xl) {
+                grid-auto-columns: calc((100% - 2 * #{t.space(5)}) / 2.4);
+            }
+
+            > li {
+                scroll-snap-align: start;
+            }
+        }
+
+        &__nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: t.space(4);
+            margin-top: t.space(5);
+
+            .link-arrow {
+                font-size: t.$font-size-sm;
+            }
+        }
     }
 
     // Jam pelayanan rawat jalan (data resmi)
     .hours-box {
-        margin-top: t.space(6);
-        padding: t.space(5);
+        margin-top: t.space(5);
+        padding: t.space(4) t.space(5);
         border-radius: t.$radius-lg;
         background: var(--rs-surface);
         border: 1px solid var(--rs-border);
@@ -33,8 +138,9 @@
             display: flex;
             align-items: center;
             gap: t.space(2);
-            margin-bottom: t.space(4);
-            font-size: t.$font-size-base;
+            margin-bottom: t.space(3);
+            font-size: t.$font-size-sm;
+            font-weight: t.$font-weight-medium;
 
             .bi {
                 color: var(--rs-primary);
@@ -53,7 +159,7 @@
             gap: t.space(4);
             padding-bottom: t.space(2);
             border-bottom: 1px dashed var(--rs-border);
-            font-size: t.$font-size-sm;
+            font-size: 0.875rem;
 
             &:last-child {
                 border-bottom: 0;
@@ -67,7 +173,7 @@
 
         dd {
             margin: 0;
-            font-weight: t.$font-weight-bold;
+            font-weight: t.$font-weight-semibold;
             text-align: right;
             white-space: nowrap;
         }

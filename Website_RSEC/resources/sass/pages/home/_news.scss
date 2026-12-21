@@ -1,16 +1,8 @@
 @use '../../abstracts' as t;
 
+// Kartu berita: lihat components/_cards.scss (.news-card).
 .homepage {
-    .news {
-        .news-card--featured .news-card__media {
-            --photo-ratio: 16 / 9;
-        }
-
-        &__side {
-            display: grid;
-            gap: t.space(5);
-            height: 100%;
-            grid-auto-rows: 1fr;
-        }
+    .news .section-heading p {
+        max-width: 34rem;
     }
 }

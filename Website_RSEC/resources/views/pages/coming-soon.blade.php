@@ -33,7 +33,7 @@
                     </p>
                 </div>
                 <div class="coming-soon__actions">
-                    <a href="{{ $hospital['contact']['whatsapp_href'] }}" target="_blank" rel="noopener" class="btn-rs btn-rs--primary">
+                    <a href="{{ $hospital['contact']['whatsapp_href'] }}" target="_blank" rel="noopener" class="btn-rs btn-rs--whatsapp">
                         <i class="bi bi-whatsapp" aria-hidden="true"></i>
                         WhatsApp Info Layanan
                         <span class="visually-hidden">(tab baru)</span>

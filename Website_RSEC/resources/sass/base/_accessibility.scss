@@ -9,6 +9,17 @@
     outline: none;
 }
 
+// Kolom isian teks: tanpa outline saat diklik/diketik. Kursor teks yang
+// berkedip sudah menandai kolom yang aktif.
+input:not([type='checkbox'], [type='radio']),
+textarea,
+select {
+    &:focus,
+    &:focus-visible {
+        outline: none;
+    }
+}
+
 // Target skip link menerima fokus via tabindex=-1; tidak perlu cincin fokus.
 main:focus {
     outline: none;

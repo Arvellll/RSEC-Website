@@ -1,0 +1,376 @@
+@use '../abstracts' as t;
+
+// =============================================================================
+// Formulir (pendaftaran online & kalkulator)
+// Garis tipis #f6d0d0; saat fokus garis berubah ke warna utama (tanpa halo).
+// =============================================================================
+
+$line: #f6d0d0;
+
+.input-rs {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid $line;
+    border-radius: t.$radius-md;
+    background: var(--rs-surface);
+    color: var(--rs-text);
+    font: inherit;
+    font-size: t.$font-size-base;
+    line-height: 1.4;
+    transition: border-color t.$transition-fast;
+
+    &::placeholder {
+        color: t.$ink-400;
+    }
+
+    &:hover {
+        border-color: t.$rose-300;
+    }
+
+    &:focus,
+    &:focus-visible {
+        border-color: var(--rs-primary);
+        outline: none;
+    }
+
+    &[aria-invalid='true'] {
+        border-color: var(--rs-danger);
+    }
+
+    &:disabled {
+        background: t.$ink-100;
+        cursor: not-allowed;
+    }
+}
+
+select.input-rs {
+    appearance: none;
+    padding-right: 2.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%2364585c' viewBox='0 0 16 16'%3E%3Cpath d='M1.6 5.2a.75.75 0 0 1 1.06 0L8 10.5l5.34-5.3a.75.75 0 1 1 1.06 1.06l-5.87 5.83a.75.75 0 0 1-1.06 0L1.6 6.26a.75.75 0 0 1 0-1.06Z'/%3E%3C/svg%3E");
+    background-position: right 0.9rem center;
+    background-repeat: no-repeat;
+    cursor: pointer;
+}
+
+textarea.input-rs {
+    min-height: 6rem;
+    resize: vertical;
+}
+
+// -----------------------------------------------------------------------------
+// Field: label + input + petunjuk + error
+// -----------------------------------------------------------------------------
+.field {
+    display: grid;
+    align-content: start;
+    gap: t.space(2);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    &__label {
+        margin: 0 0 t.space(2);
+        padding: 0;
+        color: var(--rs-text);
+        font-size: t.$font-size-sm;
+        font-weight: t.$font-weight-semibold;
+    }
+
+    // Di dalam grid, gap sudah memberi jarak
+    > .field__label {
+        margin-bottom: 0;
+    }
+
+    &__optional {
+        margin-left: 0.25rem;
+        color: var(--rs-text-muted);
+        font-weight: t.$font-weight-regular;
+    }
+
+    &__hint {
+        margin: 0;
+        color: var(--rs-text-muted);
+        font-size: t.$font-size-xs;
+    }
+
+    &__error {
+        display: flex;
+        gap: t.space(1);
+        margin: t.space(1) 0 0;
+        color: var(--rs-danger);
+        font-size: t.$font-size-xs;
+        font-weight: t.$font-weight-medium;
+
+        .bi {
+            margin-top: 0.1rem;
+        }
+    }
+}
+
+.form-grid {
+    display: grid;
+    gap: t.space(5) t.space(4);
+
+    @include t.respond-up(md) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    &__full {
+        grid-column: 1 / -1;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Pilihan: segmented (radio pendek), choice (kartu radio), check-rs (centang)
+// -----------------------------------------------------------------------------
+.segmented {
+    display: flex;
+    flex-wrap: wrap;
+    gap: t.space(2);
+
+    &__option {
+        position: relative;
+        flex: 1 1 auto;
+
+        input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        span {
+            @include t.touch-target;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.6rem 1rem;
+            border: 1px solid $line;
+            border-radius: t.$radius-md;
+            font-size: t.$font-size-sm;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color t.$transition-fast, background-color t.$transition-fast, color t.$transition-fast;
+        }
+
+        &:hover span {
+            border-color: t.$rose-300;
+        }
+
+        input:checked + span {
+            border-color: var(--rs-primary);
+            background: t.$rose-50;
+            color: var(--rs-primary);
+            font-weight: t.$font-weight-semibold;
+        }
+
+        input:focus-visible + span {
+            @include t.focus-ring;
+        }
+    }
+}
+
+.choice-grid {
+    display: grid;
+    gap: t.space(3);
+
+    @include t.respond-up(md) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.choice-list {
+    display: grid;
+    gap: t.space(2);
+}
+
+.choice {
+    position: relative;
+    display: flex;
+    gap: t.space(3);
+    padding: t.space(4);
+    border: 1px solid $line;
+    border-radius: t.$radius-lg;
+    background: var(--rs-surface);
+    cursor: pointer;
+    transition: border-color t.$transition-fast, background-color t.$transition-fast;
+
+    &:hover {
+        border-color: t.$rose-300;
+    }
+
+    &:has(input:checked) {
+        border-color: var(--rs-primary);
+        background: t.$rose-50;
+    }
+
+    &:has(input:focus-visible) {
+        @include t.focus-ring;
+    }
+
+    input {
+        flex-shrink: 0;
+        width: 1.1rem;
+        height: 1.1rem;
+        margin-top: 0.2rem;
+        accent-color: var(--rs-primary);
+    }
+
+    &--row {
+        align-items: center;
+        padding-block: t.space(3);
+
+        input {
+            margin-top: 0;
+        }
+    }
+
+    &__body {
+        display: grid;
+        flex: 1;
+        align-content: start;
+        gap: 0.2rem;
+        min-width: 0;
+
+        strong {
+            font-weight: t.$font-weight-semibold;
+        }
+    }
+
+    &__head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: t.space(2);
+    }
+
+    &__price {
+        color: var(--rs-primary);
+        font-weight: t.$font-weight-semibold;
+        white-space: nowrap;
+    }
+
+    &__text {
+        color: var(--rs-text-muted);
+        font-size: t.$font-size-sm;
+    }
+
+    &__list {
+        margin: t.space(2) 0 0;
+        padding-left: 1.1rem;
+        color: var(--rs-text-muted);
+        font-size: t.$font-size-xs;
+        line-height: 1.6;
+    }
+}
+
+.check-rs {
+    display: flex;
+    gap: t.space(3);
+    font-size: t.$font-size-sm;
+    line-height: 1.5;
+    cursor: pointer;
+
+    input {
+        flex-shrink: 0;
+        width: 1.15rem;
+        height: 1.15rem;
+        margin-top: 0.15rem;
+        accent-color: var(--rs-primary);
+    }
+
+    &--invalid {
+        color: var(--rs-danger);
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Langkah formulir bernomor, ringkasan error, tombol kirim
+// -----------------------------------------------------------------------------
+.form-step {
+    min-width: 0;
+    margin: 0;
+    padding: t.space(6) 0;
+    border: 0;
+    border-top: 1px solid $line;
+
+    &:first-of-type {
+        border-top: 1px solid var(--rs-text);
+    }
+
+    &:disabled {
+        opacity: 0.55;
+    }
+
+    &__title {
+        display: flex;
+        align-items: center;
+        gap: t.space(3);
+        margin: 0 0 t.space(5);
+        padding: 0;
+        font-size: t.$font-size-lg;
+        font-weight: t.$font-weight-regular;
+
+        span {
+            display: grid;
+            place-items: center;
+            width: 2rem;
+            height: 2rem;
+            border: 1px solid t.$rose-300;
+            border-radius: 50%;
+            color: var(--rs-primary);
+            font-size: t.$font-size-sm;
+            font-weight: t.$font-weight-semibold;
+        }
+    }
+
+    &__hint {
+        margin: 0;
+        color: var(--rs-text-muted);
+        font-size: t.$font-size-sm;
+    }
+}
+
+.form-errors {
+    display: flex;
+    gap: t.space(3);
+    margin-bottom: t.space(6);
+    padding: t.space(4) t.space(5);
+    border: 1px solid rgba(t.$red-700, 0.15);
+    border-left: 3px solid var(--rs-danger);
+    border-radius: t.$radius-lg;
+    background: t.$red-50;
+    color: t.$red-800;
+    outline: none;
+
+    > .bi {
+        margin-top: 0.15rem;
+    }
+
+    h2 {
+        margin: 0 0 t.space(2);
+        color: inherit;
+        font-size: t.$font-size-base;
+        font-weight: t.$font-weight-semibold;
+    }
+
+    ul {
+        margin: 0;
+        padding-left: 1.1rem;
+        font-size: t.$font-size-sm;
+    }
+}
+
+.form-submit {
+    display: grid;
+    gap: t.space(4);
+    padding-top: t.space(6);
+    border-top: 1px solid $line;
+
+    .btn-rs {
+        justify-self: start;
+    }
+}

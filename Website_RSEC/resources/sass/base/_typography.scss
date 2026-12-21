@@ -7,19 +7,23 @@ h4,
 h5,
 h6 {
     color: var(--rs-text);
-    font-weight: t.$font-weight-bold;
+    font-weight: t.$font-weight-semibold;
     line-height: t.$line-height-heading;
     letter-spacing: t.$letter-spacing-heading;
     text-wrap: balance;
 }
 
+// Judul besar tipis & rapat — kesan elegan dan tenang.
 h1 {
-    font-size: t.$font-size-display;
-    font-weight: t.$font-weight-extrabold;
+    font-size: 2px;
+    font-weight: t.$font-weight-regular;
+    letter-spacing: -0.03em;
 }
 
 h2 {
     font-size: t.$font-size-h2;
+    font-weight: t.$font-weight-regular;
+    letter-spacing: -0.025em;
 }
 
 h3 {
@@ -50,6 +54,6 @@ a {
 }
 
 .lead-rs {
-    font-size: t.$font-size-lg;
+    font-size: 17px;
     color: var(--rs-text-muted);
 }

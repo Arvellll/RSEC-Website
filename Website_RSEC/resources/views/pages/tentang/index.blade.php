@@ -6,7 +6,12 @@
 @section('content')
 
     {{-- ===================================================== Header --}}
-    <header class="page-header about-hero">
+    {{-- Varian --full: setinggi layar agar foto gedung tampil utuh --}}
+    <header class="page-header page-hero page-hero--full">
+        <div class="page-hero__bg" aria-hidden="true">
+            <x-photo src="images/hero/slide-gedung.jpg" alt="" icon="building" sizes="100vw" eager />
+        </div>
+
         <div class="container">
             <nav aria-label="Breadcrumb">
                 <ol class="breadcrumb-rs">
@@ -16,40 +21,27 @@
                 </ol>
             </nav>
 
-            <div class="about-hero__grid">
+            <div class="page-hero__grid">
                 <div>
-                    <span class="eyebrow">Tentang Kami</span>
+                    <p class="page-hero__eyebrow">Tentang kami</p>
                     <h1>{{ $hospital['name'] }}</h1>
-                    <p class="about-hero__lead">
+                    <p class="page-hero__lead">
                         Rumah sakit umum daerah kelas {{ $hospital['class'] }} milik {{ $hospital['owner'] }}
                         yang melayani warga Surabaya, dengan fokus pada keselamatan pasien dan mutu pelayanan.
                     </p>
-
-                    <p class="about-hero__motto">
-                        <i class="bi bi-shield-plus" aria-hidden="true"></i>
-                        <span><small>Motto</small>&ldquo;{{ $hospital['motto'] }}&rdquo;</span>
-                    </p>
-
-                    <div class="about-hero__actions">
-                        <a href="#visi-misi" class="btn-rs btn-rs--primary">
+                    <div class="page-hero__actions">
+                        <a href="#visi-misi" class="btn-rs btn-rs--primary btn-rs--lg">
                             <i class="bi bi-bullseye" aria-hidden="true"></i>
                             Visi &amp; Misi
                         </a>
-                        <a href="#nilai-dasar" class="btn-rs btn-rs--outline">
-                            Nilai Dasar RSEC
-                        </a>
+                        <a href="#nilai-dasar" class="btn-rs btn-rs--glass btn-rs--lg">Nilai Dasar RSEC</a>
                     </div>
                 </div>
 
-                <div class="about-hero__media">
-                    <x-photo class="photo--main"
-                             src="images/gedung-rsec.jpg"
-                             alt="Gedung RSUD Eka Candrarini"
-                             label="Foto gedung rumah sakit"
-                             icon="building"
-                             eager
-                             sizes="(min-width: 992px) 40vw, 100vw" />
-                </div>
+                <aside class="page-hero__panel" aria-label="Motto rumah sakit">
+                    <h2><i class="bi bi-shield-plus" aria-hidden="true"></i> Motto</h2>
+                    <p class="page-hero__quote">&ldquo;{{ $hospital['motto'] }}&rdquo;</p>
+                </aside>
             </div>
         </div>
     </header>

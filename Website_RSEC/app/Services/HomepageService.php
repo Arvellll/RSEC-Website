@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use Illuminate\Support\Carbon;
 
 /**
  * Menyediakan konten dinamis beranda.
@@ -25,6 +24,8 @@ class HomepageService
         ['obgyn', 0, 'Spesialis Obstetri & Ginekologi'],
         ['penyakit-dalam', 0, 'Spesialis Penyakit Dalam'],
         ['jantung', 0, 'Spesialis Jantung & Pembuluh Darah'],
+        ['bedah-anak', 0, 'Spesialis Bedah Anak'],
+        ['mata', 0, 'Spesialis Mata'],
     ];
 
     public function __construct(protected DoctorScheduleService $schedule) {}
@@ -49,11 +50,13 @@ class HomepageService
                 return [
                     'slug' => $slug,
                     'name' => $doctor['name'],
+                    'initials' => $doctor['initials'],
+                    'icon' => $clinic['icon'],
                     'specialty' => $specialty,
                     'clinic' => $clinic['name'].' · '.$clinic['floor_label'],
                     'days' => array_map(fn (int $d) => DoctorScheduleService::DAY_SHORT[$d], $clinic['open_days']),
                     'times' => array_map(
-                        fn (array $row) => $row['days'].' · '.$row['time'].($row['type'] === 'sore' ? ' (sore)' : ''),
+                        fn (array $row) => $row['days'].' · '.$row['time'].' WIB'.($row['type'] === 'sore' ? ' (sore)' : ''),
                         $clinic['summary'],
                     ),
                     'is_demo' => false,
@@ -65,32 +68,12 @@ class HomepageService
     }
 
     /**
-     * @return list<array{title: string, excerpt: string, category: string, date: Carbon, is_demo: bool}>
+     * Berita terbaru untuk beranda (sumber yang sama dengan halaman Berita).
+     *
+     * @return list<array<string, mixed>>
      */
     public function latestNews(): array
     {
-        return [
-            [
-                'title' => 'Contoh berita utama: kegiatan rumah sakit akan tampil di sini',
-                'excerpt' => 'Ringkasan berita akan diambil dari CMS. Konten ini adalah contoh tata letak dan bukan informasi resmi rumah sakit.',
-                'category' => 'Kegiatan',
-                'date' => Carbon::create(2026, 12, 10),
-                'is_demo' => true,
-            ],
-            [
-                'title' => 'Contoh pengumuman perubahan jadwal layanan',
-                'excerpt' => 'Pengumuman resmi akan dikelola melalui dashboard admin.',
-                'category' => 'Pengumuman',
-                'date' => Carbon::create(2026, 12, 5),
-                'is_demo' => true,
-            ],
-            [
-                'title' => 'Contoh artikel kesehatan untuk ibu dan anak',
-                'excerpt' => 'Artikel edukasi kesehatan dari tenaga medis akan tampil di bagian ini.',
-                'category' => 'Artikel Kesehatan',
-                'date' => Carbon::create(2026, 11, 28),
-                'is_demo' => true,
-            ],
-        ];
+        return app(NewsService::class)->latest(3)->all();
     }
 }

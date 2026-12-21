@@ -20,10 +20,7 @@ return [
             'active' => 'profil.*',
             'children' => [
                 ['label' => 'Tentang Rumah Sakit', 'route' => 'profil.tentang'],
-                ['label' => 'Sejarah', 'route' => 'profil.sejarah'],
                 ['label' => 'Visi, Misi & Nilai', 'route' => 'profil.visi-misi'],
-                ['label' => 'Struktur Organisasi', 'route' => 'profil.struktur'],
-                ['label' => 'Direktur', 'route' => 'profil.direktur'],
                 ['label' => 'Maklumat Pelayanan', 'route' => 'profil.maklumat'],
                 ['label' => 'Akreditasi & Mutu', 'route' => 'profil.akreditasi'],
             ],
@@ -32,6 +29,7 @@ return [
             'label' => 'Pelayanan',
             'active' => ['pelayanan.*', 'fasilitas.*'],
             'children' => [
+                ['label' => 'Semua Pelayanan', 'route' => 'pelayanan.index'],
                 ['label' => 'Pelayanan Spesialis', 'route' => 'pelayanan.show', 'params' => ['spesialis']],
                 ['label' => 'Rawat Jalan', 'route' => 'pelayanan.show', 'params' => ['rawat-jalan']],
                 ['label' => 'Rawat Inap', 'route' => 'pelayanan.show', 'params' => ['rawat-inap']],
@@ -44,13 +42,25 @@ return [
             ],
         ],
         [
+            'label' => 'Pendaftaran',
+            'active' => 'pendaftaran.*',
+            'children' => [
+                ['label' => 'Alur Pendaftaran', 'route' => 'pendaftaran.alur'],
+                ['label' => 'Janji Temu Dokter', 'route' => 'pendaftaran.janji-temu'],
+                ['label' => 'Medical Check Up (MCU)', 'route' => 'pendaftaran.mcu'],
+                ['label' => 'Hemodialisa', 'route' => 'pendaftaran.hemodialisa'],
+            ],
+        ],
+        [
             'label' => 'Informasi',
             'active' => 'informasi.*',
             'children' => [
                 ['label' => 'Jadwal Dokter', 'route' => 'informasi.jadwal-dokter'],
+                ['label' => 'Jadwal Operasi', 'route' => 'informasi.jadwal-operasi'],
                 ['label' => 'Ketersediaan Kamar', 'route' => 'informasi.ketersediaan-kamar'],
+                ['label' => 'Tarif Layanan', 'route' => 'informasi.tarif'],
+                ['label' => 'Kalkulator Kesehatan', 'route' => 'informasi.kalkulator'],
                 ['label' => 'Capaian Indikator Mutu', 'route' => 'informasi.indikator-mutu'],
-                ['label' => 'Alur Pendaftaran', 'route' => 'informasi.alur-pendaftaran'],
                 ['label' => 'Pengaduan', 'route' => 'informasi.pengaduan'],
                 ['label' => 'Tanya Jawab (FAQ)', 'route' => 'informasi.faq'],
             ],

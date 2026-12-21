@@ -44,6 +44,21 @@ return [
             'transaction_mode' => 'DEFERRED',
         ],
 
+        // Database SIMRS rumah sakit (read-only). Dipakai implementasi
+        // app/Services/Simrs/Database/*. Isi variabel SIMRS_DB_* di .env.
+        'simrs' => [
+            'driver' => env('SIMRS_DB_DRIVER', 'mysql'),
+            'host' => env('SIMRS_DB_HOST', '127.0.0.1'),
+            'port' => env('SIMRS_DB_PORT', '3306'),
+            'database' => env('SIMRS_DB_DATABASE', 'simrs'),
+            'username' => env('SIMRS_DB_USERNAME', ''),
+            'password' => env('SIMRS_DB_PASSWORD', ''),
+            'charset' => env('SIMRS_DB_CHARSET', 'utf8mb4'),
+            'collation' => env('SIMRS_DB_COLLATION', 'utf8mb4_unicode_ci'),
+            'prefix' => '',
+            'strict' => true,
+        ],
+
         'mysql' => [
             'driver' => 'mysql',
             'url' => env('DB_URL'),

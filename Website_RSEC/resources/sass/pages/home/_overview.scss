@@ -38,6 +38,7 @@
             }
         }
 
+        // Label kaca di atas foto
         &__badge {
             position: absolute;
             bottom: 0;
@@ -45,11 +46,14 @@
             display: flex;
             align-items: center;
             gap: t.space(3);
-            padding: t.space(3) t.space(5) t.space(3) t.space(3);
+            padding: t.space(3) t.space(5);
+            border: 1px solid rgba(#fff, 0.5);
             border-radius: t.$radius-lg;
-            background: t.$rose-800;
-            color: #fff;
+            background: rgba(#fff, 0.82);
+            color: var(--rs-text);
             box-shadow: t.$shadow-md;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
 
             @include t.respond-up(md) {
                 bottom: t.space(5);
@@ -58,15 +62,17 @@
 
             strong {
                 display: block;
+                color: var(--rs-primary);
                 font-size: 1.75rem;
-                font-weight: t.$font-weight-extrabold;
+                font-weight: t.$font-weight-regular;
                 line-height: 1;
+                letter-spacing: -0.02em;
             }
 
             span {
+                color: var(--rs-text-muted);
                 font-size: t.$font-size-xs;
                 line-height: 1.35;
-                opacity: 0.9;
             }
         }
 
@@ -76,63 +82,71 @@
             }
         }
 
+        // Nilai dasar: daftar tipis tanpa kotak, dipisah garis halus
         &__values {
             display: grid;
             grid-template-columns: 1fr;
-            gap: t.space(3);
             margin: t.space(6) 0;
             padding: 0;
+            border-top: 1px solid #f6d0d0;
             list-style: none;
 
             @include t.respond-up(sm) {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
+                column-gap: t.space(6);
             }
 
             li {
                 display: flex;
-                align-items: flex-start;
-                gap: t.space(3);
-                padding: t.space(4);
-                border: 1px solid var(--rs-border);
-                border-radius: t.$radius-md;
+                align-items: center;
+                gap: t.space(4);
+                padding: t.space(4) 0;
+                border-bottom: 1px solid #f6d0d0;
             }
 
             .letter {
                 display: grid;
                 flex-shrink: 0;
                 place-items: center;
-                width: 2.25rem;
-                height: 2.25rem;
-                border-radius: t.$radius-sm;
-                background: var(--rs-primary-soft);
+                width: 2.75rem;
+                height: 2.75rem;
+                border: 1px solid #f6d0d0;
+                border-radius: 50%;
                 color: var(--rs-primary);
-                font-weight: t.$font-weight-extrabold;
+                font-size: t.$font-size-lg;
+                font-weight: t.$font-weight-regular;
             }
 
             strong {
                 display: block;
-                font-size: t.$font-size-sm;
+                font-size: t.$font-size-base;
+                font-weight: t.$font-weight-medium;
             }
 
             span {
                 color: var(--rs-text-muted);
-                font-size: t.$font-size-xs;
+                font-size: t.$font-size-sm;
             }
         }
     }
 
     // -------------------------------------------------------------------------
-    // Statistik
+    // Statistik — angka besar tipis di atas latar rose gelap bergradasi
     // -------------------------------------------------------------------------
     .stats {
-        padding-block: clamp(3rem, 2.5rem + 2vw, 4.5rem);
-        background: t.$rose-800;
+        position: relative;
+        overflow: hidden;
+        padding-block: clamp(3.5rem, 3rem + 3vw, 5.5rem);
+        background:
+            radial-gradient(circle at 100% 0%, rgba(t.$rose-300, 0.35), transparent 45%),
+            radial-gradient(circle at 0% 100%, rgba(t.$blue-400, 0.25), transparent 45%),
+            t.$rose-800;
         color: #fff;
 
         &__grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: t.space(6) t.space(5);
+            gap: t.space(7) t.space(5);
             margin: 0;
             padding: 0;
             list-style: none;
@@ -144,25 +158,30 @@
             li {
                 display: flex;
                 flex-direction: column;
-                gap: t.space(2);
+                gap: t.space(3);
 
                 @include t.respond-up(lg) {
-                    padding-left: t.space(5);
-                    border-left: 1px solid rgba(#fff, 0.18);
+                    padding-left: t.space(6);
+                    border-left: 1px solid rgba(#fff, 0.2);
+
+                    &:first-child {
+                        padding-left: 0;
+                        border-left: 0;
+                    }
                 }
             }
         }
 
         &__value {
-            font-size: clamp(2.25rem, 1.8rem + 1.8vw, 3.25rem);
-            font-weight: t.$font-weight-extrabold;
+            font-size: clamp(3rem, 2.2rem + 2.6vw, 4.5rem);
+            font-weight: t.$font-weight-regular;
             line-height: 1;
-            letter-spacing: -0.03em;
+            letter-spacing: -0.04em;
         }
 
         &__label {
-            color: rgba(#fff, 0.85);
-            font-size: t.$font-size-sm;
+            color: rgba(#fff, 0.8);
+            font-size: t.$font-size-base;
         }
 
         &__footer {
@@ -171,8 +190,8 @@
             gap: t.space(2);
             margin-top: t.space(7);
             padding-top: t.space(5);
-            border-top: 1px solid rgba(#fff, 0.18);
-            color: rgba(#fff, 0.8);
+            border-top: 1px solid rgba(#fff, 0.2);
+            color: rgba(#fff, 0.75);
             font-size: t.$font-size-sm;
 
             @include t.respond-up(md) {

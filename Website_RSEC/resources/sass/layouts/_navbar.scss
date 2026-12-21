@@ -17,8 +17,8 @@
 
     // Ditambahkan oleh JS saat halaman di-scroll
     &.is-scrolled {
-        border-color: #dcdde0;
-        box-shadow: t.$shadow-sm;
+        border-color: #f6d0d0;
+        box-shadow: 0 8px 24px -18px rgba(#000, 0.25);
     }
 
     &__inner {
@@ -61,14 +61,17 @@
         line-height: 1.15;
 
         strong {
-            font-size: 1rem;
-            letter-spacing: -0.01em;
+            white-space: nowrap;
+            font-size: 1.0625rem;
+            font-weight: t.$font-weight-semibold;
+            letter-spacing: -0.015em;
         }
 
         span {
+            margin-top: 0.125rem;
             color: var(--rs-text-muted);
             font-size: 0.75rem;
-            font-weight: t.$font-weight-medium;
+            letter-spacing: 0.01em;
         }
     }
 
@@ -88,54 +91,95 @@
         }
     }
 
+    // Tautan menu: teks bersih, penanda garis tipis yang tumbuh dari tengah
     &__link {
         position: relative;
         display: inline-flex;
         align-items: center;
-        gap: t.space(1);
+        gap: 0.3rem;
         height: 2.75rem;
-        padding: 0 0.85rem;
+        padding: 0 0.8rem;
         border: 0;
-        border-radius: t.$radius-sm;
         background: transparent;
         color: var(--rs-text);
-        font-size: t.$font-size-sm;
-        font-weight: t.$font-weight-semibold;
+        font-size: 0.9375rem;
+        font-weight: t.$font-weight-medium;
         text-decoration: none;
+        transition: color t.$transition-fast;
 
-        &:hover,
-        &[aria-expanded='true'] {
-            background: var(--rs-primary-soft);
-            color: var(--rs-primary-hover);
+        &::after {
+            content: '';
+            position: absolute;
+            right: 0.8rem;
+            bottom: 0.35rem;
+            left: 0.8rem;
+            height: 1.5px;
+            border-radius: 2px;
+            background: currentColor;
+            transform: scaleX(0);
+            transform-origin: center;
+
+            @include t.motion-safe {
+                transition: transform t.$transition-base;
+            }
         }
 
         &:hover,
+        &:focus-visible,
+        &[aria-expanded='true'] {
+            color: var(--rs-primary);
+            text-decoration: none;
+
+            &::after {
+                transform: scaleX(1);
+            }
+        }
+
         &:focus {
             text-decoration: none;
+        }
+
+        // Desktop sempit (1200–1399px): rapatkan agar 7 menu tidak menempel ke logo
+        @media (min-width: 1200px) and (max-width: 1399.98px) {
+            padding: 0 0.45rem;
+            font-size: 0.875rem;
+
+            &::after {
+                right: 0.45rem;
+                left: 0.45rem;
+            }
+
+            &.dropdown-toggle::after {
+                right: 1.3rem;
+            }
         }
 
         &.is-active {
             color: var(--rs-primary);
 
             &::after {
-                content: '';
-                position: absolute;
-                right: 0.85rem;
-                bottom: 0.3rem;
-                left: 0.85rem;
-                height: 2px;
-                border-radius: 2px;
-                background: currentColor;
+                transform: scaleX(1);
             }
         }
 
-        // Ikon panah dropdown
+        // Ikon panah dropdown (pengganti caret Bootstrap)
         &.dropdown-toggle::after {
-            display: none;
+            display: block;
+            border: 0;
+            margin: 0;
+            vertical-align: initial;
+        }
+
+        // Garis penanda tetap menyisakan ruang untuk ikon panah
+        &.dropdown-toggle {
+            &::after {
+                right: 1.55rem;
+            }
         }
 
         .bi-chevron-down {
-            font-size: 0.7rem;
+            font-size: 0.65rem;
+            opacity: 0.7;
 
             @include t.motion-safe {
                 transition: transform t.$transition-fast;
@@ -147,22 +191,62 @@
         }
     }
 
+    // Panel dropdown melayang
     .dropdown-menu {
-        min-width: 15rem;
+        min-width: 16rem;
         margin-top: t.space(2) !important;
+        padding: t.space(2);
+        border: 1px solid rgba(t.$rose-700, 0.08);
+        border-radius: t.$radius-lg;
+        background: var(--rs-surface);
+        box-shadow: t.$shadow-md;
         font-size: t.$font-size-sm;
 
-        .dropdown-item {
-            border-radius: t.$radius-sm;
-            font-weight: t.$font-weight-medium;
-
-            &.active {
-                font-weight: t.$font-weight-bold;
+        &.show {
+            @include t.motion-safe {
+                animation: navbar-dropdown-in 180ms ease-out;
             }
         }
 
-        &.show {
-            padding-inline: t.space(2);
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: t.space(2);
+            padding: 0.6rem 0.85rem;
+            border-radius: t.$radius-sm;
+            color: var(--rs-text);
+            font-weight: t.$font-weight-regular;
+
+            // Panah kecil muncul saat disorot
+            &::after {
+                content: '\F138'; // bi-arrow-right
+                margin-left: auto;
+                font-family: 'bootstrap-icons';
+                font-size: 0.8rem;
+                opacity: 0;
+                transform: translateX(-4px);
+
+                @include t.motion-safe {
+                    transition: opacity t.$transition-fast, transform t.$transition-fast;
+                }
+            }
+
+            &:hover,
+            &:focus-visible {
+                background: t.$rose-50;
+                color: var(--rs-primary);
+
+                &::after {
+                    opacity: 1;
+                    transform: none;
+                }
+            }
+
+            &.active {
+                background: t.$rose-50;
+                color: var(--rs-primary);
+                font-weight: t.$font-weight-medium;
+            }
         }
     }
 
@@ -173,6 +257,52 @@
         display: flex;
         align-items: center;
         gap: t.space(2);
+
+        @include t.respond-up(xl) {
+            margin-left: t.space(1);
+            padding-left: t.space(3);
+            border-left: 1px solid var(--rs-border);
+        }
+
+        // Tombol navbar lebih ringkas dari tombol konten: tinggi 2.5rem
+        .btn-rs {
+            height: 2.5rem;
+            padding: 0 1rem;
+            border-width: 1px;
+            border-radius: t.$radius-sm;
+            font-size: 0.8125rem;
+        }
+    }
+
+    // Desktop (≥ 1200px): 7 menu memenuhi baris, tombol menjadi ikon saja.
+    // Label tetap ada untuk pembaca layar (disembunyikan secara visual).
+    &__cta-label {
+        @include t.respond-up(xl) {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+    }
+
+    &__actions &__cta {
+        @include t.respond-up(xl) {
+            width: 2.5rem;
+            padding: 0;
+            justify-content: center;
+        }
+    }
+
+    @media (min-width: 1200px) and (max-width: 1399.98px) {
+        &__ehealth-text {
+            display: none;
+        }
+
+        &__actions &__ehealth {
+            padding-inline: t.space(2);
+        }
     }
 
     &__cta {
@@ -209,7 +339,7 @@
 
         &-logo {
             width: auto;
-            height: 1.75rem;
+            height: 1.5rem;
             flex-shrink: 0;
         }
 
@@ -219,13 +349,13 @@
 
             small {
                 color: rgba(t.$green-700, 0.8);
-                font-size: 0.6875rem;
+                font-size: 0.625rem;
                 font-weight: t.$font-weight-medium;
             }
 
             strong {
                 color: t.$green-700;
-                font-size: t.$font-size-sm;
+                font-size: 0.8125rem;
             }
 
             @include t.respond-up(sm) {
@@ -244,13 +374,37 @@
         }
 
         @include t.respond-down(sm) {
-            width: 3rem;
-            padding: 0;
+            width: 2.75rem;
+            padding: 0 !important;
+        }
+    }
+
+    // Tombol ikon pencarian: membuka jendela "Anda cari apa?"
+    &__search {
+        display: grid;
+        flex-shrink: 0;
+        place-items: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        padding: 0;
+        border: 1px solid #cf0808;
+        
+        border-radius: 50%;
+        background: #fbe0e0;
+        color: #e80606;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: border-color t.$transition-fast, color t.$transition-fast, background-color t.$transition-fast;
+
+        &:hover {
+            border-color: var(--rs-primary);
+            background: var(--rs-primary-soft);
+            color: var(--rs-primary);
         }
     }
 
     &__toggler {
-        @include t.touch-target(3rem);
+        @include t.touch-target(2.75rem);
 
         display: grid;
         place-items: center;
@@ -267,5 +421,17 @@
         @include t.respond-up(xl) {
             display: none;
         }
+    }
+}
+
+@keyframes navbar-dropdown-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
     }
 }

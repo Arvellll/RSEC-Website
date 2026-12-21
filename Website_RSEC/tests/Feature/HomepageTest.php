@@ -55,9 +55,9 @@ class HomepageTest extends TestCase
 
     public function test_placeholder_page_uses_navigation_label_and_is_not_indexed(): void
     {
-        $this->get(route('pelayanan.show', 'igd'))
+        $this->get(route('fasilitas.index'))
             ->assertOk()
-            ->assertSee('<title>IGD 24 Jam | RSUD Eka Candrarini</title>', false)
+            ->assertSee('<title>Fasilitas Rumah Sakit | RSUD Eka Candrarini</title>', false)
             ->assertSee('noindex, follow', false)
             ->assertSee('aria-current="page"', false);
     }

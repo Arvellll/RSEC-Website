@@ -53,6 +53,8 @@
         </nav>
 
         <div class="site-navbar__actions">
+            
+
             <a href="{{ $registration['url'] }}" target="_blank" rel="noopener"
                class="btn-rs btn-rs--outline site-navbar__ehealth"
                aria-label="Daftar online melalui eHealth (tab baru)">
@@ -67,8 +69,13 @@
 
             <a href="{{ route('informasi.jadwal-dokter') }}" class="btn-rs btn-rs--primary site-navbar__cta">
                 <i class="bi bi-calendar2-week" aria-hidden="true"></i>
-                Jadwal Dokter
+                <span class="site-navbar__cta-label">Jadwal Dokter</span>
             </a>
+
+            <button type="button" class="site-navbar__search" x-data @click="$store.search.show($el)"
+                    aria-haspopup="dialog" aria-label="Cari dokter, klinik, atau layanan">
+                <i class="bi bi-search" aria-hidden="true"></i>
+            </button>
 
             <button type="button"
                     class="site-navbar__toggler"

@@ -2,18 +2,21 @@
 
 namespace App\Services;
 
+use App\Contracts\Simrs\DoctorScheduleRepository;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 
 /**
  * Menyiapkan data halaman Jadwal Dokter.
  *
- * Sumber data saat ini config/doctor_schedule.php (disalin dari website
- * lama). Saat tabel clinics/doctors/clinic_sessions tersedia, cukup ganti
- * method rawClinics() dengan query Eloquent; bentuk keluaran tetap sama.
+ * Data mentah berasal dari DoctorScheduleRepository: config (demo) atau
+ * database SIMRS, dipilih lewat config/simrs.php. Bentuk keluaran tetap sama.
  */
 class DoctorScheduleService
 {
+    public function __construct(private DoctorScheduleRepository $source) {}
+
     public const TIMEZONE = 'Asia/Jakarta';
 
     public const DAY_NAMES = [
@@ -97,7 +100,7 @@ class DoctorScheduleService
 
     public function updatedAt(): Carbon
     {
-        return Carbon::parse(config('doctor_schedule.updated_at'), self::TIMEZONE)->locale('id');
+        return Carbon::instance($this->source->updatedAt())->setTimezone(self::TIMEZONE)->locale('id');
     }
 
     public function now(): Carbon
@@ -109,7 +112,11 @@ class DoctorScheduleService
 
     protected function rawClinics(): array
     {
-        return config('doctor_schedule.clinics');
+        $ttl = (int) config('simrs.cache_ttl.doctor_schedule', 0);
+
+        return $ttl > 0
+            ? Cache::store(config('simrs.cache_store'))->remember('simrs.doctor_schedule', $ttl, fn () => $this->source->clinics())
+            : $this->source->clinics();
     }
 
     /** "07:00" → "07.00" (format jam Indonesia). */

@@ -1,4 +1,4 @@
-@php($contact = config('hospital.contact'))
+{{-- @php($contact = config('hospital.contact'))
 
 <div class="topbar">
     <div class="container topbar__inner">
@@ -26,4 +26,4 @@
             <x-a11y-controls />
         </div>
     </div>
-</div>
+</div> --}}

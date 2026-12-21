@@ -1,10 +1,21 @@
-<section class="section section--tinted doctors" aria-labelledby="doctors-title">
+{{--
+    Dokter & jadwal: judul di kiri, kartu dokter dapat digeser (carousel
+    scroll-snap) di kanan. Tombol panah hanya pelengkap; kartu tetap bisa
+    digeser dengan sentuhan, trackpad, atau tombol Tab.
+--}}
+<section class="section section--tinted doctors" aria-labelledby="doctors-title"
+         x-data="{
+            prev() { this.$refs.track.scrollBy({ left: -this.step(), behavior: 'smooth' }) },
+            next() { this.$refs.track.scrollBy({ left: this.step(), behavior: 'smooth' }) },
+            step() { const card = this.$refs.track.querySelector('li'); return card ? card.offsetWidth + 24 : 320 },
+         }">
     <div class="container">
-        <div class="row gy-6 gx-lg-6">
+        <div class="row gy-6 gx-lg-7">
             <div class="col-lg-4">
                 <div class="doctors__intro">
                     <span class="eyebrow">Dokter &amp; Jadwal</span>
                     <h2 id="doctors-title">Temukan dokter dan jadwal praktik</h2>
+                    <hr class="doctors__rule">
                     <p>
                         Didukung {{ $hospital['stats'][2]['value'] }} dokter spesialis. Cari dokter berdasarkan
                         spesialisasi dan hari praktik sebelum berkunjung.
@@ -24,11 +35,9 @@
                     </div>
 
                     <div class="doctors__actions">
-                        <a href="{{ route('informasi.jadwal-dokter') }}" class="btn-rs btn-rs--primary">
+                        <a href="{{ route('informasi.jadwal-dokter') }}" class="btn-rs btn-rs--primary btn-rs--lg">
                             Lihat Jadwal Lengkap
-                            <i class="bi bi-arrow-right" aria-hidden="true"></i>
                         </a>
-                        <a href="{{ route('dokter.index') }}" class="btn-rs btn-rs--ghost">Semua dokter</a>
                     </div>
                 </div>
             </div>
@@ -41,12 +50,24 @@
                     </x-demo-notice>
                 @endif
 
-                <div class="row g-4">
+                <ul class="doctors__track" x-ref="track" aria-label="Dokter unggulan">
                     @foreach ($doctors as $doctor)
-                        <div class="col-md-6">
+                        <li>
                             <x-doctor-card :doctor="$doctor" />
-                        </div>
+                        </li>
                     @endforeach
+                </ul>
+
+                <div class="doctors__nav">
+                    <button type="button" class="carousel-btn" @click="prev()" aria-label="Dokter sebelumnya">
+                        <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                    </button>
+                    <a href="{{ route('dokter.index') }}" class="link-arrow">
+                        Semua dokter <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+                    <button type="button" class="carousel-btn" @click="next()" aria-label="Dokter berikutnya">
+                        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                    </button>
                 </div>
             </div>
         </div>
