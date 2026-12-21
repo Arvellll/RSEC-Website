@@ -11,7 +11,7 @@
                              sizes="(min-width: 992px) 40vw, 100vw" />
 
                     <div class="overview__media-secondary">
-                        <x-photo src="images/pelayanan-rsec.jpeg"
+                        <x-photo src="images/hero/bangsal.jpg"
                                  alt="Petugas menyiapkan ruang tindakan"
                                  label="Foto ruang tindakan"
                                  icon="people"

@@ -44,7 +44,7 @@
 
         <header class="search-modal__head">
             <div class="search-modal__top">
-                <h2 id="search-modal-title">Anda cari apa?</h2>
+                <h2 id="search-modal-title">Temukan yang anda cari !</h2>
                 <button type="button" class="search-modal__close" @click="$store.search.hide()" aria-label="Tutup pencarian">
                     <i class="bi bi-x-lg" aria-hidden="true"></i>
                 </button>

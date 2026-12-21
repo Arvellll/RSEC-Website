@@ -8,7 +8,7 @@
     <x-page-hero eyebrow="Alat bantu" title="Kalkulator Kesehatan"
                  lead="Hitung indeks massa tubuh, kebutuhan kalori harian, dan perkiraan tanggal persalinan. Hasilnya perkiraan, bukan pengganti pemeriksaan dokter."
                  :crumbs="['Informasi' => null, 'Kalkulator Kesehatan' => null]"
-                 image="images/hero/slide-pelayanan.jpg" icon="calculator">
+                 image="images/hero/pelayanan.jpg" icon="calculator">
         <x-slot:panel label="Pilih kalkulator">
             <h2>Pilih kalkulator</h2>
             <ul class="tariff-hero-cats">

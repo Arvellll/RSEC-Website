@@ -8,7 +8,7 @@
     <x-page-hero eyebrow="Pendaftaran" title="Alur Pendaftaran"
                  lead="Cara mendaftar dan langkah yang Anda lalui dari datang hingga pulang, untuk pasien umum, BPJS, gawat darurat, dan rawat inap."
                  :crumbs="['Pendaftaran' => null, 'Alur Pendaftaran' => null]"
-                 image="images/hero/slide-pelayanan.jpg" icon="signpost-split">
+                 image="images/hero/pelayanan.jpg" icon="signpost-split">
         <a href="#alur" class="btn-rs btn-rs--glass btn-rs--lg page-hero__actions-link">
             <i class="bi bi-signpost-split" aria-hidden="true"></i> Lihat alur pasien
         </a>

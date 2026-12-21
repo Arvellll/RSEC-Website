@@ -44,6 +44,8 @@
             font-size: t.$font-size-h2;
             font-weight: t.$font-weight-extrabold;
             line-height: 1;
+            // Lebar digit seragam agar angka tidak goyang saat animasi hitung naik
+            font-variant-numeric: tabular-nums;
         }
     }
 }

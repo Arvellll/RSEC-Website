@@ -8,6 +8,10 @@
       label  keterangan isi foto yang dibutuhkan, tampil di placeholder
       icon   ikon Bootstrap Icons untuk placeholder
       eager  true untuk gambar di atas lipatan (hero) — tidak di-lazy-load
+
+    Ukuran responsif otomatis: bila ada file "{nama}-{lebar}.{ext}" di folder
+    yang sama (mis. hero/gedung-960.jpg, hero/gedung-1600.jpg), semuanya
+    dipasang sebagai srcset sehingga browser memilih yang paling pas.
 --}}
 @props([
     'src' => null,
@@ -21,6 +25,18 @@
 @php
     $exists = $src && is_file(public_path($src));
     $dimensions = $exists ? @getimagesize(public_path($src)) : false;
+
+    $srcset = null;
+    if ($exists && $dimensions) {
+        $info = pathinfo($src);
+        $variants = collect(glob(public_path($info['dirname'].'/'.$info['filename'].'-*.'.$info['extension'])) ?: [])
+            ->mapWithKeys(fn ($file) => preg_match('/-(\d+)\.\w+$/', $file, $m)
+                ? [(int) $m[1] => asset($info['dirname'].'/'.basename($file)).' '.$m[1].'w']
+                : [])
+            ->put($dimensions[0], asset($src).' '.$dimensions[0].'w')
+            ->sortKeys();
+        $srcset = $variants->count() > 1 ? $variants->implode(', ') : null;
+    }
 @endphp
 
 @if ($exists)
@@ -28,6 +44,7 @@
         <img src="{{ asset($src) }}"
              alt="{{ $alt }}"
              @if ($dimensions) width="{{ $dimensions[0] }}" height="{{ $dimensions[1] }}" @endif
+             @if ($srcset) srcset="{{ $srcset }}" @endif
              sizes="{{ $sizes }}"
              @if ($eager) fetchpriority="high" @else loading="lazy" @endif
              decoding="async">

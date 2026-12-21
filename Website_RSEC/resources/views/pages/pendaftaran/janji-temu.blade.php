@@ -23,7 +23,7 @@
     <x-page-hero eyebrow="Pendaftaran online" title="Janji Temu Dokter"
                  lead="Pilih klinik, dokter, dan jam praktik yang masih tersedia. Datang 30 menit sebelum jam yang dipilih untuk verifikasi berkas."
                  :crumbs="['Pendaftaran' => null, 'Janji Temu Dokter' => null]"
-                 image="images/hero/slide-pelayanan.jpg" icon="calendar2-check">
+                 image="images/hero/pelayanan.jpg" icon="calendar2-check">
         <x-slot:panel label="Ringkasan layanan">
             <h2>Sebelum mendaftar</h2>
             <dl>

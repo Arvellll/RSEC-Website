@@ -3,14 +3,14 @@
     di balik gradasi gelap, judul tipis besar, dan pencarian dokter. Panel
     akses cepat menyembul separuh di bagian bawah layar.
 
-    Foto: versi web di public/images/hero/ (asli tetap di public/images/).
+    Foto: public/images/hero/{nama}.jpg (3200px) + versi -960/-1600/-2400 untuk srcset.
     Slideshow berhenti otomatis bila pengguna memilih "kurangi animasi".
 --}}
 @php
     $slides = [
-        ['src' => 'images/hero/slide-gedung.jpg', 'label' => 'Foto gedung rumah sakit', 'position' => 'center 35%'],
-        ['src' => 'images/hero/slide-pelayanan.jpg', 'label' => 'Foto pelayanan pasien', 'position' => '70% 40%'],
-        ['src' => 'images/hero/slide-tindakan.jpg', 'label' => 'Foto ruang tindakan', 'position' => 'center 45%'],
+        ['src' => 'images/hero/gedung.jpg', 'label' => 'Foto gedung rumah sakit', 'position' => 'center 35%'],
+        ['src' => 'images/hero/pelayanan.jpg', 'label' => 'Foto pelayanan pasien', 'position' => '70% 40%'],
+        ['src' => 'images/hero/bangsal.jpg', 'label' => 'Foto ruang tindakan', 'position' => 'center 45%'],
     ];
 @endphp
 
@@ -47,8 +47,23 @@
         <div class="hero__content">
             <p class="hero__welcome">Selamat datang di {{ $hospital['name'] }}</p>
 
-            <h1 id="hero-title">
-                Pelayanan kesehatan <em>ibu, anak, dan keluarga</em> yang bermutu
+            {{-- Tiap kata dibungkus agar bisa naik satu per satu (lihat base/_motion.scss) --}}
+            @php
+                $titleParts = [
+                    ['Pelayanan kesehatan', false],
+                    ['ibu, anak, dan keluarga', true],
+                    ['yang bermutu', false],
+                ];
+                $w = 0;
+            @endphp
+            <h1 id="hero-title" class="hero__title">
+                @foreach ($titleParts as [$text, $accent])
+                    @if ($accent)<em>@endif
+                    @foreach (explode(' ', $text) as $word)
+                        <span class="hero__word"><span style="--w: {{ $w++ }}">{{ $word }}</span></span>
+                    @endforeach
+                    @if ($accent)</em>@endif
+                @endforeach
             </h1>
 
             <p class="hero__lead">

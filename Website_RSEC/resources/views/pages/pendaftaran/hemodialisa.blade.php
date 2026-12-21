@@ -13,7 +13,7 @@
     <x-page-hero eyebrow="Pendaftaran online" title="Hemodialisa"
                  lead="Ajukan jadwal cuci darah untuk pasien baru, pasien rutin, atau pasien dari luar kota. Petugas unit hemodialisa akan menghubungi Anda untuk konfirmasi."
                  :crumbs="['Pendaftaran' => null, 'Hemodialisa' => null]"
-                 image="images/pelayanan-rsec2.jpeg" icon="droplet-half">
+                 image="images/hero/pelayanan.jpg" icon="droplet-half">
         <x-slot:panel label="Info unit hemodialisa">
             <h2>Info unit</h2>
             <dl>

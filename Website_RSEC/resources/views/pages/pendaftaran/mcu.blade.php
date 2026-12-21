@@ -14,7 +14,7 @@
     <x-page-hero eyebrow="Pendaftaran online" title="Medical Check Up"
                  lead="Pilih paket pemeriksaan dan tanggal kedatangan. Petugas akan mengonfirmasi jadwal Anda lewat WhatsApp."
                  :crumbs="['Pendaftaran' => null, 'Medical Check Up' => null]"
-                 image="images/pelayanan-rsec.jpeg" icon="clipboard2-pulse">
+                 image="images/hero/bangsal.jpg" icon="clipboard2-pulse">
         <x-slot:panel label="Info layanan MCU">
             <h2>Info layanan</h2>
             <dl>

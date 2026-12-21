@@ -9,7 +9,7 @@
     {{-- Varian --full: setinggi layar agar foto gedung tampil utuh --}}
     <header class="page-header page-hero page-hero--full">
         <div class="page-hero__bg" aria-hidden="true">
-            <x-photo src="images/hero/slide-gedung.jpg" alt="" icon="building" sizes="100vw" eager />
+            <x-photo src="images/hero/gedung.jpg" alt="" icon="building" sizes="100vw" eager />
         </div>
 
         <div class="container">
@@ -69,7 +69,10 @@
                             <div class="about-stats__item">
                                 <span class="icon-tile icon-tile--sm" aria-hidden="true"><i class="bi bi-{{ $stat['icon'] }}"></i></span>
                                 <dt>{{ $stat['label'] }}</dt>
-                                <dd>{{ $stat['value'] }}</dd>
+                                <dd>
+                                    <span aria-hidden="true" data-count-up="{{ $stat['value'] }}">{{ number_format($stat['value'], 0, ',', '.') }}</span>
+                                    <span class="visually-hidden">{{ number_format($stat['value'], 0, ',', '.') }}</span>
+                                </dd>
                             </div>
                         @endforeach
                     </dl>

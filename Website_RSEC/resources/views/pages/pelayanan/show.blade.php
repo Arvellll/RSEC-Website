@@ -14,7 +14,7 @@
     {{-- ===================================================== Header --}}
     <header @class(['page-header', 'page-hero', 'page-hero--danger' => $isEmergency])>
         <div class="page-hero__bg" aria-hidden="true">
-            <x-photo :src="$service['image'] ?? 'images/gedung-rsec.jpg'"
+            <x-photo :src="$service['image'] ?? 'images/hero/gedung.jpg'"
                      alt=""
                      :icon="$service['icon']"
                      sizes="100vw"

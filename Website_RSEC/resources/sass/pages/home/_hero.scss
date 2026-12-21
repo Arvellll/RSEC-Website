@@ -79,9 +79,9 @@
             inset: 0;
             z-index: -1;
             background:
-                linear-gradient(90deg, rgba(#1c0f10, 0.8) 0%, rgba(#2a1618, 0.58) 42%, rgba(#2a1618, 0.12) 78%),
-                linear-gradient(0deg, rgba(#1c0f10, 0.55) 0%, transparent 38%),
-                linear-gradient(180deg, rgba(#1c0f10, 0.3) 0%, transparent 22%);
+                linear-gradient(90deg, rgba(#000000, 0.8) 0%, rgba(#050505, 0.58) 42%, rgba(#050000, 0.12) 78%),
+                linear-gradient(0deg, rgba(#0c0b0b, 0.55) 0%, transparent 38%),
+                linear-gradient(180deg, rgba(#0a090a, 0.3) 0%, transparent 22%);
 
             // Layar sempit: teks menutupi seluruh lebar, gelapkan merata
             @include t.respond-down(md) {
@@ -209,7 +209,8 @@
             letter-spacing: -0.03em;
 
             em {
-                color: #e3e6c3;
+                // color: #e3ed93;
+                color: #f6afd7;
                 font-style: normal;
             }
         }

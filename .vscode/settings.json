@@ -1,0 +1,18 @@
+{
+    // CSS Peek (Ctrl+Klik class di Blade) hanya mengarah ke file SCSS sumber,
+    // bukan CSS hasil build, vendor, atau arsip desain lama.
+    "cssPeek.peekToExclude": [
+        "**/node_modules/**",
+        "**/bower_components/**",
+        "**/.git/**",
+        "**/dist/**",
+        "**/build/**",
+        "**/.next/**",
+        "**/out/**",
+        "**/coverage/**",
+        "**/vendor/**",
+        "**/public/**",
+        "**/storage/**",
+        "_arsip_desain_lama/**"
+    ]
+}

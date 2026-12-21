@@ -177,6 +177,8 @@
             font-weight: t.$font-weight-regular;
             line-height: 1;
             letter-spacing: -0.04em;
+            // Lebar digit seragam agar angka tidak "goyang" saat animasi hitung naik
+            font-variant-numeric: tabular-nums;
         }
 
         &__label {

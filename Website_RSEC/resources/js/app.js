@@ -10,7 +10,9 @@ import { registerA11yStore } from './modules/accessibility';
 import { registerAppointment } from './modules/appointment';
 import { registerDoctorSchedule } from './modules/doctor-schedule';
 import { registerHealthCalculators } from './modules/health-calculators';
+import { initCountUp } from './modules/count-up';
 import { initNavbar } from './modules/navbar';
+import { initReveal } from './modules/reveal';
 import { registerSiteSearch } from './modules/site-search';
 
 window.bootstrap = { Collapse, Dropdown, Offcanvas };
@@ -24,3 +26,5 @@ window.Alpine = Alpine;
 Alpine.start();
 
 initNavbar();
+initCountUp();
+initReveal();

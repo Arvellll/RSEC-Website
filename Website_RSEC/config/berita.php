@@ -27,7 +27,7 @@ return [
             'title' => 'Contoh berita utama: kegiatan rumah sakit akan tampil di sini',
             'category' => 'kegiatan',
             'date' => '2026-12-10',
-            'image' => 'images/hero/slide-pelayanan.jpg',
+            'image' => 'images/hero/pelayanan.jpg',
             'excerpt' => 'Ringkasan berita akan diambil dari CMS. Konten ini adalah contoh tata letak dan bukan informasi resmi rumah sakit.',
             'body' => [
                 ['p', 'Paragraf pembuka berita akan menjelaskan inti kegiatan: apa yang terjadi, kapan, di mana, dan siapa yang terlibat. Teks ini hanya contoh untuk menunjukkan tata letak halaman berita.'],
@@ -93,7 +93,7 @@ return [
             'title' => 'Contoh artikel: hal yang perlu disiapkan sebelum tindakan medis',
             'category' => 'artikel-kesehatan',
             'date' => '2026-11-06',
-            'image' => 'images/hero/slide-tindakan.jpg',
+            'image' => 'images/hero/bangsal.jpg',
             'excerpt' => 'Contoh artikel edukasi dengan foto. Isi resmi akan ditinjau oleh tenaga medis.',
             'body' => [
                 ['p', 'Ini adalah contoh artikel edukasi. Isi resmi akan ditulis atau ditinjau oleh tenaga medis rumah sakit.'],

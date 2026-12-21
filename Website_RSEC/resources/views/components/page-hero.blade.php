@@ -3,7 +3,7 @@
 
     <x-page-hero eyebrow="Informasi" title="Jadwal Operasi" lead="…"
                  :crumbs="['Informasi' => null, 'Jadwal Operasi' => null]"
-                 image="images/hero/slide-tindakan.jpg" icon="heart-pulse">
+                 image="images/hero/bangsal.jpg" icon="heart-pulse">
         …tombol / isian di bawah lead (opsional)…
         <x-slot:panel label="Ringkasan">…isi panel kaca…</x-slot:panel>
     </x-page-hero>
@@ -15,7 +15,7 @@
     'title',
     'lead' => null,
     'crumbs' => [],
-    'image' => 'images/hero/slide-gedung.jpg',
+    'image' => 'images/hero/gedung.jpg',
     'icon' => 'building',
     'danger' => false,
 ])

@@ -72,6 +72,7 @@
             <button type="button" class="site-navbar__search" x-data @click="$store.search.show($el)"
                     aria-haspopup="dialog" aria-label="Cari dokter, klinik, atau layanan">
                 <i class="bi bi-search" aria-hidden="true"></i>
+                <span class="site-navbar__search-tip" aria-hidden="true">Cari<kbd>Ctrl K</kbd></span>
             </button>
 
             <button type="button"

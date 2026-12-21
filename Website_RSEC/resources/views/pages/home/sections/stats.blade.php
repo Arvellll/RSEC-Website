@@ -5,7 +5,8 @@
         <ul class="stats__grid">
             @foreach ($hospital['stats'] as $stat)
                 <li>
-                    <span class="stats__value">{{ number_format($stat['value'], 0, ',', '.') }}</span>
+                    <span class="stats__value" aria-hidden="true" data-count-up="{{ $stat['value'] }}">{{ number_format($stat['value'], 0, ',', '.') }}</span>
+                    <span class="visually-hidden">{{ number_format($stat['value'], 0, ',', '.') }}</span>
                     <span class="stats__label">{{ $stat['label'] }}</span>
                 </li>
             @endforeach

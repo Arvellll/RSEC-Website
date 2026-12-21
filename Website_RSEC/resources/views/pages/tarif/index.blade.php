@@ -12,7 +12,7 @@
     <x-page-hero eyebrow="Informasi biaya" title="Tarif Layanan"
                  lead="Perkiraan biaya untuk pasien umum. Pasien BPJS Kesehatan dengan rujukan sesuai prosedur tidak dikenakan biaya untuk layanan yang dijamin."
                  :crumbs="['Informasi' => null, 'Tarif Layanan' => null]"
-                 image="images/hero/slide-gedung.jpg" icon="receipt">
+                 image="images/hero/gedung.jpg" icon="receipt">
         <x-slot:panel label="Kategori tarif">
             <h2>Kategori</h2>
             <ul class="tariff-hero-cats">

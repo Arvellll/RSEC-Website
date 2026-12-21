@@ -36,3 +36,6 @@
 @use 'pages/services';
 @use 'pages/news';
 @use 'pages/patient-tools';
+
+// Gerak & animasi (paling akhir agar menimpa bila perlu)
+@use 'base/motion';

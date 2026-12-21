@@ -8,7 +8,7 @@
     <x-page-hero eyebrow="Instalasi bedah sentral" title="Jadwal Operasi"
                  lead="Jadwal operasi terencana untuk tujuh hari ke depan. Jadwal dapat berubah bila ada operasi darurat."
                  :crumbs="['Informasi' => null, 'Jadwal Operasi' => null]"
-                 image="images/hero/slide-tindakan.jpg" icon="heart-pulse">
+                 image="images/hero/bangsal.jpg" icon="heart-pulse">
         <x-slot:panel label="Ringkasan {{ $selected->translatedFormat('l, j F') }}">
             <h2>{{ $selected->isToday() ? 'Hari ini' : $selected->translatedFormat('l') }}, {{ $selected->translatedFormat('j F Y') }}</h2>
             <dl class="page-hero__stats">

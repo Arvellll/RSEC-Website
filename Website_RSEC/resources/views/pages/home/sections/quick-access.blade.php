@@ -12,7 +12,7 @@
 <section class="quick-access" aria-labelledby="quick-access-title">
     <div class="container">
         <h2 id="quick-access-title" class="visually-hidden">Akses cepat</h2>
-        <ul class="quick-access__panel">
+        <ul class="quick-access__panel" data-reveal="off">
             @foreach ($quickLinks as $link)
                 @php($emergency = $link['emergency'] ?? false)
                 <li>

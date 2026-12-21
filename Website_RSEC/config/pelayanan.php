@@ -132,7 +132,7 @@ return [
         'icon' => 'hospital',
         'summary' => 'Perawatan menginap dengan pemantauan perawat dan visite dokter setiap hari.',
         'lead' => 'Perawatan menginap yang aman dan nyaman, dipantau perawat 24 jam dan dikunjungi dokter penanggung jawab setiap hari.',
-        'image' => 'images/pelayanan-rsec2.jpeg',
+        'image' => 'images/hero/bangsal.jpg',
         'image_alt' => 'Ruang perawatan RSUD Eka Candrarini dengan tempat tidur pasien dan monitor',
         'about' => [
             'Instalasi Rawat Inap menyediakan ruang perawatan untuk pasien dewasa, anak, ibu bersalin, dan bayi, serta ruang perawatan intensif bagi pasien yang membutuhkan pemantauan ketat.',
@@ -184,7 +184,7 @@ return [
         'emergency' => true,
         'summary' => 'Penanganan kegawatdaruratan dan layanan ambulans setiap hari, 24 jam.',
         'lead' => 'Instalasi Gawat Darurat siaga setiap hari, 24 jam, termasuk akhir pekan dan hari libur. Pasien ditangani berdasarkan tingkat kegawatan, bukan urutan kedatangan.',
-        'image' => 'images/pelayanan-rsec.jpeg',
+        'image' => 'images/hero/bangsal.jpg',
         'image_alt' => 'Petugas menyiapkan ruang tindakan IGD RSUD Eka Candrarini',
         'about' => [
             'IGD RSUD Eka Candrarini dilayani dokter jaga dan perawat terlatih kegawatdaruratan, didukung laboratorium, radiologi, farmasi, kamar operasi, dan ruang perawatan intensif yang siaga 24 jam.',

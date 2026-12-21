@@ -13,7 +13,7 @@
     {{-- ===================================================== Header --}}
     <header class="page-header page-hero">
         <div class="page-hero__bg" aria-hidden="true">
-            <x-photo src="images/gedung-rsec.jpg" alt="" icon="building" sizes="100vw" eager />
+            <x-photo src="images/hero/gedung.jpg" alt="" icon="building" sizes="100vw" eager />
         </div>
 
         <div class="container">

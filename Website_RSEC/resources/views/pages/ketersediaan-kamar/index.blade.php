@@ -12,7 +12,7 @@
     <x-page-hero eyebrow="Rawat inap" title="Ketersediaan Kamar"
                  lead="Jumlah tempat tidur kosong per kelas perawatan. Ketersediaan bisa berubah cepat; hubungi rumah sakit sebelum datang."
                  :crumbs="['Informasi' => null, 'Ketersediaan Kamar' => null]"
-                 image="images/pelayanan-rsec2.jpeg" icon="hospital">
+                 image="images/hero/bangsal.jpg" icon="hospital">
         <x-slot:panel label="Ringkasan tempat tidur">
             <h2>Seluruh rumah sakit</h2>
             <dl class="page-hero__stats">
