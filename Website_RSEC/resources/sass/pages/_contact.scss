@@ -1,0 +1,235 @@
+@use '../abstracts' as t;
+
+// =============================================================================
+// Halaman Kontak — kartu kanal resmi, lokasi + jam layanan + peta, pintasan.
+// Garis & border pink (rose-200), tanpa garis hitam.
+// =============================================================================
+.contact-hero__text {
+    margin: 0 0 t.space(4);
+    opacity: 0.85;
+}
+
+// ----------------------------------------------------------------- Kanal resmi
+.contact-channels {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: t.space(4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.contact-channel {
+    gap: t.space(1);
+    padding: t.space(5);
+    border-color: t.$rose-200;
+
+    &__icon {
+        margin-bottom: t.space(3);
+
+        &--danger {
+            background: var(--rs-danger-soft);
+            color: var(--rs-danger);
+        }
+
+        &--wa {
+            background: t.$green-50;
+            color: t.$green-700;
+        }
+
+        &--rose {
+            background: t.$rose-50;
+            color: t.$rose-700;
+        }
+    }
+
+    &__label {
+        color: var(--rs-text-muted);
+        font-size: t.$font-size-sm;
+    }
+
+    &__value {
+        color: var(--rs-text);
+        font-size: t.$font-size-lg;
+        font-weight: t.$font-weight-semibold;
+        text-decoration: none;
+        overflow-wrap: anywhere;
+
+        &:hover,
+        &:focus-visible {
+            color: var(--rs-primary);
+        }
+    }
+
+    &__note {
+        flex-grow: 1;
+        margin-top: t.space(1);
+        color: var(--rs-text-muted);
+        font-size: t.$font-size-sm;
+    }
+
+    &__action {
+        display: inline-flex;
+        align-items: center;
+        gap: t.space(2);
+        margin-top: t.space(4);
+        color: var(--rs-primary);
+        font-size: t.$font-size-sm;
+        font-weight: t.$font-weight-semibold;
+
+        .bi {
+            @include t.motion-safe {
+                transition: transform t.$transition-base;
+            }
+        }
+    }
+
+    &:hover &__action .bi {
+        transform: translateX(3px);
+    }
+}
+
+// ----------------------------------------------------------------- Lokasi
+.contact-location {
+    display: grid;
+    gap: t.space(6);
+
+    @include t.respond-up(lg) {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: clamp(2rem, 1rem + 3vw, 3.5rem);
+    }
+
+    &__info {
+        padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+        border-radius: t.$radius-xl;
+        background: var(--rs-surface);
+
+        h2 {
+            margin-bottom: t.space(5);
+        }
+    }
+
+    &__address {
+        display: flex;
+        gap: t.space(3);
+        margin: 0 0 t.space(6);
+        font-style: normal;
+        line-height: 1.6;
+
+        > .bi {
+            margin-top: 0.15rem;
+            color: var(--rs-primary);
+            font-size: 1.25rem;
+        }
+    }
+
+    &__subtitle {
+        margin: 0 0 t.space(2);
+        font-size: t.$font-size-base;
+        font-weight: t.$font-weight-semibold;
+    }
+
+    &__note {
+        margin: t.space(3) 0 t.space(6);
+        color: var(--rs-text-muted);
+        font-size: t.$font-size-sm;
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: t.space(3);
+    }
+
+}
+
+.contact-hours {
+    margin: 0;
+    border-top: 1px solid t.$rose-200;
+
+    &__row {
+        display: flex;
+        justify-content: space-between;
+        gap: t.space(4);
+        padding: t.space(3) 0;
+        border-bottom: 1px solid t.$rose-200;
+        font-size: t.$font-size-sm;
+
+        dt {
+            font-weight: t.$font-weight-regular;
+            color: var(--rs-text-muted);
+        }
+
+        dd {
+            margin: 0;
+            font-weight: t.$font-weight-semibold;
+            text-align: right;
+            white-space: nowrap;
+
+            &.is-closed {
+                color: var(--rs-text-muted);
+                font-weight: t.$font-weight-regular;
+            }
+        }
+
+        &--emergency {
+            dt,
+            dd {
+                color: var(--rs-danger);
+                font-weight: t.$font-weight-semibold;
+            }
+        }
+    }
+}
+
+// ----------------------------------------------------------------- Pintasan
+.contact-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: t.space(3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.contact-shortcut {
+    display: flex;
+    align-items: center;
+    gap: t.space(3);
+    height: 100%;
+    padding: t.space(4);
+    border: 1px solid t.$rose-200;
+    border-radius: t.$radius-lg;
+    background: var(--rs-surface);
+    color: var(--rs-text);
+    text-decoration: none;
+    transition:
+        border-color t.$transition-base,
+        box-shadow t.$transition-base;
+
+    &:hover,
+    &:focus-visible {
+        border-color: t.$rose-300;
+        box-shadow: t.$shadow-md;
+        color: var(--rs-text);
+    }
+
+    &__body {
+        display: grid;
+        flex: 1;
+        min-width: 0;
+    }
+
+    &__title {
+        font-weight: t.$font-weight-semibold;
+    }
+
+    &__text {
+        color: var(--rs-text-muted);
+        font-size: t.$font-size-sm;
+    }
+
+    &__arrow {
+        color: var(--rs-primary);
+    }
+}

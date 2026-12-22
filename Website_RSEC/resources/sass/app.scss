@@ -22,6 +22,7 @@
 @use 'components/cards';
 @use 'components/search-modal';
 @use 'components/forms';
+@use 'components/map';
 
 // Layouts
 @use 'layouts/navbar';
@@ -36,6 +37,14 @@
 @use 'pages/services';
 @use 'pages/news';
 @use 'pages/patient-tools';
+@use 'pages/complaint';
+@use 'pages/ebook';
+@use 'pages/faq';
+@use 'pages/contact';
+@use 'pages/quality';
+@use 'pages/pledge';
+@use 'pages/facilities';
+@use 'pages/doctors';
 
 // Gerak & animasi (paling akhir agar menimpa bila perlu)
 @use 'base/motion';

@@ -1,0 +1,136 @@
+@use '../abstracts' as t;
+
+// =============================================================================
+// Maklumat Pelayanan — kartu janji bernomor + blok tanda tangan, nilai
+// BerAKHLAK. Pintasan di bawah memakai .contact-shortcut (halaman Kontak).
+// =============================================================================
+.pledge {
+    max-width: 52rem;
+    margin-inline: auto;
+    padding: clamp(1.75rem, 1rem + 3vw, 3.5rem);
+    border: 1px solid t.$rose-200;
+    border-radius: t.$radius-xl;
+    background: var(--rs-surface);
+    box-shadow: t.$shadow-sm;
+
+    &__head {
+        margin-bottom: t.space(6);
+        text-align: center;
+
+        h2 {
+            margin: 0;
+        }
+    }
+
+    &__list {
+        display: grid;
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid t.$rose-200;
+        list-style: none;
+
+        li {
+            display: flex;
+            align-items: flex-start;
+            gap: t.space(5);
+            padding: t.space(5) 0;
+            border-bottom: 1px solid t.$rose-200;
+        }
+
+        p {
+            margin: 0;
+            font-size: t.$font-size-lg;
+            line-height: 1.6;
+        }
+    }
+
+    &__num {
+        flex-shrink: 0;
+        min-width: 2.5rem;
+        color: var(--rs-primary);
+        font-size: t.$font-size-h3;
+        font-weight: t.$font-weight-semibold;
+        line-height: 1.3;
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__sign {
+        display: grid;
+        justify-items: end;
+        gap: t.space(1);
+        margin-top: t.space(6);
+        text-align: right;
+    }
+
+    &__position {
+        color: var(--rs-text-muted);
+        font-size: t.$font-size-sm;
+    }
+
+    &__name {
+        font-weight: t.$font-weight-semibold;
+    }
+
+    &__doc {
+        margin-top: t.space(3);
+        font-size: t.$font-size-sm;
+    }
+}
+
+.akhlak {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: t.space(3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    &__item {
+        position: relative;
+        display: grid;
+        justify-items: center;
+        gap: t.space(2);
+        padding: t.space(5) t.space(3);
+        border: 1px solid t.$rose-200;
+        border-radius: t.$radius-lg;
+        background: var(--rs-surface);
+        text-align: center;
+    }
+
+    &__letter {
+        position: absolute;
+        top: t.space(2);
+        left: t.space(3);
+        color: t.$rose-300;
+        font-size: t.$font-size-lg;
+        font-weight: t.$font-weight-bold;
+    }
+
+    &__icon {
+        color: var(--rs-primary);
+        font-size: 1.75rem;
+    }
+
+    &__name {
+        font-size: t.$font-size-sm;
+        font-weight: t.$font-weight-semibold;
+        line-height: 1.3;
+    }
+}
+
+@include t.respond-down(md) {
+    .pledge {
+        &__list li {
+            gap: t.space(3);
+        }
+
+        &__list p {
+            font-size: t.$font-size-base;
+        }
+
+        &__sign {
+            justify-items: start;
+            text-align: left;
+        }
+    }
+}

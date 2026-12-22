@@ -164,10 +164,11 @@ return [
     'support_services' => [
         ['name' => 'IGD & Ambulans 24 Jam', 'icon' => 'truck-front', 'slug' => 'igd'],
         ['name' => 'Laboratorium', 'icon' => 'droplet-half', 'slug' => 'laboratorium'],
-        ['name' => 'Radiologi', 'icon' => 'radioactive', 'slug' => 'radiologi', 'note' => 'X-Ray, USG, CBCT, Dental Panoramic'],
+        ['name' => 'Radiologi', 'icon' => 'radioactive', 'slug' => 'radiologi'],
         ['name' => 'Farmasi', 'icon' => 'capsule', 'slug' => 'farmasi'],
         ['name' => 'Kamar Operasi', 'icon' => 'heart-pulse', 'slug' => 'penunjang-medik'],
         ['name' => 'ICU / NICU / PICU', 'icon' => 'activity', 'slug' => 'penunjang-medik'],
     ],
 
 ];
+

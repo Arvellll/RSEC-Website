@@ -1,0 +1,104 @@
+@use '../abstracts' as t;
+
+// =============================================================================
+// Peta responsif (<x-map-embed>). Tinggi dari rasio lebar, dibatasi tinggi
+// layar; varian --fill mengikuti tinggi kolom di layar lebar.
+// =============================================================================
+.map-embed {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    min-height: 15rem;
+    max-height: 75vh; // ponsel landscape: peta tidak melebihi layar
+    border-radius: t.$radius-xl;
+    background: t.$blue-100;
+    box-shadow: t.$shadow-md;
+
+    @include t.respond-up(md) {
+        aspect-ratio: 16 / 9;
+    }
+
+    // Di samping kartu alamat: setinggi kolom, minimal 28rem
+    &--fill {
+        @include t.respond-up(lg) {
+            height: 100%;
+            min-height: 28rem;
+            max-height: none;
+            aspect-ratio: auto;
+        }
+    }
+
+    iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+
+        // Belum dimuat (lihat komponen): jangan menutupi tautan fallback
+        &:not([src]) {
+            display: none;
+        }
+    }
+
+    &__fallback {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: t.space(2);
+        padding: t.space(5);
+        color: t.$rose-800;
+        text-align: center;
+
+        .bi {
+            font-size: 2.5rem;
+            opacity: 0.6;
+        }
+
+        p {
+            max-width: 20rem;
+            margin: 0;
+        }
+
+        a {
+            font-weight: t.$font-weight-bold;
+        }
+    }
+
+    // Kunci sentuh: hanya di perangkat sentuh TANPA mouse/trackpad (ponsel,
+    // tablet). Laptop layar sentuh tetap punya hover, jadi tidak dikunci.
+    &__lock {
+        display: none;
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+        &__lock {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            display: grid;
+            place-items: end center;
+            padding: t.space(4);
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+
+            span {
+                display: inline-flex;
+                align-items: center;
+                gap: t.space(2);
+                padding: t.space(2) t.space(4);
+                border-radius: t.$radius-pill;
+                background: rgba(255, 255, 255, 0.92);
+                box-shadow: t.$shadow-sm;
+                color: var(--rs-text);
+                font-size: t.$font-size-sm;
+                font-weight: t.$font-weight-semibold;
+            }
+        }
+    }
+
+}

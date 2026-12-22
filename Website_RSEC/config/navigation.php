@@ -22,7 +22,6 @@ return [
                 ['label' => 'Tentang Rumah Sakit', 'route' => 'profil.tentang'],
                 ['label' => 'Visi, Misi & Nilai', 'route' => 'profil.tentang', 'fragment' => 'visi-misi'],
                 ['label' => 'Maklumat Pelayanan', 'route' => 'profil.maklumat'],
-                ['label' => 'Akreditasi & Mutu', 'route' => 'profil.akreditasi'],
             ],
         ],
         [
@@ -53,14 +52,16 @@ return [
         ],
         [
             'label' => 'Informasi',
-            'active' => 'informasi.*',
+            'active' => ['informasi.*', 'dokter.*'],
             'children' => [
+                ['label' => 'Dokter Kami', 'route' => 'dokter.index'],
                 ['label' => 'Jadwal Dokter', 'route' => 'informasi.jadwal-dokter'],
                 ['label' => 'Jadwal Operasi', 'route' => 'informasi.jadwal-operasi'],
                 ['label' => 'Ketersediaan Kamar', 'route' => 'informasi.ketersediaan-kamar'],
                 ['label' => 'Tarif Layanan', 'route' => 'informasi.tarif'],
                 ['label' => 'Kalkulator Kesehatan', 'route' => 'informasi.kalkulator'],
                 ['label' => 'Capaian Indikator Mutu', 'route' => 'informasi.indikator-mutu'],
+                ['label' => 'E-Book & Dokumen', 'route' => 'informasi.ebook'],
                 ['label' => 'Pengaduan', 'route' => 'informasi.pengaduan'],
                 ['label' => 'Tanya Jawab (FAQ)', 'route' => 'informasi.faq'],
             ],

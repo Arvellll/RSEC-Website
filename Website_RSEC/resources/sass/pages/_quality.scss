@@ -1,0 +1,217 @@
+@use '../abstracts' as t;
+
+// =============================================================================
+// Capaian Indikator Mutu — angka ringkas, keterangan, tabel bulanan.
+// Status tidak pernah hanya warna: "di bawah standar" selalu disertai ikon
+// dan teks tersembunyi untuk pembaca layar. Garis tabel pink.
+// =============================================================================
+$met: t.$green-700;
+// Belum mencapai standar: kuning lembut, bukan merah "bahaya" — selisih kecil
+// (mis. 99,8% dari 100%) bukan kondisi darurat.
+$missed: t.$yellow-800;
+$missed-bg: t.$yellow-50;
+
+// ----------------------------------------------------------------- Ringkasan
+.mutu-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: t.space(4);
+    margin-bottom: t.space(5);
+}
+
+.mutu-stat {
+    display: grid;
+    gap: t.space(1);
+    padding: t.space(5);
+    border: 1px solid t.$rose-200;
+    border-radius: t.$radius-lg;
+    background: var(--rs-surface);
+
+    &__value {
+        color: var(--rs-text);
+        font-size: clamp(2rem, 1.6rem + 1.5vw, 2.75rem);
+        font-weight: t.$font-weight-semibold;
+        line-height: 1.1;
+        font-variant-numeric: tabular-nums;
+
+        span {
+            color: var(--rs-text-muted);
+            font-size: 0.55em;
+            font-weight: t.$font-weight-regular;
+        }
+    }
+
+    &__label {
+        color: var(--rs-text-muted);
+        font-size: t.$font-size-sm;
+    }
+}
+
+.mutu-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: t.space(2) t.space(5);
+    color: var(--rs-text-muted);
+    font-size: t.$font-size-sm;
+
+    > span {
+        display: inline-flex;
+        align-items: center;
+        gap: t.space(2);
+    }
+}
+
+.mutu-dot {
+    display: inline-grid;
+    place-items: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    font-size: 0.75rem;
+
+    &--met {
+        background: t.$green-50;
+        color: $met;
+    }
+
+    &--missed {
+        background: $missed-bg;
+        color: $missed;
+        font-size: 1rem;
+    }
+
+    &--empty {
+        background: t.$rose-50;
+        color: var(--rs-text-muted);
+    }
+}
+
+// ----------------------------------------------------------------- Grup
+.mutu-group {
+    scroll-margin-top: 5rem;
+
+    &__head {
+        display: flex;
+        align-items: flex-start;
+        gap: t.space(4);
+        margin-bottom: t.space(5);
+
+        h2 {
+            margin: 0 0 t.space(1);
+            font-size: t.$font-size-h3;
+        }
+
+        p {
+            margin: 0;
+            max-width: 60ch;
+            color: var(--rs-text-muted);
+        }
+    }
+}
+
+// ----------------------------------------------------------------- Tabel
+.mutu-table-wrap {
+    overflow-x: auto;
+    border: 1px solid t.$rose-200;
+    border-radius: t.$radius-lg;
+    background: var(--rs-surface);
+
+    &:focus-visible {
+        @include t.focus-ring;
+    }
+}
+
+.mutu-table {
+    width: 100%;
+    min-width: 56rem;
+    border-collapse: collapse;
+    font-size: t.$font-size-sm;
+    font-variant-numeric: tabular-nums;
+
+    th,
+    td {
+        padding: t.space(3);
+        border-bottom: 1px solid t.$rose-100;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    thead th {
+        position: sticky;
+        top: 0;
+        background: t.$rose-50;
+        color: var(--rs-text-muted);
+        font-size: t.$font-size-xs;
+        font-weight: t.$font-weight-semibold;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+
+        abbr {
+            text-decoration: none;
+            cursor: help;
+        }
+    }
+
+    tbody tr:last-child > * {
+        border-bottom: 0;
+    }
+
+    tbody tr:hover > * {
+        background: t.$rose-50;
+    }
+
+    // Kolom nama menempel di kiri saat tabel digulir di layar kecil
+    &__name {
+        position: sticky;
+        left: 0;
+        z-index: 1;
+        min-width: 16rem;
+        max-width: 22rem;
+        background: var(--rs-surface);
+        text-align: left !important;
+        white-space: normal !important;
+    }
+
+    tbody th.mutu-table__name {
+        font-weight: t.$font-weight-medium;
+        line-height: 1.4;
+    }
+
+    thead th.mutu-table__name {
+        z-index: 2;
+        background: t.$rose-50;
+    }
+
+    &__hint {
+        display: block;
+        margin-top: t.space(1);
+        color: var(--rs-text-muted);
+        font-size: t.$font-size-xs;
+        font-weight: t.$font-weight-regular;
+    }
+
+    &__std {
+        color: var(--rs-text-muted);
+        font-weight: t.$font-weight-semibold;
+    }
+}
+
+.mutu-cell {
+    color: var(--rs-text);
+
+    &--empty {
+        color: t.$ink-400;
+    }
+
+    &--missed {
+        background: $missed-bg;
+        color: $missed;
+        font-weight: t.$font-weight-semibold;
+
+        .bi {
+            margin-right: 0.1rem;
+            font-size: 1.1em;
+            vertical-align: -0.15em;
+        }
+    }
+}

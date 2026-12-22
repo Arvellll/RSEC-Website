@@ -70,21 +70,8 @@
             </div>
 
             <div class="col-lg-7">
-                <div class="contact__map">
-                    {{-- Tampil bila peta belum/gagal dimuat; tertutup iframe saat peta tampil --}}
-                    <div class="contact__map-fallback">
-                        <i class="bi bi-map" aria-hidden="true"></i>
-                        <p>{{ $contact['address'] }}, {{ $contact['city'] }}</p>
-                        <a href="https://www.google.com/maps/search/?api=1&amp;query={{ $mapsQuery }}" target="_blank" rel="noopener">
-                            Buka di Google Maps<span class="visually-hidden"> (tab baru)</span>
-                        </a>
-                    </div>
-                    <iframe src="https://www.google.com/maps?q={{ $mapsQuery }}&amp;output=embed"
-                            title="Peta lokasi {{ $hospital['name'] }}"
-                            loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade"
-                            allowfullscreen></iframe>
-                </div>
+                <x-map-embed :query="$contact['maps_query']" :title="'Peta lokasi '.$hospital['name']"
+                             :address="$contact['address'].', '.$contact['city']" fill />
             </div>
         </div>
     </div>

@@ -1,0 +1,153 @@
+@use '../abstracts' as t;
+
+// =============================================================================
+// Tanya Jawab (FAQ) — navigasi topik di kiri (menempel), daftar pertanyaan
+// per topik di kanan. Butir akordeon memakai .svc-faq__item (halaman Pelayanan),
+// tetapi semua garis di sini pink, tanpa garis hitam.
+// =============================================================================
+.faq {
+    &__layout {
+        display: grid;
+        gap: t.space(7);
+
+        @include t.respond-up(lg) {
+            grid-template-columns: 17rem minmax(0, 1fr);
+            align-items: start;
+            gap: clamp(2.5rem, 1rem + 4vw, 4.5rem);
+        }
+    }
+}
+
+.faq-nav {
+    display: grid;
+    gap: t.space(4);
+
+    @include t.respond-up(lg) {
+        position: sticky;
+        top: 6.5rem;
+    }
+
+    .tariff-search {
+        max-width: none;
+    }
+
+    &__list {
+        display: grid;
+        gap: t.space(1);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        @include t.respond-down(lg) {
+            display: flex;
+            gap: t.space(2);
+            overflow-x: auto;
+            padding-bottom: t.space(1);
+        }
+
+        a {
+            display: flex;
+            align-items: center;
+            gap: t.space(3);
+            padding: t.space(2) t.space(3);
+            border-radius: t.$radius-md;
+            color: var(--rs-text);
+            font-size: t.$font-size-sm;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background-color t.$transition-fast, color t.$transition-fast;
+
+            @include t.respond-down(lg) {
+                border: 1px solid t.$rose-200;
+                border-radius: t.$radius-pill;
+            }
+
+            .bi {
+                color: var(--rs-primary);
+            }
+
+            &:hover,
+            &:focus-visible {
+                background: var(--rs-primary-soft);
+                color: var(--rs-primary);
+            }
+        }
+    }
+
+    &__count {
+        margin-left: auto;
+        padding: 0 t.space(2);
+        border-radius: t.$radius-pill;
+        background: t.$rose-50;
+        color: var(--rs-primary);
+        font-size: t.$font-size-xs;
+        font-weight: t.$font-weight-semibold;
+    }
+}
+
+.faq-group {
+    scroll-margin-top: 6.5rem;
+
+    & + & {
+        margin-top: t.space(8);
+    }
+
+    &__title {
+        display: flex;
+        align-items: center;
+        gap: t.space(3);
+        margin: 0 0 t.space(2);
+        font-size: t.$font-size-h3;
+    }
+
+    // Garis atas daftar pink (di Pelayanan hitam)
+    &__list {
+        border-top: 1px solid t.$rose-200;
+    }
+
+    &__more {
+        margin: 0 0 t.space(5);
+        font-size: t.$font-size-sm;
+    }
+}
+
+.faq-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: t.space(5);
+    padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    border: 1px solid t.$rose-200;
+    border-radius: t.$radius-xl;
+    background: t.$rose-50;
+
+    &__body {
+        flex: 1 1 20rem;
+
+        h2 {
+            margin: 0 0 t.space(2);
+            font-size: t.$font-size-h3;
+        }
+
+        p {
+            margin: 0;
+            color: var(--rs-text-muted);
+        }
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: t.space(3);
+    }
+}
+
+@include t.respond-down(md) {
+    .faq-cta__actions {
+        width: 100%;
+
+        .btn-rs {
+            flex: 1 1 100%;
+        }
+    }
+}

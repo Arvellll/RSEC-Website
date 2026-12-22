@@ -1,0 +1,85 @@
+@use '../abstracts' as t;
+
+// =============================================================================
+// E-Book & Dokumen — daftar PDF per kategori. Kotak pencarian, judul grup,
+// dan daftar kategori di header memakai kelas halaman Tarif (.tariff-*).
+// =============================================================================
+// Judul grup tanpa garis hitam (di halaman Tarif bergaris hitam)
+.ebook .tariff-group__title {
+    border-bottom: 0;
+}
+
+.ebook-group + .ebook-group {
+    margin-top: t.space(7);
+}
+
+.ebook-list {
+    display: grid;
+    gap: t.space(3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ebook-item {
+    display: flex;
+    align-items: center;
+    gap: t.space(4);
+    padding: t.space(4) t.space(5);
+    border: 1px solid t.$rose-200;
+    border-radius: t.$radius-lg;
+    background: var(--rs-surface);
+    transition:
+        border-color t.$transition-base,
+        box-shadow t.$transition-base;
+
+    &:hover,
+    &:focus-within {
+        border-color: t.$rose-300;
+        box-shadow: t.$shadow-md;
+    }
+
+    &__body {
+        flex: 1;
+        min-width: 0;
+    }
+
+    &__title {
+        margin: 0 0 t.space(1);
+        font-size: t.$font-size-base;
+        font-weight: t.$font-weight-semibold;
+        line-height: 1.35;
+    }
+
+    &__meta {
+        margin: 0;
+        color: var(--rs-text-muted);
+        font-size: t.$font-size-sm;
+    }
+
+    &__actions {
+        display: flex;
+        flex-shrink: 0;
+        gap: t.space(2);
+    }
+}
+
+@include t.respond-down(md) {
+    .ebook-item {
+        flex-wrap: wrap;
+        align-items: flex-start;
+        padding: t.space(4);
+
+        &__body {
+            flex-basis: calc(100% - 4rem);
+        }
+
+        &__actions {
+            width: 100%;
+
+            .btn-rs {
+                flex: 1;
+            }
+        }
+    }
+}

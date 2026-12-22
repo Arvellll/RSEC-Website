@@ -1,0 +1,63 @@
+@use '../abstracts' as t;
+
+// =============================================================================
+// Dokter Kami — alat cari/filter + grid kartu dokter (.doctor-card dari
+// components/_cards.scss).
+// =============================================================================
+.doctor-directory {
+    &__tools {
+        display: grid;
+        gap: t.space(3);
+        align-items: center;
+        margin-bottom: t.space(6);
+
+        @include t.respond-up(md) {
+            grid-template-columns: minmax(0, 1fr) 16rem;
+        }
+
+        .tariff-search {
+            max-width: none;
+        }
+    }
+
+    &__count {
+        margin: 0;
+        color: var(--rs-text-muted);
+        font-size: t.$font-size-sm;
+
+        @include t.respond-up(md) {
+            grid-column: 1 / -1;
+        }
+    }
+
+    &__note {
+        display: flex;
+        gap: t.space(2);
+        max-width: 60rem;
+        margin: t.space(7) 0 0;
+        color: var(--rs-text-muted);
+        font-size: t.$font-size-sm;
+
+        > .bi {
+            margin-top: 0.15rem;
+            color: var(--rs-primary);
+        }
+    }
+}
+
+.doctor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: t.space(5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    > li {
+        display: flex;
+
+        > .doctor-card {
+            width: 100%;
+        }
+    }
+}

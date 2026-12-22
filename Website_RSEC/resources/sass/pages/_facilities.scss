@@ -1,0 +1,101 @@
+@use '../abstracts' as t;
+
+// =============================================================================
+// Fasilitas Rumah Sakit — kartu fasilitas medis + daftar fasilitas pendukung.
+// Kotak ajakan di bawah memakai .faq-cta (halaman FAQ). Border pink.
+// =============================================================================
+.facility-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: t.space(4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.facility-card {
+    gap: t.space(3);
+    padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+    border-color: t.$rose-200;
+
+    .icon-tile {
+        margin-bottom: t.space(2);
+    }
+
+    &__title {
+        margin: 0;
+        font-size: t.$font-size-lg;
+        font-weight: t.$font-weight-semibold;
+        line-height: 1.3;
+
+        a {
+            color: var(--rs-text);
+            text-decoration: none;
+
+            &:hover,
+            &:focus-visible {
+                color: var(--rs-primary);
+            }
+        }
+    }
+
+    &__text {
+        flex-grow: 1;
+        margin: 0;
+        color: var(--rs-text-muted);
+        font-size: t.$font-size-sm;
+        line-height: 1.6;
+    }
+
+    &__more {
+        display: inline-flex;
+        align-items: center;
+        gap: t.space(2);
+        margin-top: t.space(2);
+        color: var(--rs-primary);
+        font-size: t.$font-size-sm;
+        font-weight: t.$font-weight-semibold;
+
+        .bi {
+            @include t.motion-safe {
+                transition: transform t.$transition-base;
+            }
+        }
+    }
+
+    &:hover &__more .bi {
+        transform: translateX(3px);
+    }
+}
+
+.amenity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    gap: t.space(3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.amenity {
+    display: flex;
+    align-items: center;
+    gap: t.space(3);
+    padding: t.space(4);
+    border: 1px solid t.$rose-200;
+    border-radius: t.$radius-lg;
+    background: var(--rs-surface);
+    font-weight: t.$font-weight-medium;
+
+    .bi {
+        display: grid;
+        flex-shrink: 0;
+        place-items: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: t.$radius-md;
+        background: t.$rose-50;
+        color: var(--rs-primary);
+        font-size: 1.2rem;
+    }
+}
