@@ -36,7 +36,7 @@
 
                     <div class="page-hero__actions">
                         <a href="{{ $hospital['external']['registration']['url'] }}" target="_blank" rel="noopener" class="btn-rs btn-rs--ehealth btn-rs--lg">
-                            <i class="bi bi-pc-display" aria-hidden="true"></i>
+                            <img src="{{ asset('images/partners/logo-pemkot-surabaya.png') }}" class="btn-rs__logo" width="125" height="158" alt="">
                             Daftar Online eHealth
                             <span class="visually-hidden">(tab baru)</span>
                         </a>

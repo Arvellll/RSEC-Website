@@ -72,6 +72,21 @@ return [
             'pagi' => 'Pagi (06.00 – 11.00)',
             'siang' => 'Siang (11.00 – 16.00)',
         ],
+        // Bed di ruang HD. Isolasi khusus pasien HBsAg / anti-HCV positif.
+        'beds' => [
+            'reguler' => ['B01', 'B02', 'B03', 'B04', 'B05', 'B06', 'B07', 'B08', 'B09', 'B10'],
+            'isolasi' => ['I01', 'I02'],
+        ],
+        // DEMO: bed yang sudah dipakai pasien rutin, per "jadwal|sesi".
+        // Ganti dengan data SIMRS saat integrasi.
+        'beds_taken' => [
+            'senin-kamis|pagi' => ['B01', 'B02', 'B05', 'B06', 'B09', 'I01'],
+            'senin-kamis|siang' => ['B03', 'B04', 'B07'],
+            'selasa-jumat|pagi' => ['B01', 'B03', 'B04', 'B08', 'B10', 'I02'],
+            'selasa-jumat|siang' => ['B02', 'B06'],
+            'rabu-sabtu|pagi' => ['B02', 'B05', 'B07', 'B08'],
+            'rabu-sabtu|siang' => ['B01', 'B09', 'B10', 'I01'],
+        ],
         'requirements' => [
             'Surat rujukan dari dokter spesialis penyakit dalam / ginjal-hipertensi.',
             'Hasil laboratorium terbaru (ureum, kreatinin, HBsAg, anti-HCV, anti-HIV).',

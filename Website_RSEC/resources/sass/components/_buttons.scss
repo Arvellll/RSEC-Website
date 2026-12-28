@@ -90,6 +90,13 @@
         background: t.$green-700;
         color: #fff;
 
+        // Logo Pemkot Surabaya (biru) pengganti ikon
+        .btn-rs__logo {
+            width: auto;
+            height: 1.5em;
+            flex-shrink: 0;
+        }
+
         &:hover,
         &:focus-visible {
             background: t.$green-800;
